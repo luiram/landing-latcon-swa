@@ -21,3 +21,6 @@ El público sigue viendo la landing hasta el lanzamiento. El 2026-08-07 un despl
 ## Consecuencias
 - `sitio-web` va a vivir varias semanas, contra la recomendación de ramas cortas del documento de buenas prácticas. Se compensa con merges frecuentes desde `main`.
 - Los entornos de vista previa del plan Free son públicos para quien tenga la URL. No se comparten fuera del equipo.
+
+## Modificación · 2026-11-12 (paso 8b)
+Decisión de la dirección: `sitio-web` hace las veces de `main` hasta que el sitio completo esté aprobado. No se abre el pull request de vista previa: la revisión se hace en local con el build de producción (`npm run build` y `npm run preview:out`). El pull request se abre y se fusiona en un solo momento, después de esa aprobación y de publicar la migración `002` y la API (`docs/lanzamiento.md`).

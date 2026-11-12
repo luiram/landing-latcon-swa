@@ -20,24 +20,26 @@ Referencias: [produccion.md](produccion.md) (operación diaria), [github-ci.md](
 
 | Paso | Qué publica | Se puede revertir |
 |---|---|---|
-| 1 · Respaldo y vista previa | Etiqueta y rama en GitHub, entorno de vista previa | Sí, no toca producción |
+| 1 · Respaldo y revisión local | Etiqueta y rama en GitHub | Sí, no toca producción |
 | 2 · Migración `002` | 11 columnas nuevas, todas nulas, en `dbo.meeting_requests` | No hace falta: no borra ni cambia datos |
 | 3 · API | Function App `func-latcon-booking-prd` | Sí, redesplegando la versión anterior |
 | 4 · Front | `latconservices.com` | Sí, revirtiendo el merge en `main` |
 | 5 · Después | Search Console, GA4, caché | No aplica |
 
-## 1 · Respaldo y vista previa
+## 1 · Respaldo y revisión local
 
-1. **Subir la etiqueta `landing-v1`** (`git push origin landing-v1`). Es el punto de retorno del front. Hoy solo existe en local (ADR 0005).
-2. **Subir `sitio-web`** (`git push origin sitio-web`).
-3. **Abrir el pull request `sitio-web` → `main`, sin fusionarlo.** GitHub Actions crea un entorno de vista previa con su propia URL. Es público para quien tenga la URL: no se comparte fuera del equipo.
-4. **Revisar la vista previa:**
+`sitio-web` hace las veces de `main` hasta que la dirección apruebe el sitio completo. Nada sale hacia `main` (ni pull request) antes de esa aprobación (ADR 0005, modificación 2026-11-12).
+
+1. ✅ **Subir la etiqueta `landing-v1`** (`git push origin landing-v1`). Es el punto de retorno del front. Hecho el 2026-11-12.
+2. ✅ **Subir `sitio-web`** (`git push origin sitio-web`). Hecho el 2026-11-12; se vuelve a subir al cerrar cada cambio.
+3. **Revisar en local con el build de producción:** `npm run build` y `npm run preview:out` (http://localhost:3000).
    - [ ] Las 20 páginas cargan y el menú lleva a todas; `/no-existe` muestra la página 404.
    - [ ] Aviso de cookies: Rechazar, Aceptar y "Configurar cookies" en el footer.
-   - [ ] En móvil: menú, `/agenda` y una página de solución.
-   - [ ] Compartir una URL en WhatsApp o LinkedIn muestra la imagen OG.
+   - [ ] En móvil (o con el modo de dispositivo del navegador): menú, `/agenda` y una página de solución.
+   - [ ] `/agenda` carga horarios de la API de producción (`localhost:3000` está en `ALLOWED_ORIGINS`). No se completa una reserva: la API publicada aún no guarda la autorización.
 
-   `/agenda` no se puede probar completa en la vista previa: su dominio no está en `ALLOWED_ORIGINS` ni en el CORS de la Function App, así que los horarios no cargan. Se prueba en el paso 4, ya en producción. No se agrega el dominio de la vista previa a CORS.
+   La imagen al compartir (OG) solo se puede probar con la URL pública: queda para el paso 4.
+4. **Aprobación del sitio completo por la dirección.** Sin ella no se sigue al paso 2.
 
 ## 2 · Migración `002` en la base
 
@@ -71,13 +73,14 @@ La API publicada hoy no lee estas columnas, así que la agenda sigue funcionando
 
 ## 4 · Front
 
-1. Fusionar el pull request `sitio-web` → `main`. GitHub Actions compila y publica `out/` (la vista previa se cierra sola).
+1. Abrir el pull request `sitio-web` → `main` y fusionarlo. GitHub Actions compila y publica `out/`.
 2. Esperar el workflow en verde.
 3. **Purgar la caché de Cloudflare** (Caching → Configuration → Purge Everything). El sitio pasa por el proxy de Cloudflare y podría servir HTML de la landing.
 4. **Comprobar en `https://latconservices.com`:**
    - [ ] El home nuevo carga, y también con `www` (redirección 301).
    - [ ] `/sitemap.xml` lista 20 URL; `/robots.txt` apunta a él.
    - [ ] `/no-existe` responde 404 con la página propia, no con el home.
+   - [ ] Compartir una URL en WhatsApp o LinkedIn muestra la imagen OG.
    - [ ] Cabeceras `X-Content-Type-Options` y `Referrer-Policy` presentes (F12 → Red).
    - [ ] `/agenda`: los horarios cargan, sin error de CORS en la consola.
    - [ ] Reserva de prueba **con** la casilla de comunicaciones y una URL con UTM (`/?utm_source=prueba&utm_medium=manual&utm_campaign=lanzamiento`). En la base: `data_consent_at_utc`, `data_policy_version = 2026-11-10`, `marketing_consent_at_utc`, `utm_*` y `landing_path` con valor.

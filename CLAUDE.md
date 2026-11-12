@@ -112,7 +112,7 @@ No hay suite de pruebas. La verificación visual contra `landing-v1` (capturas, 
 ## Despliegue
 
 - Publicar el front solo con push a `main` (GitHub Actions). Push a `sitio-web` no publica nada.
-- Revisar `sitio-web` con un pull request hacia `main`: crea un entorno de vista previa sin tocar producción. No fusionarlo hasta el paso 8.
+- `sitio-web` hace las veces de `main` hasta que la dirección apruebe el sitio completo. No abrir pull request hacia `main` antes de esa aprobación; la revisión se hace en local con `npm run build` y `npm run preview:out` (ADR 0005).
 - No ejecutar `swa deploy` ni `publish-swa` con un `out/` de otra rama.
 - Publicar la API con `scripts/deploy/publish-functions.ps1` después de cambios en `api/`.
 - La configuración de Azure (404, cabeceras) está en `public/staticwebapp.config.json`: el despliegue sube solo `out/`, así que un archivo en la raíz del repo no llega. Sin `navigationFallback`: el sitio es multipágina y un fallback convertiría cada 404 en el home con estado 200.
