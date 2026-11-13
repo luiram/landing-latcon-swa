@@ -25,7 +25,7 @@ Las opciones se compararon en una página de maquetas: cinco tipografías, tres 
 
 **Ajustes del 2026-11-13 (segunda ronda)**
 - **Íconos:** cada frente lleva un ícono de línea (tablero, verificación, tendencia, objetivo). Los pilares del hero llevan a su frente (`#seguimiento-y-control`). Sale el enlace "Ver todas las soluciones".
-- **Método:** cada tarjeta muestra al frente el título y el texto y, al hacer clic, gira y muestra el resultado en el reverso oscuro (`PasoGiratorio`). Es un botón: se usa con teclado y lo lee un lector de pantalla. Con "reducir movimiento" cambia de cara sin girar.
+- **Método:** cada tarjeta muestra al frente el título y el texto. Al hacer clic gira y muestra el resultado en el reverso oscuro (`PasoGiratorio`); vuelve al frente cuando el cursor sale de la tarjeta, cuando pierde el foco o con otro clic en pantallas táctiles. No lleva enlaces de "Ver el resultado" ni "Volver". Es un botón: se usa con teclado y lo lee un lector de pantalla. Con "reducir movimiento" cambia de cara sin girar.
 - **Cierre:** la tarjeta pasa de degradado naranja a fondo oscuro, por decisión de la dirección. Salen `--c-orange-900` y los tokens del degradado.
 - **Menú:** es transparente con letra blanca mientras se ve el hero (las páginas lo marcan con `data-header-claro`) y pasa a la barra clara al bajar. Se oculta al desplazarse hacia abajo y reaparece al subir o al recibir el foco del teclado.
 - **Descartado:** sectores en el home, sección "Por qué LATCON" y preguntas frecuentes.
