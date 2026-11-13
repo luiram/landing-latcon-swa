@@ -300,3 +300,25 @@ body {
   mask-repeat: no-repeat;
   mask-position: center;
 }
+
+/* Carrusel de logos (FranjaLogos, ADR 0008): la pista lleva la lista dos veces y se desplaza media pista. */
+@keyframes carrusel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility carrusel {
+  animation: carrusel 40s linear infinite;
+  &:hover {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Desvanece los bordes del carrusel para que los logos entren y salgan suavemente. */
+@utility borde-difuso {
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}

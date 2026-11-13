@@ -63,12 +63,15 @@ export const INICIO = {
     items: [
       { nombre: "Microsoft Azure", logo: "/logos/tecnologias/nube.svg" },
       { nombre: "Microsoft Fabric", logo: "/logos/tecnologias/capas.svg" },
+      { nombre: "AWS", logo: "/logos/tecnologias/aws.svg", logoEsNombre: true },
       { nombre: "Python", logo: "/logos/tecnologias/python.svg" },
       { nombre: "DJI", logo: "/logos/tecnologias/dji.svg" },
       { nombre: "ESP32", logo: "/logos/tecnologias/espressif.svg" },
       { nombre: "LoRaWAN", logo: "/logos/tecnologias/antena.svg" },
       { nombre: "Raspberry Pi", logo: "/logos/tecnologias/raspberrypi.svg" },
       { nombre: "Arduino", logo: "/logos/tecnologias/arduino.svg" },
+      { nombre: "Android", logo: "/logos/tecnologias/android.svg" },
+      { nombre: "iOS", logo: "/logos/tecnologias/ios.svg", logoEsNombre: true },
     ],
   },
 

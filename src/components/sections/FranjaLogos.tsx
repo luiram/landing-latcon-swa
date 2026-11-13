@@ -1,3 +1,4 @@
+import { cn } from "@/lib/cn";
 import { Reveal } from "@/components/motion/Reveal";
 import { Seccion } from "./Seccion";
 
@@ -5,6 +6,8 @@ export type DatosLogo = {
   nombre: string;
   /** SVG de una sola tinta; se usa como máscara y toma el color del token. Sin logo, solo el nombre. */
   logo?: string;
+  /** El logo ya es la palabra (AWS, iOS): se muestra más ancho y el nombre queda solo para lectores de pantalla. */
+  logoEsNombre?: boolean;
 };
 
 type FranjaLogosProps = {
@@ -15,8 +18,10 @@ type FranjaLogosProps = {
 };
 
 /**
- * Franja de logos en gris (ADR 0008). No sabe si son tecnologías, socios o certificaciones.
- * Sin elementos no se muestra. Es la misma en el home y en interiores: no tiene variantes (ADR 0003).
+ * Franja de logos en gris dentro de una caja con borde, en carrusel continuo hacia la izquierda
+ * (como Wizeline, ADR 0008). Se detiene al pasar el cursor; con "reducir movimiento" queda quieta
+ * y en varias filas. No sabe si son tecnologías, socios o certificaciones. Sin elementos no se muestra.
+ * Es la misma en el home y en interiores: no tiene variantes (ADR 0003).
  */
 export function FranjaLogos({ items, titulo, id }: FranjaLogosProps) {
   if (items.length === 0) return null;
@@ -26,21 +31,42 @@ export function FranjaLogos({ items, titulo, id }: FranjaLogosProps) {
         {titulo ? (
           <p className="text-center text-label font-semibold uppercase tracking-eyebrow text-text-muted">{titulo}</p>
         ) : null}
-        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-9 gap-y-5 sm:gap-x-11">
-          {items.map((item) => (
-            <li key={item.nombre} className="flex items-center gap-2.5 text-body-sm font-semibold text-text-muted">
-              {item.logo ? (
-                <span
-                  className="logo-mascara block size-6 bg-text-muted"
-                  style={{ "--logo": `url(${item.logo})` } as React.CSSProperties}
-                  aria-hidden
-                />
-              ) : null}
-              {item.nombre}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-6 rounded-card border border-border-subtle bg-bg-panel py-5">
+          <div className="borde-difuso overflow-hidden motion-reduce:[mask-image:none]">
+            <div className="carrusel flex w-max motion-reduce:w-full">
+              <Lista items={items} />
+              <Lista items={items} copia />
+            </div>
+          </div>
+        </div>
       </Reveal>
     </Seccion>
+  );
+}
+
+/** La segunda copia solo existe para que el carrusel no tenga corte: los lectores de pantalla la ignoran. */
+function Lista({ items, copia }: { items: readonly DatosLogo[]; copia?: boolean }) {
+  return (
+    <ul
+      aria-hidden={copia || undefined}
+      className={cn(
+        "flex shrink-0 items-center gap-x-12 pr-12 sm:gap-x-14 sm:pr-14",
+        "motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-4 motion-reduce:px-6",
+        copia && "motion-reduce:hidden",
+      )}
+    >
+      {items.map((item) => (
+        <li key={item.nombre} className="flex shrink-0 items-center gap-2.5 text-body-sm font-semibold whitespace-nowrap text-text-muted">
+          {item.logo ? (
+            <span
+              className={cn("logo-mascara block bg-text-muted", item.logoEsNombre ? "-my-1.5 size-9" : "size-6")}
+              style={{ "--logo": `url(${item.logo})` } as React.CSSProperties}
+              aria-hidden
+            />
+          ) : null}
+          {item.logoEsNombre ? <span className="sr-only">{item.nombre}</span> : item.nombre}
+        </li>
+      ))}
+    </ul>
   );
 }
