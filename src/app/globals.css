@@ -34,7 +34,6 @@
   /* Naranjas: UI y marca son valores distintos a propósito (ADR 0002) */
   --c-orange-500: #f58220; /* acento de interfaz: fondo de botones, bordes, foco (naranja corporativo, ADR 0002) */
   --c-orange-700: #b05508; /* texto naranja sobre fondo claro: 5,1:1 con blanco, 4,6:1 con arena (ADR 0002) */
-  --c-orange-900: #7a3a06; /* solo el degradado del cierre del home, bajo letra blanca (ADR 0008) */
   --c-orange-logo: #ff6a00; /* solo el logo; no usar en interfaz */
   --c-charcoal-logo: #2b2f33; /* solo el logo; no usar en interfaz */
 
@@ -58,8 +57,6 @@
   --color-bg-glass: var(--c-sand-50); /* se usa con opacidad: bg-bg-glass/70 */
   --color-bg-tinted: color-mix(in srgb, var(--c-blue-500) 12%, var(--c-white)); /* páginas legales */
   --color-bg-accent-soft: color-mix(in srgb, var(--c-orange-500) 9%, var(--c-white)); /* bandas del home (ADR 0008) */
-  --color-cta-from: var(--c-orange-900); /* degradado del cierre: letra blanca de 5,1:1 a 9:1 */
-  --color-cta-to: var(--c-orange-700);
 
   /* Azules */
   --color-blue-mid-1: var(--c-blue-500);

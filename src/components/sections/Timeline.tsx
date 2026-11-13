@@ -2,6 +2,7 @@ import { cn } from "@/lib/cn";
 import { Reveal } from "@/components/motion/Reveal";
 import { Encabezado, type DatosEncabezado } from "@/components/piezas/Encabezado";
 import { Paso, type DatosPaso } from "@/components/piezas/Paso";
+import { PasoGiratorio } from "@/components/piezas/PasoGiratorio";
 import { Boton } from "@/components/ui/Boton";
 import { Enlace } from "@/components/ui/Enlace";
 import { Texto } from "@/components/ui/Texto";
@@ -20,6 +21,8 @@ type TimelineProps = {
   cta?: EnlaceNav;
   /** `compact`: solo los nombres de etapa en una línea. `full`: tarjetas con texto y resultado. */
   variante?: Variante;
+  /** Solo `full`: cada paso gira al hacer clic y muestra su resultado al reverso (home, ADR 0008). */
+  giro?: boolean;
   fondo?: Fondo;
   id?: string;
 };
@@ -41,6 +44,7 @@ export function Timeline({
   enlace,
   cta,
   variante = "compact",
+  giro,
   fondo,
   id,
 }: TimelineProps) {
@@ -55,7 +59,15 @@ export function Timeline({
         </Reveal>
       ) : null}
 
-      {compact ? (
+      {!compact && giro ? (
+        <ol className={cn("grid gap-5 sm:grid-cols-2 lg:gap-6", COLUMNAS[pasos.length] ?? "lg:grid-cols-4", encabezado && "mt-12 md:mt-14")}>
+          {pasos.map((paso, i) => (
+            <Reveal key={paso.titulo} as="li" delay={i * 0.08} y={14}>
+              <PasoGiratorio {...paso} numero={i + 1} etiquetaResultado={etiquetaResultado} />
+            </Reveal>
+          ))}
+        </ol>
+      ) : compact ? (
         <ol className={cn("grid gap-x-6 gap-y-4 sm:grid-cols-2", COLUMNAS[pasos.length] ?? "md:grid-cols-4", encabezado && "mt-10")}>
           {pasos.map((paso, i) => (
             <Reveal key={paso.titulo} as="li" delay={i * 0.06} y={10} className="flex gap-2 border-t border-accent/30 pt-3">

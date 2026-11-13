@@ -23,6 +23,14 @@ Las opciones se compararon en una página de maquetas: cinco tipografías, tres 
 - **Menú:** Sectores · Soluciones · Nosotros. En el footer, "Método de trabajo" lleva a `/#metodo`.
 - **DJI:** se nombra, en la franja y en `/soluciones/drones`. Revierte la decisión del paso 8a (ADR 0007).
 
+**Ajustes del 2026-11-13 (segunda ronda)**
+- **Íconos:** cada frente lleva un ícono de línea (tablero, verificación, tendencia, objetivo). Los pilares del hero llevan a su frente (`#seguimiento-y-control`). Sale el enlace "Ver todas las soluciones".
+- **Método:** cada tarjeta muestra al frente el título y el texto y, al hacer clic, gira y muestra el resultado en el reverso oscuro (`PasoGiratorio`). Es un botón: se usa con teclado y lo lee un lector de pantalla. Con "reducir movimiento" cambia de cara sin girar.
+- **Cierre:** la tarjeta pasa de degradado naranja a fondo oscuro, por decisión de la dirección. Salen `--c-orange-900` y los tokens del degradado.
+- **Menú:** es transparente con letra blanca mientras se ve el hero (las páginas lo marcan con `data-header-claro`) y pasa a la barra clara al bajar. Se oculta al desplazarse hacia abajo y reaparece al subir o al recibir el foco del teclado.
+- **Descartado:** sectores en el home, sección "Por qué LATCON" y preguntas frecuentes.
+- **Pausa del movimiento:** no se agrega botón de pausa. Se acepta que el hero y el carrusel no cumplen WCAG 2.2.2 (pausar lo que se mueve solo por más de 5 s). Sí respetan "reducir movimiento", y el carrusel se detiene con el cursor.
+
 **Fase 2 · resto del sitio (pendiente)**
 - Las seis páginas de escalón se reemplazan por cuatro, una por frente. Drones sigue aparte. `/soluciones` se rehace con los cuatro frentes.
 - Las páginas de sector dejan de hablar de escalones y enlazan al frente que corresponda. Sale `EscaleraContextual`.

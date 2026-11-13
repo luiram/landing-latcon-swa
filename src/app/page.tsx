@@ -31,6 +31,7 @@ export default function Home() {
       <Timeline
         id="metodo"
         variante="full"
+        giro
         fondo="acento"
         encabezado={metodo.encabezado}
         pasos={metodo.pasos}

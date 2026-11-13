@@ -17,7 +17,7 @@ type BandaCTAProps = {
   /** Pasos cortos sobre el botón: qué pasa después de hacer clic (ADR 0008). */
   pasos?: readonly string[];
   /**
-   * Con imagen, el cierre es una tarjeta en degradado naranja con la foto a un lado (home, ADR 0008).
+   * Con imagen, el cierre es una tarjeta oscura con la foto a un lado (home, ADR 0008).
    * Sin imagen, una banda centrada.
    */
   imagen?: DatosImagen;
@@ -69,7 +69,7 @@ function TarjetaCTA({
   return (
     <Seccion id={id} variante="compact" className="py-14 sm:py-16 lg:py-20">
       <Reveal>
-        <div className="grid overflow-hidden rounded-card bg-linear-to-br from-cta-from to-cta-to md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="grid overflow-hidden rounded-card bg-bg-inverse md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div className="relative min-h-52 md:min-h-full">
             <Image src={imagen.src} alt={imagen.alt} fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" />
           </div>
@@ -78,12 +78,12 @@ function TarjetaCTA({
               {titulo}
             </Titulo>
             {texto ? (
-              <Texto tono="on-dark" className="mt-4 max-w-prose">
+              <Texto tono="on-dark-muted" className="mt-4 max-w-prose">
                 {texto}
               </Texto>
             ) : null}
             {pasos ? <Pasos pasos={pasos} oscuro alineacion="inicio" /> : null}
-            <Boton href={cta.ruta} variante="claro" className="mt-8">
+            <Boton href={cta.ruta} className="mt-8">
               {cta.etiqueta}
             </Boton>
           </div>

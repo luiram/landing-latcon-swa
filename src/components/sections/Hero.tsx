@@ -33,8 +33,8 @@ export type HeroProps =
       ctaSecundario?: EnlaceNav;
       /** Entre 1 y 4 imágenes; cada una dura 3 s en pantalla. */
       imagenes: readonly DatosImagen[];
-      /** Frases de la franja inferior, una por imagen. */
-      pilares?: readonly string[];
+      /** Franja inferior, una entrada por imagen. Cada una lleva a su frente (`#seguimiento-y-control`). */
+      pilares?: readonly EnlaceNav[];
     }
   | (DatosHero & {
       /** Interiores: fondo claro, imagen opcional a la derecha. */
@@ -51,7 +51,8 @@ const PASO_S = 3;
 
 function HeroCompact({ titulo, bajada, cta, ctaSecundario, imagenes, pilares }: Extract<HeroProps, { variante: "compact" }>) {
   return (
-    <section className="relative flex min-h-[40rem] flex-col overflow-hidden bg-bg-inverse pt-28 sm:min-h-[44rem] lg:h-[min(100svh,58rem)]">
+    // data-header-claro: mientras se vea el hero, el menú va transparente con letra blanca (Header).
+    <section data-header-claro className="relative flex min-h-[40rem] flex-col overflow-hidden bg-bg-inverse pt-28 sm:min-h-[44rem] lg:h-[min(100svh,58rem)]">
       <div className="pointer-events-none absolute -inset-[4%]" aria-hidden>
         {imagenes.slice(0, 4).map((img, i) => (
           <Image
@@ -92,13 +93,15 @@ function HeroCompact({ titulo, bajada, cta, ctaSecundario, imagenes, pilares }: 
       {pilares && pilares.length > 0 ? (
         <ul className="relative z-10 grid grid-cols-2 border-t border-on-dark/18 lg:grid-cols-4">
           {pilares.map((pilar, i) => (
-            <li
-              key={pilar}
-              className="hero-pilar border-on-dark/12 px-5 pb-5 pt-4 text-body-sm font-semibold text-text-on-dark odd:border-r lg:border-r lg:last:border-r-0 sm:px-8"
-              style={{ animationDelay: `${i * PASO_S}s` }}
-            >
-              <span className="hero-barra mb-3 block h-0.5 bg-accent" style={{ animationDelay: `${i * PASO_S}s` }} aria-hidden />
-              {pilar}
+            <li key={pilar.ruta} className="border-on-dark/12 odd:border-r lg:border-r lg:last:border-r-0">
+              <a
+                href={pilar.ruta}
+                className="hero-pilar block px-5 pb-5 pt-4 text-body-sm font-semibold text-text-on-dark transition-colors hover:bg-on-dark/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent sm:px-8"
+                style={{ animationDelay: `${i * PASO_S}s` }}
+              >
+                <span className="hero-barra mb-3 block h-0.5 bg-accent" style={{ animationDelay: `${i * PASO_S}s` }} aria-hidden />
+                {pilar.etiqueta}
+              </a>
             </li>
           ))}
         </ul>

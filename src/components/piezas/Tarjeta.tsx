@@ -2,6 +2,7 @@ import { cn } from "@/lib/cn";
 import { Cita } from "@/components/ui/Cita";
 import { Enlace } from "@/components/ui/Enlace";
 import { ItemLista } from "@/components/piezas/ItemLista";
+import { Icono, type NombreIcono } from "@/components/ui/Icono";
 import { Imagen, type DatosImagen } from "@/components/ui/Imagen";
 import { Texto } from "@/components/ui/Texto";
 import { Titulo } from "@/components/ui/Titulo";
@@ -10,6 +11,10 @@ import type { EnlaceNav } from "@/lib/navegacion";
 /** Todo es opcional salvo el título. Un caso, un sector, una persona o una solución son datos, no tarjetas distintas. */
 export type DatosTarjeta = {
   titulo: string;
+  /** Ancla para enlazar la tarjeta (`#seguimiento-y-control`). */
+  id?: string;
+  /** Ícono de línea sobre el título. */
+  icono?: NombreIcono;
   antetitulo?: string;
   texto?: string;
   /** Viñetas bajo el texto. */
@@ -37,6 +42,8 @@ const DENSIDADES: Record<DensidadTarjeta, string> = {
 
 export function Tarjeta({
   titulo,
+  id,
+  icono,
   antetitulo,
   texto,
   lista,
@@ -51,14 +58,16 @@ export function Tarjeta({
   const compacta = densidad === "compacta";
   return (
     <article
+      id={id}
       className={cn(
-        "flex h-full flex-col border border-border-subtle bg-bg-panel shadow-card transition-all duration-300",
+        "flex h-full scroll-mt-36 flex-col border border-border-subtle bg-bg-panel shadow-card transition-all duration-300",
         DENSIDADES[densidad],
         enlace && "hover:border-accent/30 hover:shadow-card-accent-hover",
         className,
       )}
     >
       {imagen ? <Imagen {...imagen} sizes="(max-width: 640px) 100vw, 33vw" className="mb-5 rounded-card-sm" /> : null}
+      {icono ? <Icono nombre={icono} className="mb-4" /> : null}
       {antetitulo ? (
         <Texto rol="label" className="mb-2">
           {antetitulo}

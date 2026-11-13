@@ -8,6 +8,8 @@ import { CTA_PRINCIPAL, RUTAS } from "./mapa";
 
 const SOLUCIONES = [
   {
+    id: "informacion-y-visibilidad",
+    icono: "tablero",
     titulo: "Información y visibilidad",
     lista: [
       "Integración de fuentes de información",
@@ -16,6 +18,8 @@ const SOLUCIONES = [
     ],
   },
   {
+    id: "seguimiento-y-control",
+    icono: "verificacion",
     titulo: "Seguimiento y control",
     lista: [
       "Seguimiento de procesos y compromisos",
@@ -24,6 +28,8 @@ const SOLUCIONES = [
     ],
   },
   {
+    id: "analitica-e-inteligencia",
+    icono: "tendencia",
     titulo: "Analítica e inteligencia",
     lista: [
       "Análisis de información y tendencias",
@@ -32,6 +38,8 @@ const SOLUCIONES = [
     ],
   },
   {
+    id: "gestion-y-mejora",
+    icono: "objetivo",
     titulo: "Gestión y mejora",
     lista: [
       "Conexión entre objetivos e indicadores",
@@ -54,7 +62,8 @@ export const INICIO = {
       { src: "/verticals/operaciones_campo_servicios_distribuidos.webp", alt: "" },
       { src: "/solutions/analitica_avanzada_machine_learning.webp", alt: "" },
     ],
-    pilares: SOLUCIONES.map((s) => s.titulo),
+    /** Cada pilar lleva a su frente en el home; en la fase 2 del ADR 0008, a su página. */
+    pilares: SOLUCIONES.map((s) => ({ etiqueta: s.titulo, ruta: `#${s.id}` })),
   },
 
   /** Solo lo que LATCON usa de verdad. Microsoft y LoRaWAN van sin su logo: su uso exige licencia de socio. */
@@ -83,7 +92,6 @@ export const INICIO = {
       bajada: "Cada uno resuelve una parte de la gestión. Empezamos por el que más pesa hoy en tu operación.",
     },
     tarjetas: SOLUCIONES,
-    enlace: { etiqueta: "Ver todas las soluciones →", ruta: RUTAS.soluciones },
   },
 
   pausa: {

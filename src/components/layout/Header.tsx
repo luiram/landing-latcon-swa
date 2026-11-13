@@ -29,15 +29,23 @@ const RETRASO_CIERRE_MS = 150;
 const focoAnillo =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent";
 
-function claseItem(activo: boolean, abierto = false) {
+function claseItem(activo: boolean, abierto = false, claro = false) {
   return cn(
     "inline-flex items-center gap-1 rounded-pill px-3 py-1 text-body-sm tracking-tight transition-colors duration-200",
     focoAnillo,
-    activo || abierto
-      ? "bg-bg-warm/60 font-semibold text-text-strong"
-      : "font-medium text-text-strong/90 hover:bg-glass-edge/40 hover:text-text-strong",
+    claro
+      ? activo || abierto
+        ? "bg-on-dark/14 font-semibold text-text-on-dark"
+        : "font-medium text-text-on-dark/90 hover:bg-on-dark/10 hover:text-text-on-dark"
+      : activo || abierto
+        ? "bg-bg-warm/60 font-semibold text-text-strong"
+        : "font-medium text-text-strong/90 hover:bg-glass-edge/40 hover:text-text-strong",
   );
 }
+
+/** Desplazamiento mínimo para ocultar o mostrar el menú, y altura desde la que se oculta al bajar. */
+const UMBRAL_PX = 6;
+const OCULTAR_DESDE_PX = 160;
 
 type PanelProps = {
   entrada: Desplegable;
@@ -113,6 +121,11 @@ export function Header({ menu, cta, logo, textos }: HeaderProps) {
   const [movilAbierto, setMovilAbierto] = useState(false);
   const [grupoMovil, setGrupoMovil] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  /** Sobre un hero oscuro marcado con data-header-claro: barra transparente y letra blanca (ADR 0008). */
+  const [sobreHero, setSobreHero] = useState(false);
+  /** Se oculta al bajar y reaparece al subir (ADR 0008). */
+  const [oculto, setOculto] = useState(false);
+  const ultimoY = useRef(0);
 
   const headerRef = useRef<HTMLDivElement>(null);
   const botones = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -144,13 +157,26 @@ export function Header({ menu, cta, logo, textos }: HeaderProps) {
     [programarCierre],
   );
 
-  // Sombra más suave al hacer scroll.
+  // Al hacer scroll: sombra más suave, transparencia sobre el hero y ocultar al bajar / mostrar al subir.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      const hero = document.querySelector<HTMLElement>("[data-header-claro]");
+      setSobreHero(hero ? y < hero.offsetHeight - 72 : false);
+      const delta = y - ultimoY.current;
+      if (Math.abs(delta) >= UMBRAL_PX) {
+        if (delta > 0 && y > OCULTAR_DESDE_PX && !abierto && !movilAbierto) setOculto(true);
+        else if (delta < 0) setOculto(false);
+        ultimoY.current = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname, abierto, movilAbierto]);
+
+  const claro = sobreHero && !abierto && !movilAbierto;
 
   // Al navegar se cierra todo.
   useEffect(() => {
@@ -193,14 +219,23 @@ export function Header({ menu, cta, logo, textos }: HeaderProps) {
 
   return (
     <>
-      <header className="pointer-events-none fixed left-0 right-0 top-3 z-50 flex justify-center px-4 sm:top-4 sm:px-6">
+      <header
+        className={cn(
+          "pointer-events-none fixed left-0 right-0 top-3 z-50 flex justify-center px-4 transition-transform duration-300 ease-out-soft sm:top-4 sm:px-6",
+          oculto && "-translate-y-[calc(100%+1.5rem)]",
+        )}
+        // Si el foco de teclado entra al menú oculto, vuelve a mostrarse.
+        onFocusCapture={() => setOculto(false)}
+      >
         <div
           ref={headerRef}
           className={cn(
             "pointer-events-auto relative flex h-[48px] w-full max-w-[min(75rem,calc(100vw-2rem))] items-center gap-2 rounded-pill border px-3 backdrop-blur-2xl backdrop-saturate-[110%] transition-[box-shadow,border-color,background-color,backdrop-filter] duration-300 sm:gap-2.5 sm:px-3.5",
-            scrolled
-              ? "border-glass-edge/26 bg-bg-glass/82 shadow-glass-scrolled backdrop-brightness-[1.06] backdrop-contrast-[0.96]"
-              : "border-glass-edge/20 bg-bg-glass/68 shadow-glass backdrop-brightness-[1.18] backdrop-contrast-[0.92]",
+            claro
+              ? "border-on-dark/15 bg-transparent shadow-none backdrop-blur-none"
+              : scrolled
+                ? "border-glass-edge/26 bg-bg-glass/82 shadow-glass-scrolled backdrop-brightness-[1.06] backdrop-contrast-[0.96]"
+                : "border-glass-edge/20 bg-bg-glass/68 shadow-glass backdrop-brightness-[1.18] backdrop-contrast-[0.92]",
           )}
         >
           <Link
@@ -214,7 +249,7 @@ export function Header({ menu, cta, logo, textos }: HeaderProps) {
             <img
               src={logo.src}
               alt={logo.alt}
-              className="h-[46px] w-auto max-h-full object-contain object-left"
+              className={cn("h-[46px] w-auto max-h-full object-contain object-left transition-[filter] duration-300", claro && "brightness-0 invert")}
               draggable={false}
             />
           </Link>
@@ -227,7 +262,7 @@ export function Header({ menu, cta, logo, textos }: HeaderProps) {
                   <Link
                     key={entrada.ruta}
                     href={entrada.ruta}
-                    className={claseItem(activo)}
+                    className={claseItem(activo, false, claro)}
                     aria-current={activo ? "page" : undefined}
                   >
                     {entrada.etiqueta}
@@ -242,7 +277,7 @@ export function Header({ menu, cta, logo, textos }: HeaderProps) {
                       botones.current[entrada.id] = el;
                     }}
                     type="button"
-                    className={claseItem(activo, estaAbierto)}
+                    className={claseItem(activo, estaAbierto, claro)}
                     aria-expanded={estaAbierto}
                     aria-controls={`menu-${entrada.id}`}
                     onPointerDown={(e) => {
@@ -289,7 +324,10 @@ export function Header({ menu, cta, logo, textos }: HeaderProps) {
             <button
               type="button"
               className={cn(
-                "inline-flex size-9 items-center justify-center rounded-pill border border-glass-edge/36 bg-bg-glass/55 text-text-strong shadow-glass-sm backdrop-blur-xl transition-colors hover:border-glass-edge/46 hover:bg-bg-glass/72 lg:hidden",
+                "inline-flex size-9 items-center justify-center rounded-pill border shadow-glass-sm backdrop-blur-xl transition-colors lg:hidden",
+                claro
+                  ? "border-on-dark/40 bg-on-dark/10 text-text-on-dark hover:bg-on-dark/18"
+                  : "border-glass-edge/36 bg-bg-glass/55 text-text-strong hover:border-glass-edge/46 hover:bg-bg-glass/72",
                 focoAnillo,
               )}
               aria-expanded={movilAbierto}
