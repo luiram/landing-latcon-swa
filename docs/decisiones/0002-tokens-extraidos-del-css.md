@@ -81,3 +81,10 @@ El acento de interfaz pasa de `#f58220` a `#c2410c` (`--c-orange-700`) para cump
 
 ## Modificación · 2026-11-11 (paso 8a)
 Se revierte la modificación anterior por decisión de marca de la dirección: `#c2410c` se leía rojo y no está en la paleta corporativa. El acento vuelve a `#f58220` (`--c-orange-500`), igual que en `landing-v1`, con las mismas opacidades en los textos naranjas. Se elimina `--c-orange-700`. Se acepta que el acento no cumple WCAG 2.1 AA para texto: 2,6:1 con blanco y 2,4:1 sobre el fondo arena (el mínimo es 4,5:1). Ver ADR 0007, decisión 3.
+
+## Modificación · 2026-11-13 (paso 8b)
+La dirección aplica una variante de la opción B: el naranja se separa en dos tokens.
+- **Fondo de botones, bordes y foco:** `--color-accent` = `#f58220` (`--c-orange-500`), con letra blanca (`--color-on-accent`). Se mantiene la letra blanca por decisión de marca, aunque da 2,6:1 y no cumple AA.
+- **Texto naranja sobre fondo claro** (antetítulos, rótulos, numerales, enlaces, migas activas, mensajes de error de `/agenda`): `--color-accent-text` = `#b05508` (`--c-orange-700`), sin opacidad. Da 5,1:1 con blanco y 4,6:1 sobre arena: cumple AA.
+- Sobre fondo oscuro no hay texto naranja (el hero y la banda oscura usan blanco).
+- La página `global-error.tsx` y los enlaces del pie del correo (`api/src/lib/email.ts`) siguen la misma regla; el botón del correo queda en `#f58220` con letra blanca.

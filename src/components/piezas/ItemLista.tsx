@@ -6,7 +6,7 @@ type ItemListaProps = {
 export function ItemLista({ children }: ItemListaProps) {
   return (
     <li className="flex gap-2">
-      <span className="text-accent/70" aria-hidden>
+      <span className="text-accent-text" aria-hidden>
         ·
       </span>
       <span>{children}</span>

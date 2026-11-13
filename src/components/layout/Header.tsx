@@ -65,7 +65,7 @@ function PanelDesplegable({ entrada, pathname, onPointerEnter, onPointerLeave }:
         <div className={cn("grid gap-6", variosGrupos && "grid-cols-3")}>
           {entrada.grupos.map((grupo) => (
             <div key={grupo.titulo}>
-              <p className="text-label font-semibold uppercase tracking-eyebrow text-accent">{grupo.titulo}</p>
+              <p className="text-label font-semibold uppercase tracking-eyebrow text-accent-text">{grupo.titulo}</p>
               {grupo.frase ? <p className="mt-1.5 text-caption leading-body text-text-muted">{grupo.frase}</p> : null}
               <ul className="mt-3 space-y-1">
                 {grupo.enlaces.map((enlace) => (
@@ -73,7 +73,7 @@ function PanelDesplegable({ entrada, pathname, onPointerEnter, onPointerLeave }:
                     <Link
                       href={enlace.ruta}
                       className={cn(
-                        "-mx-2 block rounded-control px-2 py-1.5 text-body-sm font-medium text-text-strong transition-colors hover:bg-bg-warm hover:text-accent",
+                        "-mx-2 block rounded-control px-2 py-1.5 text-body-sm font-medium text-text-strong transition-colors hover:bg-bg-warm hover:text-accent-text",
                         focoAnillo,
                       )}
                       aria-current={pathname === enlace.ruta ? "page" : undefined}
@@ -356,7 +356,7 @@ export function Header({ menu, cta, logo, textos }: HeaderProps) {
                       <div id={`menu-movil-${entrada.id}`} className="space-y-4 px-4 pb-3 pt-1">
                         {entrada.grupos.map((grupo) => (
                           <div key={grupo.titulo}>
-                            <p className="text-label font-semibold uppercase tracking-eyebrow text-accent">
+                            <p className="text-label font-semibold uppercase tracking-eyebrow text-accent-text">
                               {grupo.titulo}
                             </p>
                             <ul className="mt-1.5">
@@ -364,7 +364,7 @@ export function Header({ menu, cta, logo, textos }: HeaderProps) {
                                 <li key={enlace.ruta}>
                                   <Link
                                     href={enlace.ruta}
-                                    className="block rounded-control py-2 text-body-sm font-medium text-text-strong hover:text-accent"
+                                    className="block rounded-control py-2 text-body-sm font-medium text-text-strong hover:text-accent-text"
                                     aria-current={pathname === enlace.ruta ? "page" : undefined}
                                   >
                                     {enlace.etiqueta}

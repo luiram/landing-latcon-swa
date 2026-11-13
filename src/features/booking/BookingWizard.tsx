@@ -103,7 +103,7 @@ function StepFooter({
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p className="mt-1.5 text-xs text-accent">{message}</p>;
+  return <p className="mt-1.5 text-xs text-accent-text">{message}</p>;
 }
 
 export function BookingWizard() {
@@ -324,7 +324,7 @@ export function BookingWizard() {
           <p className="text-sm text-text-muted">{t.step1Intro}</p>
           {slotsLoading ? (
             <div className="flex flex-col items-center gap-2 py-2 text-sm text-text-muted">
-              <Spinner className="h-6 w-6 text-accent" />
+              <Spinner className="h-6 w-6 text-accent-text" />
               <span>{t.loadingSlots}</span>
             </div>
           ) : null}
@@ -468,7 +468,7 @@ export function BookingWizard() {
               />
             </label>
           </div>
-          {formError ? <p className="text-sm text-accent">{formError}</p> : null}
+          {formError ? <p className="text-sm text-accent-text">{formError}</p> : null}
           <StepFooter
             stepLabel={stepLabelText}
             hint={t.continueHint}
@@ -519,7 +519,7 @@ export function BookingWizard() {
               />
             </label>
           </div>
-          {formError ? <p className="text-sm text-accent">{formError}</p> : null}
+          {formError ? <p className="text-sm text-accent-text">{formError}</p> : null}
           <StepFooter
             stepLabel={stepLabelText}
             hint={t.continueHint}
@@ -582,7 +582,7 @@ export function BookingWizard() {
               </span>
             </label>
             {consentError ? (
-              <p id="error-autorizacion" className="mt-2 text-sm text-accent">
+              <p id="error-autorizacion" className="mt-2 text-sm text-accent-text">
                 {t.errorConsent}
               </p>
             ) : null}
@@ -596,7 +596,7 @@ export function BookingWizard() {
               <span>{t.marketingConsent}</span>
             </label>
           </div>
-          {submitError ? <p className="text-sm text-accent">{submitError}</p> : null}
+          {submitError ? <p className="text-sm text-accent-text">{submitError}</p> : null}
           <StepFooter
             stepLabel={stepLabelText}
             onBack={() => setStep(3)}
@@ -616,7 +616,7 @@ export function BookingWizard() {
           <p className="text-base font-medium text-text-primary">{t.successTitle}</p>
           <p className="text-sm leading-relaxed text-text-muted">{t.successBody}</p>
           {successMeta && (successMeta.emailUser !== "sent" || successMeta.emailInternal !== "sent") ? (
-            <p className="text-sm text-accent">{t.emailPartialWarning}</p>
+            <p className="text-sm text-accent-text">{t.emailPartialWarning}</p>
           ) : null}
           <Link href="/" className="inline-flex text-sm font-semibold text-blue-mid-2 underline-offset-4 hover:underline">
             {t.homeLink}

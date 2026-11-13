@@ -36,7 +36,7 @@ export function EscaleraContextual({ escalones, actual, etiqueta }: EscaleraCont
                 <span
                   className={cn(
                     "block text-label font-bold tabular-nums tracking-label",
-                    esActual ? "text-on-accent/85" : "text-accent/80",
+                    esActual ? "text-on-accent/85" : "text-accent-text",
                   )}
                 >
                   {String(escalon.numero).padStart(2, "0")}
@@ -56,7 +56,7 @@ export function EscaleraContextual({ escalones, actual, etiqueta }: EscaleraCont
                     href={escalon.ruta}
                     className={cn(
                       base,
-                      "border-border-subtle bg-bg-panel text-text-primary hover:border-accent/40 hover:text-accent",
+                      "border-border-subtle bg-bg-panel text-text-primary hover:border-accent/40 hover:text-accent-text",
                       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                     )}
                   >

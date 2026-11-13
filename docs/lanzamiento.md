@@ -8,7 +8,7 @@ Referencias: [produccion.md](produccion.md) (operación diaria), [github-ci.md](
 
 **Decisiones que deben estar cerradas** (tabla "Decisiones abiertas" de `CLAUDE.md`):
 
-- [ ] Acento AA: aplicar o no la opción B (ADR 0002). Si se aplica, el correo de la API (`api/src/lib/email.ts`) también cambia y sale en el paso 2.
+- [x] Acento: textos naranjas en `#b05508` y botones en `#f58220` con letra blanca (ADR 0002, 2026-11-13). El correo de la API (`api/src/lib/email.ts`) también cambió y sale en el paso 3.
 
 **Estado local de `sitio-web`:**
 

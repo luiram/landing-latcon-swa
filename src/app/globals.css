@@ -32,7 +32,8 @@
   --c-blue-600: #4b688c;
 
   /* Naranjas: UI y marca son valores distintos a propósito (ADR 0002) */
-  --c-orange-500: #f58220; /* acento de interfaz: CTA, etiquetas, foco (naranja corporativo, ADR 0002) */
+  --c-orange-500: #f58220; /* acento de interfaz: fondo de botones, bordes, foco (naranja corporativo, ADR 0002) */
+  --c-orange-700: #b05508; /* texto naranja sobre fondo claro: 5,1:1 con blanco, 4,6:1 con arena (ADR 0002) */
   --c-orange-logo: #ff6a00; /* solo el logo; no usar en interfaz */
   --c-charcoal-logo: #2b2f33; /* solo el logo; no usar en interfaz */
 
@@ -63,6 +64,7 @@
   /* Acento */
   --color-accent: var(--c-orange-500);
   --color-on-accent: var(--c-white);
+  --color-accent-text: var(--c-orange-700); /* texto naranja: etiquetas, numerales, enlaces, errores */
 
   /* Texto */
   --color-text-primary: var(--c-gray-700);

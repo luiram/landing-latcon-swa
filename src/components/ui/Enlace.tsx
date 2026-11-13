@@ -9,8 +9,8 @@ type EnlaceProps = {
 };
 
 const TONOS = {
-  accent: "text-accent hover:text-text-primary",
-  normal: "text-text-primary hover:text-accent",
+  accent: "text-accent-text hover:text-text-primary",
+  normal: "text-text-primary hover:text-accent-text",
   "on-dark": "text-text-on-dark-muted hover:text-text-on-dark",
 } as const;
 

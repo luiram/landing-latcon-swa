@@ -58,7 +58,7 @@ export function NavAnclas({ anclas, etiqueta }: NavAnclasProps) {
                   className={cn(
                     "block rounded-pill px-3 py-1.5 text-body-sm leading-5 font-medium transition-colors",
                     "focus-visible:outline-2 focus-visible:outline-accent",
-                    actual ? "bg-accent/10 text-accent" : "text-text-muted hover:bg-bg-elevated hover:text-text-primary",
+                    actual ? "bg-accent/10 text-accent-text" : "text-text-muted hover:bg-bg-elevated hover:text-text-primary",
                   )}
                 >
                   {ancla.etiqueta}

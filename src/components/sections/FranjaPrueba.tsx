@@ -59,13 +59,13 @@ function Item({ titulo, linea, ruta, cifra, compact }: DatosPrueba & { compact: 
   const contenido = (
     <>
       {cifra ? (
-        <p className="mb-2 text-heading-sm leading-heading font-semibold tracking-heading text-accent">{cifra}</p>
+        <p className="mb-2 text-heading-sm leading-heading font-semibold tracking-heading text-accent-text">{cifra}</p>
       ) : null}
       <p
         className={cn(
           "font-semibold text-text-primary transition-colors",
           compact ? "text-body leading-title" : "text-title-sm leading-title tracking-title",
-          ruta && "group-hover:text-accent",
+          ruta && "group-hover:text-accent-text",
         )}
       >
         {titulo}
