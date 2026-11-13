@@ -34,6 +34,7 @@
   /* Naranjas: UI y marca son valores distintos a propósito (ADR 0002) */
   --c-orange-500: #f58220; /* acento de interfaz: fondo de botones, bordes, foco (naranja corporativo, ADR 0002) */
   --c-orange-700: #b05508; /* texto naranja sobre fondo claro: 5,1:1 con blanco, 4,6:1 con arena (ADR 0002) */
+  --c-orange-900: #7a3a06; /* solo el degradado del cierre del home, bajo letra blanca (ADR 0008) */
   --c-orange-logo: #ff6a00; /* solo el logo; no usar en interfaz */
   --c-charcoal-logo: #2b2f33; /* solo el logo; no usar en interfaz */
 
@@ -56,6 +57,9 @@
   --color-bg-inverse: var(--c-ink-950);
   --color-bg-glass: var(--c-sand-50); /* se usa con opacidad: bg-bg-glass/70 */
   --color-bg-tinted: color-mix(in srgb, var(--c-blue-500) 12%, var(--c-white)); /* páginas legales */
+  --color-bg-accent-soft: color-mix(in srgb, var(--c-orange-500) 9%, var(--c-white)); /* bandas del home (ADR 0008) */
+  --color-cta-from: var(--c-orange-900); /* degradado del cierre: letra blanca de 5,1:1 a 9:1 */
+  --color-cta-to: var(--c-orange-700);
 
   /* Azules */
   --color-blue-mid-1: var(--c-blue-500);
@@ -83,9 +87,11 @@
   --color-brand-orange: var(--c-orange-logo);
   --color-brand-charcoal: var(--c-charcoal-logo);
 
-  /* Tipografía: fuente del sistema (ADR 0002) */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    "Noto Sans", sans-serif;
+  /* Tipografía (ADR 0002, modificación 2026-11-13): Instrument Sans y, para una palabra del titular,
+     Libre Baskerville en cursiva. Las cargan layout.tsx con next/font y las sirve el propio sitio. */
+  --font-sans: var(--font-instrument), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-libre), Georgia, "Times New Roman", serif;
 
   /* Escala tipográfica por rol. Consolida los ~40 tamaños en uso. */
   --text-label: 0.6875rem; /* 11px · antetítulos en mayúscula, rótulos */
@@ -100,7 +106,8 @@
   --text-heading: 2rem; /* 32px · título de sección */
   --text-heading-lg: 2.25rem; /* 36px · título de sección destacado */
   --text-display-sm: 2.625rem; /* 42px · titular del hero, móvil */
-  --text-display: 3rem; /* 48px · titular del hero */
+  --text-display: 3rem; /* 48px · titular de páginas interiores */
+  --text-display-xl: 3.75rem; /* 60px · titular del home */
 
   /* Interlineado por rol */
   --leading-display: 1.1;
@@ -110,7 +117,7 @@
   --leading-body-loose: 1.92;
 
   /* Tracking por rol */
-  --tracking-display: 0;
+  --tracking-display: -0.02em;
   --tracking-heading: -0.02em;
   --tracking-title: -0.015em;
   --tracking-label: 0.12em;
@@ -178,70 +185,13 @@
 }
 
 /*
- * Velos sobre imagen oscura (Hero compact). Son los once velos de la landing, agrupados en
- * tres capas sin cambiar su orden: fondo (bajo el velo del texto), texto y luz (sobre él).
- * En una lista de fondos, el primero queda arriba.
+ * Velo del hero del home (ADR 0008): oscurece la secuencia de imágenes hacia los bordes y abajo,
+ * para que el titular centrado y la franja inferior se lean sobre cualquier imagen.
  */
-@utility velo-fondo {
+@utility velo-centro {
   background-image:
-    linear-gradient(
-      90deg,
-      rgba(7, 7, 9, 0.405) 0%,
-      rgba(10, 10, 12, 0.235) 26%,
-      rgba(14, 14, 16, 0.11) 48%,
-      rgba(10, 10, 12, 0.034) 68%,
-      transparent 87%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(8, 8, 10, 0.87) 0%,
-      rgba(10, 10, 12, 0.79) 14%,
-      rgba(12, 12, 15, 0.66) 28%,
-      rgba(14, 14, 18, 0.46) 44%,
-      rgba(12, 12, 14, 0.26) 58%,
-      rgba(11, 11, 13, 0.21) 64%,
-      rgba(9, 9, 11, 0.168) 70%,
-      rgba(8, 8, 10, 0.138) 74%,
-      rgba(7, 7, 9, 0.114) 80%,
-      rgba(6, 6, 8, 0.09) 86%,
-      rgba(5, 5, 7, 0.068) 92%,
-      rgba(6, 6, 7, 0.056) 100%
-    ),
-    radial-gradient(
-      ellipse 125% 85% at 22% 48%,
-      rgba(10, 10, 12, 0.028) 0%,
-      rgba(10, 10, 11, 0.018) 45%,
-      rgba(10, 10, 11, 0.032) 100%
-    ),
-    linear-gradient(rgba(0, 0, 0, 0.107), rgba(0, 0, 0, 0.107));
-}
-
-@utility velo-texto {
-  background-image: radial-gradient(
-    ellipse at left,
-    rgba(8, 8, 10, 0.505) 0%,
-    rgba(10, 10, 12, 0.248) 46%,
-    rgba(10, 10, 12, 0.058) 74%,
-    transparent 90%
-  );
-}
-
-@utility velo-luz {
-  --velo-suelo: linear-gradient(to top in oklab, rgba(12, 12, 14, 0.36) 0%, transparent 50%, transparent 42%);
-  --velo-luz:
-    linear-gradient(270deg, rgba(10, 10, 11, 0.07) 0%, rgba(9, 9, 10, 0.028) 28%, transparent 54%),
-    radial-gradient(ellipse 64% 74% at 84% 36%, rgba(11, 10, 10, 0.1) 0%, rgba(10, 9, 9, 0.038) 48%, transparent 78%),
-    radial-gradient(ellipse 118% 92% at 97% 5%, rgba(17, 15, 14, 0.14) 0%, rgba(12, 11, 11, 0.056) 40%, transparent 64%),
-    linear-gradient(90deg, transparent 54%, rgba(12, 12, 14, 0.042) 71%, rgba(11, 11, 12, 0.064) 86%, rgba(10, 10, 11, 0.078) 100%);
-  /* Móvil y tablet: un velo vertical más, entre la luz y el suelo */
-  background-image:
-    var(--velo-suelo),
-    linear-gradient(rgba(0, 0, 0, 0.54) 0%, rgba(0, 0, 0, 0.22) 50%, rgba(0, 0, 0, 0.46) 100%),
-    var(--velo-luz);
-
-  @media (width >= 64rem) {
-    background-image: var(--velo-suelo), var(--velo-luz);
-  }
+    linear-gradient(to top, rgba(10, 10, 14, 0.85) 0%, transparent 28%),
+    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(10, 10, 14, 0.5) 0%, rgba(10, 10, 14, 0.78) 100%);
 }
 
 html {
@@ -261,4 +211,92 @@ body {
 ::selection {
   background-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
   color: var(--color-text-primary);
+}
+
+/*
+ * Hero del home (ADR 0008): secuencia de imágenes con corte, zoom y desenfoque de movimiento.
+ * Cuatro imágenes en un ciclo de 12 s; cada una entra a los 0, 3, 6 y 9 s (animation-delay en línea).
+ * Con "reducir movimiento" queda fija la primera imagen.
+ */
+@keyframes hero-corte {
+  0% {
+    opacity: 0;
+    transform: scale(1.12) translateX(3%);
+    filter: blur(14px);
+  }
+  6% {
+    opacity: 1;
+    transform: scale(1.08) translateX(1%);
+    filter: blur(0);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.02) translateX(-1%);
+    filter: blur(0);
+  }
+  31% {
+    opacity: 0;
+    transform: scale(1) translateX(-3%);
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-pilar {
+  0%,
+  25% {
+    opacity: 1;
+  }
+  26%,
+  100% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes hero-barra {
+  0% {
+    transform: scaleX(0);
+  }
+  25% {
+    transform: scaleX(1);
+  }
+  26%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@utility hero-corte {
+  opacity: 0;
+  animation: hero-corte 12s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility hero-pilar {
+  animation: hero-pilar 12s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@utility hero-barra {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: hero-barra 12s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Logos de tecnologías: el SVG es la máscara y el color sale del token (bg-*). */
+@utility logo-mascara {
+  mask-image: var(--logo);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
 }

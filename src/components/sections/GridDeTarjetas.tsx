@@ -3,8 +3,9 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Encabezado, type DatosEncabezado } from "@/components/piezas/Encabezado";
 import { Tarjeta, type DatosTarjeta, type DensidadTarjeta } from "@/components/piezas/Tarjeta";
 import { Boton } from "@/components/ui/Boton";
+import { Enlace } from "@/components/ui/Enlace";
 import type { EnlaceNav } from "@/lib/navegacion";
-import { Seccion, type Variante } from "./Seccion";
+import { Seccion, type Fondo, type Variante } from "./Seccion";
 
 type GridDeTarjetasProps = {
   tarjetas: readonly DatosTarjeta[];
@@ -14,8 +15,10 @@ type GridDeTarjetasProps = {
   /** Por defecto: `compacta` en `compact`, `normal` en `full`. */
   densidad?: DensidadTarjeta;
   cta?: EnlaceNav;
+  /** Enlace de texto bajo la grilla, alineado a la izquierda. */
+  enlace?: EnlaceNav;
   variante?: Variante;
-  fondo?: "page" | "warm";
+  fondo?: Fondo;
   id?: string;
 };
 
@@ -33,6 +36,7 @@ export function GridDeTarjetas({
   columnas = 3,
   densidad,
   cta,
+  enlace,
   variante = "compact",
   fondo,
   id,
@@ -55,6 +59,12 @@ export function GridDeTarjetas({
           </Reveal>
         ))}
       </div>
+
+      {enlace ? (
+        <Reveal delay={0.1} className="mt-10">
+          <Enlace href={enlace.ruta}>{enlace.etiqueta}</Enlace>
+        </Reveal>
+      ) : null}
 
       {cta ? (
         <Reveal delay={0.1} className="mt-14 flex justify-center sm:mt-16">

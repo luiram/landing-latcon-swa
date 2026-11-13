@@ -22,6 +22,7 @@ const twMerge = extendTailwindMerge({
         "heading-lg",
         "display-sm",
         "display",
+        "display-xl",
       ],
       leading: ["display", "heading", "title", "body", "body-loose"],
       tracking: ["display", "heading", "title", "label", "eyebrow"],

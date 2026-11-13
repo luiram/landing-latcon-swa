@@ -23,7 +23,8 @@ export const RUTAS = {
   /** Escalón 6. Se eligió "agentes-ia" sobre "zero-touch" por búsqueda en español (paso 6, §1.6b). */
   agentesIa: "/soluciones/agentes-ia",
   desarrollo: "/desarrollo-a-la-medida",
-  metodo: "/metodo",
+  /** El método vive en el home desde el ADR 0008: ya no hay página /metodo. */
+  metodo: "/#metodo",
   nosotros: "/nosotros",
   agenda: "/agenda",
   recursos: "/recursos",
@@ -71,9 +72,10 @@ export const FAMILIAS: readonly GrupoNav[] = [
   },
 ];
 
-export const CTA_PRINCIPAL: EnlaceNav = { etiqueta: "Agenda tu diagnóstico gratuito", ruta: RUTAS.agenda };
+/** Lleva a /agenda: es el único destino de contacto del sitio. Texto cambiado en el ADR 0008. */
+export const CTA_PRINCIPAL: EnlaceNav = { etiqueta: "Contáctanos", ruta: RUTAS.agenda };
 
-/** Menú principal. Orden aprobado: Sectores · Soluciones · Método · Nosotros. Recursos queda fuera hasta definir su cadencia. */
+/** Menú principal: Sectores · Soluciones · Nosotros (sin Método desde el ADR 0008). Recursos queda fuera hasta definir su cadencia. */
 export const MENU: readonly EntradaMenu[] = [
   {
     tipo: "desplegable",
@@ -92,7 +94,6 @@ export const MENU: readonly EntradaMenu[] = [
       { etiqueta: "Ver las seis etapas", ruta: RUTAS.soluciones },
     ],
   },
-  { tipo: "enlace", etiqueta: "Método", ruta: RUTAS.metodo },
   { tipo: "enlace", etiqueta: "Nosotros", ruta: RUTAS.nosotros },
 ];
 
@@ -106,7 +107,7 @@ export const COLUMNAS_FOOTER: readonly GrupoNav[] = [
   {
     titulo: "Empresa",
     enlaces: [
-      { etiqueta: "Método", ruta: RUTAS.metodo },
+      { etiqueta: "Método de trabajo", ruta: RUTAS.metodo },
       { etiqueta: "Nosotros", ruta: RUTAS.nosotros },
       { etiqueta: "Lo que construimos", ruta: RUTAS.desarrollo },
       { etiqueta: "Agenda", ruta: RUTAS.agenda },
@@ -128,7 +129,6 @@ export const PAGINAS: Readonly<Record<string, PaginaMapa>> = {
   ...Object.fromEntries(ESCALONES.map((e) => [e.ruta, { etiqueta: e.nombre, padre: RUTAS.soluciones }])),
   [RUTAS.drones]: { etiqueta: "Drones", padre: RUTAS.soluciones },
   [RUTAS.desarrollo]: { etiqueta: "Lo que construimos", padre: RUTAS.inicio },
-  [RUTAS.metodo]: { etiqueta: "Método", padre: RUTAS.inicio },
   [RUTAS.nosotros]: { etiqueta: "Nosotros", padre: RUTAS.inicio },
   [RUTAS.agenda]: { etiqueta: "Agenda", padre: RUTAS.inicio },
   [RUTAS.recursos]: { etiqueta: "Recursos", padre: RUTAS.inicio },

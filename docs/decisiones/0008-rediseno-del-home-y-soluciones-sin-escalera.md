@@ -1,0 +1,49 @@
+# 0008 · Rediseño del home y soluciones sin escalera
+
+Fecha: 2026-11-13
+Estado: aceptada (paso 8b). Fase 1 (home) aplicada; fase 2 (resto del sitio) pendiente.
+
+## Contexto
+Con el sitio aprobado en el paso 8a, la dirección revisó el home contra diez sitios de referencia (Tryolabs, Mutt Data, Xmartlabs, Datatonic, phData, Wizeline, Arionkoder, Tulip, Samsara y Agrosmart). Conclusión: el home estaba ordenado y era corto, pero se veía plano. Tenía la fuente del sistema, un titular de 15 palabras, tres imágenes y cuatro secciones blancas seguidas. Además, la escalera de seis escalones se percibía complicada.
+
+Las opciones se compararon en una página de maquetas: cinco tipografías, tres distribuciones de fondos, tres heroes y dos formas de explicar qué pasa después del contacto.
+
+## Decisión
+**Fase 1 · home**
+- **Tipografía:** Instrument Sans y, para una palabra del titular, Libre Baskerville en cursiva (estilo Datatonic, opción 1D). Ver la modificación del ADR 0002.
+- **Titular:** "Inteligenc*IA* al servicio de la Gestión", con "IA" en naranja y la palabra en cursiva. "Gestión" va con mayúscula por decisión de la dirección. Bajada: "Gestión, tecnología e inteligencia para fortalecer la operación y los resultados."
+- **Botones:** "Método de trabajo" (lleva a `/#metodo`) y "Contáctanos". "Contáctanos" reemplaza a "Agenda tu diagnóstico gratuito" en todo el sitio y sigue llevando a `/agenda`, el único destino de contacto. Sale la nota "30 minutos · Sin compromiso · Te decimos con honestidad…" de todos los botones.
+- **Hero (7A):** secuencia de cuatro imágenes con corte, zoom y desenfoque de movimiento, 3 s cada una. Abajo, una franja con los cuatro frentes que se encienden al ritmo de las imágenes. Es animación CSS, no video. Con "reducir movimiento" queda fija la primera imagen.
+- **Salen** "Dónde ya trabajamos", "Para quién" y la escalera.
+- **Franja de tecnologías:** Microsoft Azure, Microsoft Fabric, Python, DJI, ESP32, LoRaWAN, Raspberry Pi y Arduino. Los logos vienen de Simple Icons (CC0). Microsoft y LoRaWAN van con su nombre y un ícono genérico, porque usar sus logos exige licencia de socio.
+- **Soluciones:** cuatro frentes con tres viñetas cada uno, con el texto de la dirección: Información y visibilidad, Seguimiento y control, Analítica e inteligencia, Gestión y mejora.
+- **Método:** las cuatro etapas, con texto y resultado, pasan al home. Se elimina `/metodo`. Sus dos bloques ("Por qué no cotizamos antes de entender" y "El método es nuestro. La escalera es suya") salen del sitio.
+- **Fondos (4A, estilo Datatonic):** hero oscuro, tecnologías en blanco, soluciones en degradado de blanco a tinte naranja, una pausa de imagen desenfocada ("Primero *entendemos*, luego construimos"), método sobre tinte naranja, cierre como tarjeta en degradado naranja oscuro con foto, y footer oscuro en todo el sitio.
+- **Cierre (8A):** "¿Hablamos de tu operación?" con tres pasos: Conversamos 30 minutos · Identificamos oportunidades de mejora · Te llevas una recomendación concreta.
+- **Menú:** Sectores · Soluciones · Nosotros. En el footer, "Método de trabajo" lleva a `/#metodo`.
+- **DJI:** se nombra, en la franja y en `/soluciones/drones`. Revierte la decisión del paso 8a (ADR 0007).
+
+**Fase 2 · resto del sitio (pendiente)**
+- Las seis páginas de escalón se reemplazan por cuatro, una por frente. Drones sigue aparte. `/soluciones` se rehace con los cuatro frentes.
+- Las páginas de sector dejan de hablar de escalones y enlazan al frente que corresponda. Sale `EscaleraContextual`.
+- Cambia la regla 8 de `CLAUDE.md` ("de X a Y", "Qué necesitas antes / Qué viene después"), junto con `contenido-sitio.md` y `recomendaciones-sitio.md`.
+- Como el sitio nuevo no está publicado, no hace falta redirigir las rutas viejas.
+
+## Componentes
+Las piezas nuevas no conocen su contenido (regla 4):
+- `FranjaLogos` y `BandaImagen` son secciones sin variantes, igual que las excepciones del ADR 0003.
+- `TextoRico` es una primitiva que pinta fragmentos en cursiva o en naranja dentro de un título.
+- Cambios a secciones y piezas existentes:
+  - `Hero` compact: la secuencia y los pilares.
+  - `BandaCTA`: `pasos` e `imagen` (con imagen se vuelve tarjeta en degradado).
+  - `Seccion`: fondos `acento` y `degradado`.
+  - `Tarjeta`: `lista`.
+  - `GridDeTarjetas`: `enlace`.
+  - `Timeline`: `fondo`.
+  - `Boton`: variante `claro`.
+  - `Titulo`: rol `display-xl` (60 px).
+
+## Consecuencias
+- El home mide 4.009 px a 1440 y tiene 378 palabras en `<main>`, dentro de la regla 2.
+- Las páginas interiores conservan el cierre anterior (`CIERRE_INTERIOR` en `inicio.ts`) hasta la fase 2.
+- El sitio deja de tener 20 páginas: 19 en la fase 1 y 17 tras la fase 2 (6 escalones pasan a 4 frentes).

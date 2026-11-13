@@ -1,135 +1,143 @@
 /**
- * Contenido del home. Fuente: docs/contenido-sitio.md §1 ("Seis bloques cortos, cinco con salida a una sección").
- * Solo en español hasta la fase de traducción (ADR 0004). La landing anterior sigue en src/config/content.ts.
+ * Contenido del home. Fuente: docs/contenido-sitio.md §1, rehecho en el ADR 0008 (2026-11-13):
+ * sin escalera, cuatro frentes de soluciones, método con sus cuatro etapas y franja de tecnologías.
+ * Solo en español hasta la fase de traducción (ADR 0004).
  * Sin cifras, sin casos y sin nombres de clientes (reglas 6 y 7 de CLAUDE.md).
  */
-import { CTA_PRINCIPAL, RUTAS, SECTORES } from "./mapa";
+import { CTA_PRINCIPAL, RUTAS } from "./mapa";
 
-const [energia, agroindustria, avicultura, floricultura] = SECTORES;
+const SOLUCIONES = [
+  {
+    titulo: "Información y visibilidad",
+    lista: [
+      "Integración de fuentes de información",
+      "Consolidación y organización de datos",
+      "Visualización de información para una visión más completa y oportuna",
+    ],
+  },
+  {
+    titulo: "Seguimiento y control",
+    lista: [
+      "Seguimiento de procesos y compromisos",
+      "Registro y trazabilidad de actividades",
+      "Verificación de información y evidencias",
+    ],
+  },
+  {
+    titulo: "Analítica e inteligencia",
+    lista: [
+      "Análisis de información y tendencias",
+      "Identificación de comportamientos y oportunidades",
+      "Detección de alertas y apoyo a la anticipación de riesgos",
+    ],
+  },
+  {
+    titulo: "Gestión y mejora",
+    lista: [
+      "Conexión entre objetivos e indicadores",
+      "Análisis de resultados y desviaciones",
+      "Gestión de decisiones y acciones de mejora",
+    ],
+  },
+] as const;
 
 export const INICIO = {
   hero: {
-    antetitulo: "Datos · Automatización · IA · Anticipación",
-    titulo: "¿Tu empresa ya tiene los datos pero todavía no puede usarlos para decidir a tiempo?",
-    bajada:
-      "Integramos tus datos, automatizamos tus procesos y construimos sistemas de IA que le dan a tu equipo señales claras para actuar — antes de que el problema sea visible.",
+    titulo: [{ texto: "Inteligenc", cursiva: true }, { texto: "IA", cursiva: true, acento: true }, " al servicio de la Gestión"],
+    bajada: "Gestión, tecnología e inteligencia para fortalecer la operación y los resultados.",
     cta: CTA_PRINCIPAL,
-    nota: "30 minutos · Sin compromiso · Te decimos con honestidad si somos el equipo indicado para tu caso",
-    /** Irá al autodiagnóstico (§8) cuando exista; mientras tanto, a la página que explica los seis escalones. */
-    enlaceSecundario: { etiqueta: "Averigua en qué escalón está tu operación →", ruta: RUTAS.soluciones },
-    imagen: {
-      src: "/hero-background.webp",
-      alt: "",
-      encuadre: { base: "68% center", sm: "70% center", lg: "84% center" },
-    },
-  },
-
-  dondeTrabajamos: {
-    encabezado: {
-      titulo: "Dónde ya trabajamos",
-      bajada:
-        "Operaciones industriales y agroindustriales, en campo y con conectividad intermitente. No llegamos a aprender tu sector con tu presupuesto.",
-    },
-    items: [
-      {
-        titulo: energia.etiqueta,
-        linea: "Eventos de operación, producción diferida e indicadores comparables entre campos",
-        ruta: energia.ruta,
-      },
-      {
-        titulo: agroindustria.etiqueta,
-        linea: "Cacao, aguacate y flores: captura en campo, trazabilidad y automatización de riego",
-        ruta: agroindustria.ruta,
-      },
-      { titulo: avicultura.etiqueta, linea: "Indicadores de lote capturados donde ocurren", ruta: avicultura.ruta },
-      {
-        titulo: floricultura.etiqueta,
-        linea: "Condiciones de invernadero y productividad por unidad de cultivo",
-        ruta: floricultura.ruta,
-      },
+    ctaSecundario: { etiqueta: "Método de trabajo", ruta: RUTAS.metodo },
+    /** Equipo, drones en campo, operación en terreno y tablero: 3 s cada una. */
+    imagenes: [
+      { src: "/hero-background.webp", alt: "" },
+      { src: "/verticals/agroindustria_gestion_campo.webp", alt: "" },
+      { src: "/verticals/operaciones_campo_servicios_distribuidos.webp", alt: "" },
+      { src: "/solutions/analitica_avanzada_machine_learning.webp", alt: "" },
     ],
+    pilares: SOLUCIONES.map((s) => s.titulo),
   },
 
-  /** El escalón que sugiere cada dolor no se imprime: decide a dónde enlaza (§1, #para-quien). */
-  paraQuien: {
-    encabezado: {
-      antetitulo: "Para quién",
-      titulo: "Trabajamos con empresas donde los datos, los sistemas y los equipos no están conectados",
-      bajada: "Cuatro situaciones que solemos oír en la primera conversación.",
-    },
-    tarjetas: [
-      {
-        titulo: "Datos sin análisis",
-        texto: "Tenemos los datos pero no podemos usarlos.",
-        enlace: { etiqueta: `${energia.etiqueta} →`, ruta: energia.ruta },
-      },
-      {
-        titulo: "Áreas que operan en silos",
-        texto: "Cada área trabaja con números distintos y nadie sabe cuál es el real.",
-        enlace: { etiqueta: `${agroindustria.etiqueta} →`, ruta: agroindustria.ruta },
-      },
-      {
-        titulo: "Operación distribuida o en campo",
-        texto: "Coordinamos todo por WhatsApp y nadie sabe quién hizo qué.",
-        enlace: { etiqueta: `${agroindustria.etiqueta} →`, ruta: agroindustria.ruta },
-      },
-      {
-        titulo: "Tecnología sin integración",
-        texto: "Tenemos varios sistemas pero ninguno le habla al otro.",
-        enlace: { etiqueta: "Ver todos los sectores →", ruta: RUTAS.sectores },
-      },
+  /** Solo lo que LATCON usa de verdad. Microsoft y LoRaWAN van sin su logo: su uso exige licencia de socio. */
+  tecnologias: {
+    titulo: "Tecnologías con las que trabajamos",
+    items: [
+      { nombre: "Microsoft Azure", logo: "/logos/tecnologias/nube.svg" },
+      { nombre: "Microsoft Fabric", logo: "/logos/tecnologias/capas.svg" },
+      { nombre: "Python", logo: "/logos/tecnologias/python.svg" },
+      { nombre: "DJI", logo: "/logos/tecnologias/dji.svg" },
+      { nombre: "ESP32", logo: "/logos/tecnologias/espressif.svg" },
+      { nombre: "LoRaWAN", logo: "/logos/tecnologias/antena.svg" },
+      { nombre: "Raspberry Pi", logo: "/logos/tecnologias/raspberrypi.svg" },
+      { nombre: "Arduino", logo: "/logos/tecnologias/arduino.svg" },
     ],
   },
 
   soluciones: {
     encabezado: {
       antetitulo: "Soluciones",
-      titulo: "Casi nadie necesita todo. Casi todos necesitan lo siguiente.",
-      bajada:
-        "Seis etapas en orden. La mayoría entra por la que le duele hoy, y avanza desde ahí. Nadie salta escalones: sin dato capturado no hay tablero, y sin tablero no hay predicción que sirva.",
+      titulo: "Cuatro frentes para fortalecer la gestión",
+      bajada: "Cada uno resuelve una parte de la gestión. Empezamos por el que más pesa hoy en tu operación.",
     },
-    tarjetas: [
-      {
-        titulo: "Definir y medir",
-        texto: "De la estrategia en el papel al indicador que alguien mira el lunes",
-        pie: "Escalón 1",
-        enlace: { etiqueta: "Ver la etapa →", ruta: RUTAS.estrategia },
-      },
-      {
-        titulo: "Capturar y ver",
-        texto: "Del cuaderno en el campo al tablero que se actualiza solo",
-        pie: "Escalones 2 · 3",
-        enlace: { etiqueta: "Ver las etapas →", ruta: RUTAS.captura },
-      },
-      {
-        titulo: "Automatizar y decidir",
-        texto: "De reaccionar cuando ya pasó a que no vuelva a pasar",
-        pie: "Escalones 4 · 5 · 6",
-        enlace: { etiqueta: "Ver las etapas →", ruta: RUTAS.automatizacion },
-      },
-    ],
+    tarjetas: SOLUCIONES,
+    enlace: { etiqueta: "Ver todas las soluciones →", ruta: RUTAS.soluciones },
   },
 
+  pausa: {
+    frase: ["Primero ", { texto: "entendemos", cursiva: true }, ", luego construimos"],
+    imagen: { src: "/solutions/arquitectura_sistemas.webp", alt: "" },
+  },
+
+  /** Antes en /metodo, que se eliminó (ADR 0008). Las páginas de sector usan solo los nombres de etapa y el enlace. */
   metodo: {
     encabezado: {
-      antetitulo: "Método",
-      titulo: "Así trabajamos: primero entendemos, luego construimos",
-      bajada: "Cada etapa tiene un entregable concreto. No avanzamos a la siguiente hasta que la anterior genera claridad.",
+      antetitulo: "Método de trabajo",
+      titulo: "Cuatro etapas, cada una con un entregable concreto",
+      bajada: "No avanzamos a la siguiente hasta que la anterior genera claridad.",
     },
+    etiquetaResultado: "Resultado",
     pasos: [
-      { titulo: "Entendemos el contexto" },
-      { titulo: "Diseñamos la solución" },
-      { titulo: "Construimos por etapas" },
-      { titulo: "Implementamos y ajustamos" },
+      {
+        titulo: "Entendemos el contexto",
+        texto:
+          "Conversamos contigo para entender cómo funciona hoy la operación, dónde están las fricciones y qué decisiones necesitan mejor soporte.",
+        resultado: "Claridad sobre el problema que realmente vale la pena resolver.",
+      },
+      {
+        titulo: "Diseñamos la solución",
+        texto: "Traducimos el diagnóstico en una propuesta concreta, para que veas la solución antes de invertir en desarrollarla.",
+        resultado: "Una solución clara, validada y alineada con tu realidad.",
+      },
+      {
+        titulo: "Construimos por etapas",
+        texto:
+          "Desarrollamos la solución con entregas parciales y validaciones continuas, enfocándonos primero en lo que más valor aporta.",
+        resultado: "Solución parcial funcionando, validada con usuarios reales antes de la entrega final.",
+      },
+      {
+        titulo: "Implementamos y ajustamos",
+        texto:
+          "Acompañamos la puesta en marcha y los ajustes necesarios para que la solución empiece a usarse bien y genere resultados desde el inicio.",
+        resultado: "Una solución funcionando en contexto real, con adopción y trazabilidad.",
+      },
     ],
-    enlace: { etiqueta: "Ver el método completo →", ruta: RUTAS.metodo },
+    enlace: { etiqueta: "Ver el método de trabajo →", ruta: RUTAS.metodo },
   },
 
+  /** 8A: los tres pasos de lo que pasa después de contactarnos, dentro del cierre (ADR 0008). */
   cierre: {
-    titulo: "Cada semana sin visibilidad tiene un costo. Averigüemos juntos si podemos ayudarte a reducirlo.",
-    texto:
-      "Agenda una sesión de diagnóstico de 30 minutos. Revisamos juntos cómo fluye tu operación, identificamos dónde se pierden datos, tiempo o decisiones — y te damos una recomendación concreta, aunque no trabajes con nosotros.",
+    titulo: "¿Hablamos de tu operación?",
+    texto: "Revisamos juntos cómo fluye tu operación y te damos una recomendación concreta, aunque no trabajes con nosotros.",
+    pasos: ["Conversamos 30 minutos", "Identificamos oportunidades de mejora", "Te llevas una recomendación concreta"],
     cta: CTA_PRINCIPAL,
-    nota: "Sin pitch de ventas · Sin compromiso · 30 minutos",
+    imagen: { src: "/hero-background.webp", alt: "Equipo revisando información en un portátil" },
   },
+} as const;
+
+/** Cierre de las páginas interiores: es el cierre que tenía el home antes del ADR 0008. */
+export const CIERRE_INTERIOR = {
+  titulo: "Cada semana sin visibilidad tiene un costo. Averigüemos juntos si podemos ayudarte a reducirlo.",
+  texto:
+    "Agenda una sesión de diagnóstico de 30 minutos. Revisamos juntos cómo fluye tu operación, identificamos dónde se pierden datos, tiempo o decisiones — y te damos una recomendación concreta, aunque no trabajes con nosotros.",
+  cta: CTA_PRINCIPAL,
+  nota: "Sin pitch de ventas · Sin compromiso · 30 minutos",
 } as const;

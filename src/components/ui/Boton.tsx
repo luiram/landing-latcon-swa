@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
-type VarianteBoton = "primario" | "secundario" | "inverso";
+type VarianteBoton = "primario" | "secundario" | "inverso" | "claro";
 
 type Comun = {
   children: React.ReactNode;
   className?: string;
-  /** `inverso` va sobre fondo oscuro. */
+  /** `inverso` va sobre fondo oscuro. `claro`: blanco sobre fondo de color (cierre del home, ADR 0008). */
   variante?: VarianteBoton;
   onClick?: React.MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
 };
@@ -35,6 +35,8 @@ const variantes: Record<VarianteBoton, string> = {
     "border border-border-subtle bg-bg-panel text-text-primary shadow-sm hover:border-blue-mid-1/35 hover:bg-bg-elevated hover:shadow-control-outline",
   inverso:
     "border border-on-dark/40 bg-on-dark/14 text-text-on-dark shadow-sm backdrop-blur-sm hover:border-on-dark/55 hover:bg-on-dark/22",
+  claro:
+    "bg-bg-panel text-text-strong shadow-sm hover:scale-[1.03] hover:bg-bg-elevated motion-reduce:hover:scale-100 motion-reduce:active:scale-100",
 };
 
 /** Botón o enlace con forma de botón. Con `href` es un enlace; sin él, un `<button>`. */

@@ -45,7 +45,7 @@ export default async function SectorPage({ params }: Parametros) {
       />
       <FranjaPrueba id="casos" variante="full" items={casos} />
       <Timeline id="metodo" variante="compact" {...COMUN_SECTOR.metodo} />
-      <BandaCTA variante="full" {...cierre} cta={COMUN_SECTOR.cta} nota={COMUN_SECTOR.nota} />
+      <BandaCTA variante="full" {...cierre} cta={COMUN_SECTOR.cta} />
     </LayoutPagina>
   );
 }

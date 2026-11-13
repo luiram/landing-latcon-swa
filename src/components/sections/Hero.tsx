@@ -6,6 +6,7 @@ import { Contenedor } from "@/components/ui/Contenedor";
 import { Enlace } from "@/components/ui/Enlace";
 import { Imagen, type DatosImagen } from "@/components/ui/Imagen";
 import { Texto } from "@/components/ui/Texto";
+import { TextoRico, type TextoEnriquecido } from "@/components/ui/TextoRico";
 import { Titulo } from "@/components/ui/Titulo";
 import type { EnlaceNav } from "@/lib/navegacion";
 
@@ -19,15 +20,22 @@ type DatosHero = {
   enlaceSecundario?: EnlaceNav;
 };
 
-/** Punto focal de la imagen de fondo (`object-position`) por ancho de pantalla. */
-type Encuadre = { base: string; sm?: string; lg?: string };
-
 export type HeroProps =
-  | (DatosHero & {
-      /** Home: titular sobre imagen oscura a todo el ancho. */
+  | {
+      /**
+       * Home (ADR 0008): titular centrado sobre una secuencia de imágenes con corte y desenfoque,
+       * dos botones y, abajo, una franja de frases que se encienden al ritmo de las imágenes.
+       */
       variante: "compact";
-      imagen: DatosImagen & { encuadre?: Encuadre };
-    })
+      titulo: TextoEnriquecido;
+      bajada?: string;
+      cta: EnlaceNav;
+      ctaSecundario?: EnlaceNav;
+      /** Entre 1 y 4 imágenes; cada una dura 3 s en pantalla. */
+      imagenes: readonly DatosImagen[];
+      /** Frases de la franja inferior, una por imagen. */
+      pilares?: readonly string[];
+    }
   | (DatosHero & {
       /** Interiores: fondo claro, imagen opcional a la derecha. */
       variante: "full";
@@ -38,70 +46,63 @@ export function Hero(props: HeroProps) {
   return props.variante === "compact" ? <HeroCompact {...props} /> : <HeroFull {...props} />;
 }
 
-function HeroCompact({
-  antetitulo,
-  titulo,
-  bajada,
-  cta,
-  nota,
-  enlaceSecundario,
-  imagen,
-}: Extract<HeroProps, { variante: "compact" }>) {
-  const encuadre = imagen.encuadre ?? { base: "center" };
-  const estiloEncuadre = {
-    "--encuadre": encuadre.base,
-    "--encuadre-sm": encuadre.sm ?? encuadre.base,
-    "--encuadre-lg": encuadre.lg ?? encuadre.sm ?? encuadre.base,
-  } as React.CSSProperties;
+/** Duración de cada imagen en la secuencia; el ciclo de 12 s está en globals.css (hero-corte). */
+const PASO_S = 3;
 
+function HeroCompact({ titulo, bajada, cta, ctaSecundario, imagenes, pilares }: Extract<HeroProps, { variante: "compact" }>) {
   return (
-    <section className="relative scroll-mt-36 overflow-hidden border-b border-on-dark/15 bg-bg-inverse pb-20 pt-32 sm:pb-28 sm:pt-36 lg:pb-32 lg:pt-40">
-      <div className="pointer-events-none absolute inset-0" aria-hidden style={estiloEncuadre}>
-        <Image
-          src={imagen.src}
-          alt={imagen.alt}
-          fill
-          priority
-          className="object-cover object-[var(--encuadre)] brightness-[0.894] contrast-[0.848] saturate-[0.708] sm:object-[var(--encuadre-sm)] lg:object-[var(--encuadre-lg)]"
-          sizes="100vw"
-        />
-        <div className="velo-fondo absolute inset-0" />
-        <div className="velo-texto absolute left-0 top-[10%] h-[66%] w-[min(62rem,72vw)] blur-[3px]" />
-        <div className="velo-luz absolute inset-0" />
+    <section className="relative flex min-h-[40rem] flex-col overflow-hidden bg-bg-inverse pt-28 sm:min-h-[44rem] lg:h-[min(100svh,58rem)]">
+      <div className="pointer-events-none absolute -inset-[4%]" aria-hidden>
+        {imagenes.slice(0, 4).map((img, i) => (
+          <Image
+            key={img.src}
+            src={img.src}
+            alt=""
+            fill
+            priority={i === 0}
+            sizes="100vw"
+            className={cn("hero-corte object-cover", i === 0 && "motion-reduce:opacity-100")}
+            style={{ animationDelay: `${i * PASO_S}s` }}
+          />
+        ))}
       </div>
+      <div className="velo-centro pointer-events-none absolute inset-0" aria-hidden />
 
-      <Contenedor className="relative z-10">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-14">
-          <Reveal className="lg:col-span-8 xl:col-span-9">
-            <div className="max-w-[34rem] sm:max-w-[38rem] lg:max-w-[46rem] xl:max-w-[52rem]">
-              {antetitulo ? (
-                <p className="inline-flex max-w-full rounded-pill border border-on-dark/12 bg-on-dark/[0.045] px-3.5 py-1.5 text-label font-medium uppercase tracking-label text-text-on-dark/90 text-shadow-glow backdrop-blur-[2px] sm:px-4 sm:text-caption sm:leading-4">
-                  {antetitulo}
-                </p>
-              ) : null}
-              <Titulo
-                nivel={1}
-                rol="display"
-                tono="on-dark"
-                className="mt-8 max-w-[min(100%,28.5rem)] text-shadow-display sm:mt-9 sm:max-w-[32.5rem] lg:mt-10 lg:max-w-[44rem] xl:max-w-[48rem]"
-              >
-                {titulo}
-              </Titulo>
-              {bajada ? (
-                <Texto
-                  rol="lead"
-                  tono="on-dark-muted"
-                  className="mt-10 max-w-[min(100%,31rem)] text-shadow-lead sm:mt-11 sm:max-w-[33.5rem] lg:mt-12 lg:max-w-[40.5rem] xl:max-w-[42.5rem]"
-                >
-                  {bajada}
-                </Texto>
-              ) : null}
-              <Acciones cta={cta} nota={nota} enlaceSecundario={enlaceSecundario} oscuro className="mt-[3.35rem] sm:mt-[3.85rem]" />
-            </div>
-          </Reveal>
-          <div className="hidden min-h-[min(52vh,400px)] lg:col-span-4 lg:block xl:col-span-3" aria-hidden />
-        </div>
+      <Contenedor className="relative z-10 flex flex-1 flex-col items-center justify-center pb-16 text-center sm:pb-20">
+        <Reveal className="flex flex-col items-center">
+          <Titulo nivel={1} rol="display-xl" tono="on-dark" className="max-w-[16ch] text-shadow-display">
+            <TextoRico texto={titulo} tono="on-dark" />
+          </Titulo>
+          {bajada ? (
+            <Texto rol="lead" tono="on-dark-muted" className="mt-6 max-w-[36rem] text-shadow-lead sm:mt-7">
+              {bajada}
+            </Texto>
+          ) : null}
+          <div className="mt-10 flex flex-wrap justify-center gap-3 sm:mt-11">
+            {ctaSecundario ? (
+              <Boton href={ctaSecundario.ruta} variante="inverso">
+                {ctaSecundario.etiqueta}
+              </Boton>
+            ) : null}
+            <Boton href={cta.ruta}>{cta.etiqueta}</Boton>
+          </div>
+        </Reveal>
       </Contenedor>
+
+      {pilares && pilares.length > 0 ? (
+        <ul className="relative z-10 grid grid-cols-2 border-t border-on-dark/18 lg:grid-cols-4">
+          {pilares.map((pilar, i) => (
+            <li
+              key={pilar}
+              className="hero-pilar border-on-dark/12 px-5 pb-5 pt-4 text-body-sm font-semibold text-text-on-dark odd:border-r lg:border-r lg:last:border-r-0 sm:px-8"
+              style={{ animationDelay: `${i * PASO_S}s` }}
+            >
+              <span className="hero-barra mb-3 block h-0.5 bg-accent" style={{ animationDelay: `${i * PASO_S}s` }} aria-hidden />
+              {pilar}
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { cn } from "@/lib/cn";
 import { Cita } from "@/components/ui/Cita";
 import { Enlace } from "@/components/ui/Enlace";
+import { ItemLista } from "@/components/piezas/ItemLista";
 import { Imagen, type DatosImagen } from "@/components/ui/Imagen";
 import { Texto } from "@/components/ui/Texto";
 import { Titulo } from "@/components/ui/Titulo";
@@ -11,6 +12,8 @@ export type DatosTarjeta = {
   titulo: string;
   antetitulo?: string;
   texto?: string;
+  /** Viñetas bajo el texto. */
+  lista?: readonly string[];
   cita?: string;
   /** Línea final separada: sectores, tecnologías, etapa. */
   pie?: string;
@@ -36,6 +39,7 @@ export function Tarjeta({
   titulo,
   antetitulo,
   texto,
+  lista,
   cita,
   pie,
   imagen,
@@ -67,6 +71,13 @@ export function Tarjeta({
         <Texto rol={compacta ? "small" : "body-sm"} className={cn("flex-1", compacta ? "mt-2" : "mt-3")}>
           {texto}
         </Texto>
+      ) : null}
+      {lista && lista.length > 0 ? (
+        <ul className={cn("flex-1 space-y-2 text-body-sm leading-body text-text-muted", compacta ? "mt-3" : "mt-4")}>
+          {lista.map((item) => (
+            <ItemLista key={item}>{item}</ItemLista>
+          ))}
+        </ul>
       ) : null}
       {cita ? <Cita className="mt-4">{cita}</Cita> : null}
       {pie ? (

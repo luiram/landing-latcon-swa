@@ -6,7 +6,7 @@ import { Boton } from "@/components/ui/Boton";
 import { Enlace } from "@/components/ui/Enlace";
 import { Texto } from "@/components/ui/Texto";
 import type { EnlaceNav } from "@/lib/navegacion";
-import { Seccion, type Variante } from "./Seccion";
+import { Seccion, type Fondo, type Variante } from "./Seccion";
 
 type TimelineProps = {
   pasos: readonly DatosPaso[];
@@ -20,6 +20,7 @@ type TimelineProps = {
   cta?: EnlaceNav;
   /** `compact`: solo los nombres de etapa en una línea. `full`: tarjetas con texto y resultado. */
   variante?: Variante;
+  fondo?: Fondo;
   id?: string;
 };
 
@@ -40,13 +41,14 @@ export function Timeline({
   enlace,
   cta,
   variante = "compact",
+  fondo,
   id,
 }: TimelineProps) {
   if (pasos.length === 0) return null;
   const compact = variante === "compact";
 
   return (
-    <Seccion id={id} variante={variante}>
+    <Seccion id={id} variante={variante} fondo={fondo}>
       {encabezado ? (
         <Reveal>
           <Encabezado {...encabezado} rol={compact ? "heading" : "heading-lg"} />

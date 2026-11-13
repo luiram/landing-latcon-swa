@@ -67,12 +67,14 @@ Actualizado: 2026-11-13 · Rama `sitio-web` (también en GitHub, sin PR) · En c
 | 7b · Instrumentación | Aprobado. Origen de la visita (UTM, página de entrada, referente) en `sessionStorage` y en la reserva; eventos de GA4 (`cta_click`, `scroll_depth`, embudo de `/agenda`); convención en `docs/utm.md` | `b8a68dc` |
 | 7c · SEO por página | Aprobado. `sitemap.xml` sale de `PAGINAS` (menos `PAGINAS_SIN_PUBLICAR`); imagen OG y tarjeta de X en todas las páginas; JSON-LD `Organization` con datos legales y `BreadcrumbList` en interiores; títulos con el nombre de la página y el término de búsqueda | `a2eb0c2` |
 | 8a · Revisión final (local) | Aprobado (2026-11-12). Hecho: página 404, `staticwebapp.config.json` en `public/`, idioma; auditoría de las 20 páginas; textos legales propios, Consent Mode básico, drones sin pulverización, casilla opcional de comunicaciones comerciales; sin obligación de RNBD (ADR 0007). Hallazgos importantes de la auditoría corregidos (títulos y descripciones SEO, frases sin comillas, escalones 1 y 6 con enlace, `/soluciones`, método de drones, H2 en `/metodo`, migas de 24 px, "Qué esperar" en `/agenda`). Hallazgos menores corregidos (todo el sitio en tú, enlaces con flecha de 24 px, título del home de 54 caracteres). Decisiones de 8a cerradas (avicultura, DJI, `/catalogo`, acento `#f58220`) y guía de lanzamiento en `docs/lanzamiento.md` | `21d229b` a `39705f7` |
-| 8b · Lanzamiento | **En curso.** Guía en `docs/lanzamiento.md`; cada acción que publica se autoriza por separado. Hecho: etiqueta `landing-v1` y rama `sitio-web` en GitHub; naranja de texto `#b05508` con botones `#f58220` y letra blanca (ADR 0002, 2026-11-13) | — |
+| 8b · Lanzamiento | **En curso.** Guía en `docs/lanzamiento.md`; cada acción que publica se autoriza por separado. Hecho: etiqueta `landing-v1` y rama `sitio-web` en GitHub; naranja de texto `#b05508` con botones `#f58220` y letra blanca (ADR 0002, 2026-11-13). **Rediseño (ADR 0008):** fase 1 (home, fuentes, footer oscuro, sin `/metodo`, botón "Contáctanos") hecha; fase 2 (4 páginas de soluciones en vez de 6 escalones, sectores sin escalera, DJI en drones) pendiente | — |
 
 **Decisiones abiertas**
 
 | Decisión | Dónde | Se cierra en |
 |---|---|---|
+| Fase 2 del rediseño: 4 páginas de soluciones, sectores sin escalera, cambio de la regla 8 | ADR 0008 | Antes de publicar |
+| Logos de Microsoft y LoRaWAN: hoy van como nombre con ícono genérico; logo solo si LATCON es socio con licencia | ADR 0008 | Cuando la dirección lo confirme |
 | Alinear la paleta de la web con la de las propuestas (`#152033`, `#16A34A`) | ADR 0002 | Decisión de marca, sin paso |
 | Publicar la migración `002` y la API en Azure (en ese orden, antes del front) | ADR 0006 | Paso 8 |
 | Volver obligatoria la autorización en la API cuando salga el formulario sin casilla | ADR 0006 | Después del lanzamiento |
@@ -82,7 +84,7 @@ Actualizado: 2026-11-13 · Rama `sitio-web` (también en GitHub, sin PR) · En c
 
 **Decidido en el paso 6:** escalón 6 en `/soluciones/agentes-ia`; `/recursos` queda fuera del sitio hasta definir su cadencia; `/lp/drones` se aplaza hasta tener video.
 
-**Conocido y aceptado:** no quedan enlaces internos rotos. Pendiente de material, no de código: capturas propias (sectores y `/desarrollo-a-la-medida`), fotos de drones y las etiquetas de `/nosotros` (hoy fuera). El error de lint en `src/app/global-error.tsx` ya estaba en `landing-v1`. `check:tokens -- --strict` pasa (0) y la paleta de Tailwind está desactivada: mantenerlo así. El home mide 4.108 px a 1440 (medido en el paso 8a) (landing: 5.879; límite: 6.130) y tiene 439 palabras en `<main>` (landing y límite: 992). El enlace secundario del hero va a `/soluciones` hasta que exista el autodiagnóstico (§8 de contenido).
+**Conocido y aceptado:** no quedan enlaces internos rotos. Pendiente de material, no de código: capturas propias (sectores y `/desarrollo-a-la-medida`), fotos de drones y las etiquetas de `/nosotros` (hoy fuera). El error de lint en `src/app/global-error.tsx` ya estaba en `landing-v1`. `check:tokens -- --strict` pasa (0) y la paleta de Tailwind está desactivada: mantenerlo así. El home mide 4.009 px a 1440 (medido el 2026-11-13, ADR 0008) (landing: 5.879; límite: 6.130) y tiene 378 palabras en `<main>` (landing y límite: 992).
 
 ## Comandos
 
@@ -119,5 +121,6 @@ No hay suite de pruebas. La verificación visual contra `landing-v1` (capturas, 
 ## Marca
 
 - Logo: `public/logo/logo_latcon.svg` (web y correos ACS). En la navbar, `h-[46px]` dentro de una barra `h-[48px]`. No reintroducir `logo_1_primary_horizontal*`.
+- Tipografía: Instrument Sans; Libre Baskerville en cursiva solo para una palabra de un título (`TextoRico`). Cargadas con `next/font` en `layout.tsx` (ADR 0002, 2026-11-13).
 - El naranja del logo (`--c-orange-logo`) no se usa en la interfaz. El naranja de interfaz tiene dos tokens (ADR 0002, 2026-11-13): `--color-accent` (`#f58220`, el corporativo de `landing-v1`) para fondo de botones, bordes y foco, con letra blanca (no cumple AA, aceptado); `--color-accent-text` (`#b05508`, cumple AA) para todo texto naranja sobre fondo claro, sin opacidad. No usar `text-accent`. `#c2410c` se probó y se revirtió porque se lee rojo.
-- No usar WhatsApp como CTA. El único CTA es agendar el diagnóstico (`/agenda`).
+- No usar WhatsApp como CTA. El único CTA lleva a `/agenda` y dice "Contáctanos" (`CTA_PRINCIPAL`, ADR 0008).

@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
  * El rol define el tamaño; el nivel, la jerarquía del documento. Son independientes:
  * un h2 puede verse como título de tarjeta y un h3 como título de sección.
  */
-export type RolTitulo = "display" | "heading-lg" | "heading" | "heading-sm" | "title" | "title-sm" | "item";
+export type RolTitulo = "display-xl" | "display" | "heading-lg" | "heading" | "heading-sm" | "title" | "title-sm" | "item";
 
 type TituloProps = {
   children: React.ReactNode;
@@ -15,6 +15,8 @@ type TituloProps = {
 };
 
 const ROLES: Record<RolTitulo, string> = {
+  /** Titular del home (ADR 0008). */
+  "display-xl": "text-display-sm leading-display tracking-display sm:text-display lg:text-display-xl",
   display: "text-display-sm leading-display tracking-display lg:text-display",
   "heading-lg": "text-heading-sm leading-heading tracking-heading sm:text-heading-lg",
   heading: "text-heading-sm leading-heading tracking-heading sm:text-heading",

@@ -33,7 +33,7 @@ Referencias: [produccion.md](produccion.md) (operación diaria), [github-ci.md](
 1. ✅ **Subir la etiqueta `landing-v1`** (`git push origin landing-v1`). Es el punto de retorno del front. Hecho el 2026-11-12.
 2. ✅ **Subir `sitio-web`** (`git push origin sitio-web`). Hecho el 2026-11-12; se vuelve a subir al cerrar cada cambio.
 3. **Revisar en local con el build de producción:** `npm run build` y `npm run preview:out` (http://localhost:3000).
-   - [ ] Las 20 páginas cargan y el menú lleva a todas; `/no-existe` muestra la página 404.
+   - [ ] Todas las páginas cargan y el menú lleva a todas; `/no-existe` muestra la página 404.
    - [ ] Aviso de cookies: Rechazar, Aceptar y "Configurar cookies" en el footer.
    - [ ] En móvil (o con el modo de dispositivo del navegador): menú, `/agenda` y una página de solución.
    - [ ] `/agenda` carga horarios de la API de producción (`localhost:3000` está en `ALLOWED_ORIGINS`). No se completa una reserva: la API publicada aún no guarda la autorización.
@@ -78,7 +78,7 @@ La API publicada hoy no lee estas columnas, así que la agenda sigue funcionando
 3. **Purgar la caché de Cloudflare** (Caching → Configuration → Purge Everything). El sitio pasa por el proxy de Cloudflare y podría servir HTML de la landing.
 4. **Comprobar en `https://latconservices.com`:**
    - [ ] El home nuevo carga, y también con `www` (redirección 301).
-   - [ ] `/sitemap.xml` lista 20 URL; `/robots.txt` apunta a él.
+   - [ ] `/sitemap.xml` lista todas las páginas publicadas (19 tras la fase 1 del ADR 0008; 17 tras la fase 2); `/robots.txt` apunta a él.
    - [ ] `/no-existe` responde 404 con la página propia, no con el home.
    - [ ] Compartir una URL en WhatsApp o LinkedIn muestra la imagen OG.
    - [ ] Cabeceras `X-Content-Type-Options` y `Referrer-Policy` presentes (F12 → Red).

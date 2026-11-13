@@ -88,3 +88,10 @@ La dirección aplica una variante de la opción B: el naranja se separa en dos t
 - **Texto naranja sobre fondo claro** (antetítulos, rótulos, numerales, enlaces, migas activas, mensajes de error de `/agenda`): `--color-accent-text` = `#b05508` (`--c-orange-700`), sin opacidad. Da 5,1:1 con blanco y 4,6:1 sobre arena: cumple AA.
 - Sobre fondo oscuro no hay texto naranja (el hero y la banda oscura usan blanco).
 - La página `global-error.tsx` y los enlaces del pie del correo (`api/src/lib/email.ts`) siguen la misma regla; el botón del correo queda en `#f58220` con letra blanca.
+
+## Modificación · 2026-11-13 (paso 8b, ADR 0008)
+- **Tipografía de marca:** sale la fuente del sistema. `--font-sans` pasa a Instrument Sans y `--font-serif` es Libre Baskerville en cursiva, solo para una palabra de algunos títulos (`TextoRico`). Las dos se cargan con `next/font/google` en `layout.tsx`: se descargan al compilar y las sirve el propio sitio.
+- **Escala:** `--text-display-xl` (60 px), solo para el titular del home. `--tracking-display` pasa de 0 a -0,02em.
+- **Colores nuevos:**
+  - `--c-orange-900` (`#7a3a06`) y los semánticos `--color-cta-from` y `--color-cta-to`, para el degradado del cierre del home. Llevan letra blanca de 5,1:1 a 9:1.
+  - `--color-bg-accent-soft`, tinte naranja al 9 % sobre blanco, para las bandas del home.

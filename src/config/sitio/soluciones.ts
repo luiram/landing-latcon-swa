@@ -7,7 +7,7 @@ import type { DatosImagen } from "@/components/ui/Imagen";
 import type { DatosPrueba } from "@/components/sections/FranjaPrueba";
 import type { EnlaceNav } from "@/lib/navegacion";
 import { CTA_PRINCIPAL, ESCALONES, FAMILIAS, RUTAS } from "./mapa";
-import { INICIO } from "./inicio";
+import { CIERRE_INTERIOR } from "./inicio";
 
 const escalon = (n: number) => ESCALONES[n - 1];
 
@@ -261,7 +261,7 @@ export const COMUN_ESCALON = {
   loQueCambia: "Lo que cambia",
   antes: "Qué necesitas antes",
   despues: "Qué viene después",
-  cierre: INICIO.cierre,
+  cierre: CIERRE_INTERIOR,
 };
 
 /** Tarjeta "antes" o "después" de una página de escalón. */
@@ -336,8 +336,8 @@ export const DRONES = {
       { titulo: "Construimos por etapas", texto: "Probamos y ajustamos la solución en condiciones reales." },
       { titulo: "Implementamos y ajustamos", texto: "Acompañamos la puesta en operación y la evolución de la solución." },
     ],
-    /** Mismas etapas que /metodo (auditoría del paso 8a). */
-    enlace: { etiqueta: "Ver el método completo →", ruta: RUTAS.metodo },
+    /** Mismas etapas que el método del home (ADR 0008). */
+    enlace: { etiqueta: "Ver el método de trabajo →", ruta: RUTAS.metodo },
   },
   /** Regla 8 de CLAUDE.md: "Qué necesitas antes" y "Qué viene después", cada uno con enlace. */
   antesYDespues: {
@@ -359,7 +359,6 @@ export const DRONES = {
     titulo: "¿Quieres conocer qué solución con drones puede aplicarse a tu operación?",
     texto: "Hablemos de tu proyecto.",
     cta: CTA_PRINCIPAL,
-    nota: INICIO.hero.nota,
   },
 };
 
@@ -388,7 +387,11 @@ export const SOLUCIONES_OVERVIEW = {
     id: ["definir-y-medir", "capturar-y-ver", "automatizar-y-decidir"][i],
     encabezado: {
       antetitulo: familia.titulo,
-      titulo: INICIO.soluciones.tarjetas[i].texto,
+      titulo: [
+        "De la estrategia en el papel al indicador que alguien mira el lunes",
+        "Del cuaderno en el campo al tablero que se actualiza solo",
+        "De reaccionar cuando ya pasó a que no vuelva a pasar",
+      ][i],
     },
     tarjetas: familia.enlaces.map((enlace) => {
       const numero = ESCALONES.find((e) => e.ruta === enlace.ruta)?.numero;
@@ -408,6 +411,6 @@ export const SOLUCIONES_OVERVIEW = {
     texto:
       "En el diagnóstico te decimos en cuál estás y cuál sigue, aunque la respuesta sea que todavía no necesitas lo que viniste a pedir.",
     cta: CTA_PRINCIPAL,
-    nota: INICIO.cierre.nota,
+    nota: CIERRE_INTERIOR.nota,
   },
 };

@@ -1,74 +1,13 @@
 /**
- * Contenido de /metodo, /nosotros y /desarrollo-a-la-medida.
- * Fuente: docs/contenido-sitio.md §5, §6 y §7. Solo en español hasta la fase de traducción (ADR 0004).
+ * Contenido de /agenda, /nosotros y /desarrollo-a-la-medida.
+ * Fuente: docs/contenido-sitio.md §5 y §6 (/metodo se eliminó en el ADR 0008). Solo en español hasta la fase de traducción (ADR 0004).
  * Sin cifras, casos ni clientes (reglas 6 y 7).
  */
 import { CTA_PRINCIPAL, ESCALONES, RUTAS } from "./mapa";
-import { INICIO } from "./inicio";
+import { CIERRE_INTERIOR } from "./inicio";
 
 const escalon = (n: number) => ESCALONES[n - 1];
 const irA = (n: number) => ({ etiqueta: `${escalon(n).nombre} →`, ruta: escalon(n).ruta });
-
-/** /metodo: las cuatro etapas textuales, cada una con su resultado, y dos bloques nuevos (§7). */
-export const METODO = {
-  ruta: RUTAS.metodo,
-  metadatos: {
-    titulo: "Método: consultoría de datos en cuatro etapas",
-    descripcion: "Cuatro etapas, cada una con un entregable concreto. No avanzamos a la siguiente hasta que la anterior genera claridad.",
-  },
-  hero: {
-    antetitulo: "Método",
-    titulo: INICIO.metodo.encabezado.titulo,
-    bajada: INICIO.metodo.encabezado.bajada,
-    cta: CTA_PRINCIPAL,
-  },
-  etapas: {
-    /** Sin encabezado, las etapas saltaban de H1 a H3 (auditoría del paso 8a). */
-    encabezado: { antetitulo: "Las cuatro etapas", titulo: "De la primera conversación a la solución funcionando" },
-    etiquetaResultado: "Resultado",
-    pasos: [
-      {
-        titulo: "Entendemos el contexto",
-        texto:
-          "Conversamos contigo para entender cómo funciona hoy la operación, dónde están las fricciones y qué decisiones necesitan mejor soporte.",
-        resultado: "Claridad sobre el problema que realmente vale la pena resolver.",
-      },
-      {
-        titulo: "Diseñamos la solución",
-        texto:
-          "Traducimos el diagnóstico en una propuesta concreta — para que veas la solución antes de invertir en desarrollarla.",
-        resultado: "Una solución clara, validada y alineada con tu realidad.",
-      },
-      {
-        titulo: "Construimos por etapas",
-        texto:
-          "Desarrollamos la solución con entregas parciales y validaciones continuas, enfocándonos primero en lo que más valor aporta.",
-        resultado: "Solución parcial funcionando, validada con usuarios reales antes de la entrega final.",
-      },
-      {
-        titulo: "Implementamos y ajustamos",
-        texto:
-          "Acompañamos la puesta en marcha y los ajustes necesarios para que la solución empiece a usarse bien y genere resultados desde el inicio.",
-        resultado: "Una solución funcionando en contexto real, con adopción y trazabilidad.",
-      },
-    ],
-    cierre: "Y cuando la solución ya funciona, la preparamos para crecer con más integración, analítica y automatización.",
-  },
-  bloques: [
-    {
-      titulo: "Por qué no cotizamos antes de entender",
-      texto:
-        "Antes de proponer nada hacemos un levantamiento sin supuestos: qué sistemas existen, qué datos hay de verdad, quién hace qué hoy y dónde se rompe. Suena obvio y casi nadie lo hace, porque toma tiempo y no se factura. Lo hacemos igual, porque una propuesta construida sobre supuestos se cae en la implementación — y ahí ya es caro para todos.",
-    },
-    {
-      titulo: "El método es nuestro. La escalera es suya.",
-      texto:
-        "Las cuatro etapas de arriba son cómo ejecutamos un proyecto. La escalera de seis escalones es hasta dónde llega tu operación. Un proyecto puede subir un escalón o dos; nadie sube seis de una vez. En el diagnóstico te decimos en cuál estás y cuál sigue, aunque la respuesta sea que todavía no necesitas lo que viniste a pedir.",
-      enlace: { etiqueta: "Ver las seis etapas →", ruta: RUTAS.soluciones },
-    },
-  ],
-  cierre: INICIO.cierre,
-};
 
 /** /agenda: qué esperar de la sesión, debajo del formulario (auditoría del paso 8a). Solo hechos confirmados. */
 export const AGENDA = {
@@ -76,7 +15,7 @@ export const AGENDA = {
     encabezado: {
       antetitulo: "Qué esperar",
       titulo: "Treinta minutos para saber por dónde empezar",
-      bajada: INICIO.cierre.nota,
+      bajada: CIERRE_INTERIOR.nota,
     },
     tarjetas: [
       {
@@ -132,7 +71,7 @@ export const NOSOTROS = {
       texto: "Implementación de estrategias operativas y gestión por resultados en distribución, telecomunicaciones y ventas.",
     },
   ],
-  cierre: INICIO.cierre,
+  cierre: CIERRE_INTERIOR,
 };
 
 /** /desarrollo-a-la-medida: capacidades por escalón. Solo texto hasta tener capturas propias (§9). */
@@ -182,6 +121,5 @@ export const DESARROLLO = {
     titulo: "Lo que construimos se te transfiere.",
     texto: "Sin dependencia del proveedor.",
     cta: CTA_PRINCIPAL,
-    nota: INICIO.hero.nota,
   },
 };

@@ -71,6 +71,8 @@ Treinta minutos de trabajo, no una decisión.
 
 # 1. Home
 
+> **Rehecho en el ADR 0008 (2026-11-13).** El contenido vigente del home está en `src/config/sitio/inicio.ts`: titular "InteligencIA al servicio de la Gestión", franja de tecnologías, cuatro frentes de soluciones, las cuatro etapas del método y un cierre con tres pasos. Salen "Dónde ya trabajamos", "Para quién" y la escalera. Lo que sigue en esta sección queda como historia.
+
 Seis bloques cortos, cinco con salida a una sección.
 
 ## #hero — [ACTUAL, se conserva]
@@ -531,7 +533,9 @@ Implementación de estrategias operativas y gestión por resultados en distribuc
 
 ---
 
-# 7. `/metodo` — [ACTUAL, completo]
+# 7. `/metodo` — [ELIMINADA, ADR 0008]
+
+> Las cuatro etapas pasaron al home (`/#metodo`). Lo que sigue queda como historia.
 
 Las cuatro etapas se conservan textuales, cada una con su resultado. Se agregan dos bloques:
 

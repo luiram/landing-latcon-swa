@@ -6,7 +6,7 @@ import type { DatosBloque } from "@/components/sections/TextoConImagen";
 import type { DatosPrueba } from "@/components/sections/FranjaPrueba";
 import type { EnlaceNav } from "@/lib/navegacion";
 import { CTA_PRINCIPAL, ESCALONES, RUTAS } from "./mapa";
-import { INICIO } from "./inicio";
+import { CIERRE_INTERIOR, INICIO } from "./inicio";
 
 type Familia = (typeof ESCALONES)[number]["familia"];
 
@@ -259,7 +259,6 @@ export const COMUN_SECTOR = {
   encabezadoLoQueHacemos: { titulo: "Lo que hacemos aquí, por etapa" },
   metodo: INICIO.metodo,
   cta: CTA_PRINCIPAL,
-  nota: INICIO.hero.nota,
 };
 
 /** /sectores: overview. */
@@ -283,5 +282,5 @@ export const SECTORES_OVERVIEW = {
     pie: `Suele empezar en el escalón ${s.empieza} · ${escalon(s.empieza).nombre}`,
     enlace: { etiqueta: "Ver el sector →", ruta: s.ruta },
   })),
-  cierre: INICIO.cierre,
+  cierre: CIERRE_INTERIOR,
 };
