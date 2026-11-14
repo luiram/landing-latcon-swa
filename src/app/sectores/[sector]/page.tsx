@@ -1,12 +1,11 @@
 import { notFound } from "next/navigation";
 import { LayoutPagina } from "@/components/layout/LayoutPagina";
 import { BandaCTA } from "@/components/sections/BandaCTA";
-import { EscaleraContextual } from "@/components/sections/EscaleraContextual";
 import { FranjaPrueba } from "@/components/sections/FranjaPrueba";
 import { Hero } from "@/components/sections/Hero";
+import { Recorrido } from "@/components/sections/Recorrido";
 import { TextoConImagen } from "@/components/sections/TextoConImagen";
 import { Timeline } from "@/components/sections/Timeline";
-import { ESCALONES } from "@/config/sitio/mapa";
 import { COMUN_SECTOR, SECTORES_PAGINAS } from "@/config/sitio/sectores";
 import { metadatosPagina } from "@/lib/metadatos";
 
@@ -25,23 +24,25 @@ export async function generateMetadata({ params }: Parametros) {
   return pagina ? metadatosPagina({ ...pagina.metadatos, ruta: pagina.ruta }) : {};
 }
 
-/** Página de sector (docs/recomendaciones-sitio.md §1.4 y §1.6). La plantilla es la misma para los cuatro. */
+/**
+ * Página de sector (S2, modelo Datatonic, ADR 0008), igual en los cuatro: hero en tarjeta · lo que solemos oír ·
+ * recorrido por las áreas de la operación, cada una con los frentes que intervienen · método · cierre.
+ */
 export default async function SectorPage({ params }: Parametros) {
   const { sector } = await params;
   const pagina = SECTORES_PAGINAS.find((s) => s.slug === sector);
   if (!pagina) notFound();
-  const { hero, dolor, empieza, loQueHacemos, casos, cierre } = pagina;
+  const { hero, dolor, recorrido, casos, cierre } = pagina;
 
   return (
     <LayoutPagina ruta={pagina.ruta} aRasDelFooter>
-      <Hero variante="full" {...hero} />
+      <Hero variante="full" tarjeta {...hero} />
       {dolor ? <TextoConImagen id="el-problema" variante="full" {...dolor} /> : null}
-      <EscaleraContextual etiqueta={COMUN_SECTOR.etiquetaEscalera} escalones={ESCALONES} actual={empieza} />
-      <TextoConImagen
-        id="lo-que-hacemos"
-        variante="full"
-        encabezado={COMUN_SECTOR.encabezadoLoQueHacemos}
-        bloques={loQueHacemos}
+      <Recorrido
+        id="recorrido"
+        encabezado={{ antetitulo: COMUN_SECTOR.recorrido.antetitulo, titulo: recorrido.titulo }}
+        etapas={recorrido.etapas}
+        fondo="degradado"
       />
       <FranjaPrueba id="casos" variante="full" items={casos} />
       <Timeline id="metodo" variante="compact" {...COMUN_SECTOR.metodo} />

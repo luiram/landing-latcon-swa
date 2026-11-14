@@ -1,8 +1,15 @@
 /** Tipos y utilidades de navegación. No contienen texto: el contenido vive en src/config/sitio/. */
+import type { NombreIcono } from "@/components/ui/Icono";
 
 export type EnlaceNav = {
   etiqueta: string;
   ruta: string;
+  /** Solo en desplegables: una línea bajo la etiqueta. */
+  descripcion?: string;
+  /** Solo en desplegables: ícono a la izquierda. */
+  icono?: NombreIcono;
+  /** Solo en desplegables: foto que se muestra al pasar el cursor (ADR 0008, menú M1). */
+  imagen?: string;
 };
 
 export type GrupoNav = {
@@ -37,13 +44,13 @@ export function normalizarRuta(ruta: string): string {
   return ruta;
 }
 
-/** Rutas a las que lleva una entrada del menú, incluidas las de sus grupos y su pie. */
+/**
+ * Rutas que marcan activa una entrada del menú: las de sus grupos y el primer enlace del pie (su página general).
+ * Los demás enlaces del pie pueden llevar a otra familia ("Ver soluciones" desde Sectores) y no cuentan.
+ */
 export function rutasDeEntrada(entrada: EntradaMenu): string[] {
   if (entrada.tipo === "enlace") return [entrada.ruta];
-  return [
-    ...entrada.grupos.flatMap((g) => g.enlaces.map((e) => e.ruta)),
-    ...(entrada.pie ?? []).map((e) => e.ruta),
-  ];
+  return [...entrada.grupos.flatMap((g) => g.enlaces.map((e) => e.ruta)), ...(entrada.pie ?? []).slice(0, 1).map((e) => e.ruta)];
 }
 
 /** La entrada está activa si la ruta actual es una de sus rutas o cuelga de ella. */

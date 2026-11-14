@@ -3,11 +3,10 @@
  * Fuente: docs/contenido-sitio.md §5 y §6 (/metodo se eliminó en el ADR 0008). Solo en español hasta la fase de traducción (ADR 0004).
  * Sin cifras, casos ni clientes (reglas 6 y 7).
  */
-import { CTA_PRINCIPAL, ESCALONES, RUTAS } from "./mapa";
+import { CTA_PRINCIPAL, RUTAS, frente, type IdFrente } from "./mapa";
 import { CIERRE_INTERIOR } from "./inicio";
 
-const escalon = (n: number) => ESCALONES[n - 1];
-const irA = (n: number) => ({ etiqueta: `${escalon(n).nombre} →`, ruta: escalon(n).ruta });
+const irA = (id: IdFrente) => ({ etiqueta: `${frente(id).nombre} →`, ruta: frente(id).ruta });
 
 /** /agenda: qué esperar de la sesión, debajo del formulario (auditoría del paso 8a). Solo hechos confirmados. */
 export const AGENDA = {
@@ -32,7 +31,7 @@ export const AGENDA = {
         antetitulo: "Al final",
         titulo: "Una recomendación concreta",
         texto:
-          "Te decimos en qué escalón estás y cuál sigue, aunque la respuesta sea que todavía no necesitas lo que viniste a pedir, y aunque no trabajes con nosotros.",
+          "Te decimos por dónde empezar y qué sigue, aunque la respuesta sea que todavía no necesitas lo que viniste a pedir, y aunque no trabajes con nosotros.",
       },
     ],
   },
@@ -74,7 +73,7 @@ export const NOSOTROS = {
   cierre: CIERRE_INTERIOR,
 };
 
-/** /desarrollo-a-la-medida: capacidades por escalón. Solo texto hasta tener capturas propias (§9). */
+/** /desarrollo-a-la-medida: capacidades por frente (ADR 0008). Solo texto hasta tener capturas propias (§9). */
 export const DESARROLLO = {
   ruta: RUTAS.desarrollo,
   metadatos: {
@@ -83,9 +82,9 @@ export const DESARROLLO = {
   },
   hero: {
     antetitulo: "Lo que construimos",
-    titulo: "Lo que construimos en cada escalón",
+    titulo: "Lo que construimos en cada frente",
     bajada:
-      "No somos una agencia que recibe especificaciones ni una consultora que entrega recomendaciones. El mismo equipo que entiende tu operación es el que escribe el código — y por eso la escalera se puede recorrer completa con un solo interlocutor.",
+      "No somos una agencia que recibe especificaciones ni una consultora que entrega recomendaciones. El mismo equipo que entiende tu operación es el que escribe el código — y por eso una solución se puede construir completa con un solo interlocutor.",
     cta: CTA_PRINCIPAL,
   },
   capacidades: [
@@ -96,7 +95,7 @@ export const DESARROLLO = {
         "Captura georreferenciada de parcelas y activos",
         "Integración con sensores y equipos en campo",
       ],
-      enlace: irA(2),
+      enlace: irA("informacion"),
     },
     {
       titulo: "Ver",
@@ -105,7 +104,7 @@ export const DESARROLLO = {
         "Tableros conectados a la fuente, sin consolidación manual",
         "Integración entre sistemas que hoy no se hablan",
       ],
-      enlace: irA(3),
+      enlace: irA("seguimiento"),
     },
     {
       titulo: "Decidir",
@@ -114,7 +113,7 @@ export const DESARROLLO = {
         "Modelos predictivos sobre operación real",
         "Agentes y sistemas multiagente",
       ],
-      enlace: irA(5),
+      enlace: irA("analitica"),
     },
   ],
   cierre: {

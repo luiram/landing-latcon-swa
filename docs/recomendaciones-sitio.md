@@ -6,6 +6,8 @@ Base de análisis: contenido publicado en latconservices.com
 
 ---
 
+> **ADR 0008 (2026-11-13):** la escalera de seis escalones y las tres familias se reemplazaron por cuatro frentes (Información y visibilidad, Seguimiento y control, Analítica e inteligencia, Gestión y mejora), y `/metodo` pasó al home. El sitio queda en 17 páginas. El resto de este documento se conserva como historia.
+
 ## 0. Resumen de decisiones
 
 | Frente | Decisión | Prioridad |

@@ -1,10 +1,12 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Boton } from "@/components/ui/Boton";
+import { Icono } from "@/components/ui/Icono";
 import { cn } from "@/lib/cn";
 import { entradaActiva, type EnlaceNav, type EntradaMenu } from "@/lib/navegacion";
 
@@ -54,9 +56,17 @@ type PanelProps = {
   onPointerLeave: (e: React.PointerEvent) => void;
 };
 
-/** Panel del desplegable de escritorio. Va justo después de su botón en el DOM para que Tab entre en él. */
+/**
+ * Panel del desplegable de escritorio. Va justo después de su botón en el DOM para que Tab entre en él.
+ * Con fotos en los enlaces (ADR 0008, menú M1): lista con ícono y una línea a la izquierda, y a la derecha
+ * la foto del enlace que tiene el cursor o el foco.
+ */
 function PanelDesplegable({ entrada, pathname, onPointerEnter, onPointerLeave }: PanelProps) {
-  const variosGrupos = entrada.grupos.length > 1;
+  const enlaces = entrada.grupos.flatMap((g) => g.enlaces);
+  const conFoto = enlaces.some((e) => e.imagen);
+  const [destacado, setDestacado] = useState(0);
+  const foto = enlaces[destacado];
+
   return (
     <div
       id={`menu-${entrada.id}`}
@@ -64,46 +74,51 @@ function PanelDesplegable({ entrada, pathname, onPointerEnter, onPointerLeave }:
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
     >
-      <div
-        className={cn(
-          "rounded-card border border-border-subtle bg-bg-page p-6 shadow-popover",
-          variosGrupos ? "w-[min(46rem,calc(100vw-2rem))]" : "w-72",
-        )}
-      >
-        <div className={cn("grid gap-6", variosGrupos && "grid-cols-3")}>
-          {entrada.grupos.map((grupo) => (
-            <div key={grupo.titulo}>
-              <p className="text-label font-semibold uppercase tracking-eyebrow text-accent-text">{grupo.titulo}</p>
-              {grupo.frase ? <p className="mt-1.5 text-caption leading-body text-text-muted">{grupo.frase}</p> : null}
-              <ul className="mt-3 space-y-1">
-                {grupo.enlaces.map((enlace) => (
-                  <li key={enlace.ruta}>
-                    <Link
-                      href={enlace.ruta}
-                      className={cn(
-                        "-mx-2 block rounded-control px-2 py-1.5 text-body-sm font-medium text-text-strong transition-colors hover:bg-bg-warm hover:text-accent-text",
-                        focoAnillo,
-                      )}
-                      aria-current={pathname === enlace.ruta ? "page" : undefined}
-                    >
-                      {enlace.etiqueta}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+      <div className="w-[min(54rem,calc(100vw-2rem))] rounded-card border border-border-subtle bg-bg-page p-5 shadow-popover">
+        <div className={cn("grid gap-5", conFoto && "grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]")}>
+          <ul className="space-y-1">
+            {enlaces.map((enlace, i) => (
+              <li key={enlace.ruta}>
+                <Link
+                  href={enlace.ruta}
+                  onPointerEnter={() => setDestacado(i)}
+                  onFocus={() => setDestacado(i)}
+                  className={cn(
+                    "flex items-center gap-3 rounded-card-sm px-2.5 py-2 transition-colors",
+                    i === destacado ? "bg-bg-accent-soft" : "hover:bg-bg-accent-soft",
+                    focoAnillo,
+                  )}
+                  aria-current={pathname === enlace.ruta ? "page" : undefined}
+                >
+                  {enlace.icono ? <Icono nombre={enlace.icono} className="size-10" /> : null}
+                  <span>
+                    <span className="block text-body-sm font-semibold text-text-strong">{enlace.etiqueta}</span>
+                    {enlace.descripcion ? (
+                      <span className="block text-caption leading-body text-text-muted">{enlace.descripcion}</span>
+                    ) : null}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {conFoto && foto?.imagen ? (
+            <div className="relative overflow-hidden rounded-card-sm bg-bg-inverse" aria-hidden>
+              <Image src={foto.imagen} alt="" fill sizes="22rem" className="object-cover opacity-80" />
+              <div className="absolute inset-0 bg-linear-to-t from-bg-inverse/90 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4">
+                <p className="text-title-sm font-semibold text-text-on-dark">{foto.etiqueta}</p>
+                {foto.descripcion ? <p className="mt-1 text-caption leading-body text-text-on-dark-muted">{foto.descripcion}</p> : null}
+              </div>
             </div>
-          ))}
+          ) : null}
         </div>
         {entrada.pie?.length ? (
-          <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-border-subtle pt-4">
+          <div className="mt-4 flex flex-wrap justify-between gap-3 border-t border-border-subtle pt-4">
             {entrada.pie.map((enlace) => (
               <Link
                 key={enlace.ruta}
                 href={enlace.ruta}
-                className={cn(
-                  "rounded-control text-body-sm font-semibold text-blue-mid-2 underline-offset-4 hover:underline",
-                  focoAnillo,
-                )}
+                className={cn("rounded-control text-body-sm font-semibold text-accent-text underline-offset-4 hover:underline", focoAnillo)}
               >
                 {enlace.etiqueta} →
               </Link>
@@ -394,9 +409,11 @@ export function Header({ menu, cta, logo, textos }: HeaderProps) {
                       <div id={`menu-movil-${entrada.id}`} className="space-y-4 px-4 pb-3 pt-1">
                         {entrada.grupos.map((grupo) => (
                           <div key={grupo.titulo}>
-                            <p className="text-label font-semibold uppercase tracking-eyebrow text-accent-text">
-                              {grupo.titulo}
-                            </p>
+                            {entrada.grupos.length > 1 ? (
+                              <p className="text-label font-semibold uppercase tracking-eyebrow text-accent-text">
+                                {grupo.titulo}
+                              </p>
+                            ) : null}
                             <ul className="mt-1.5">
                               {grupo.enlaces.map((enlace) => (
                                 <li key={enlace.ruta}>
@@ -416,7 +433,7 @@ export function Header({ menu, cta, logo, textos }: HeaderProps) {
                           <Link
                             key={enlace.ruta}
                             href={enlace.ruta}
-                            className="block text-body-sm font-semibold text-blue-mid-2"
+                            className="block text-body-sm font-semibold text-accent-text"
                           >
                             {enlace.etiqueta} →
                           </Link>

@@ -8,7 +8,7 @@ import { metadatosPagina } from "@/lib/metadatos";
 export const metadata = metadatosPagina({ ...DESARROLLO.metadatos, ruta: DESARROLLO.ruta });
 
 /**
- * /desarrollo-a-la-medida: el pilar 5, modo de entrega y no escalón (docs/recomendaciones-sitio.md §1.6b).
+ * /desarrollo-a-la-medida: el pilar 5, modo de entrega y no frente (docs/recomendaciones-sitio.md §1.6b).
  * Solo texto hasta tener capturas propias sin cliente identificable (docs/contenido-sitio.md §9).
  */
 export default function DesarrolloPage() {

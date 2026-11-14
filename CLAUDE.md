@@ -1,12 +1,12 @@
 # CLAUDE.md · Sitio web LATCON
 
-Sitio de LATIN CONSULTING SERVICES SAS en latconservices.com. Se está convirtiendo la landing publicada en un sitio de 21 páginas, en la rama `sitio-web`. La landing publicada está etiquetada como `landing-v1`.
+Sitio de LATIN CONSULTING SERVICES SAS en latconservices.com. Se está convirtiendo la landing publicada en un sitio de 17 páginas (ADR 0008), en la rama `sitio-web`. La landing publicada está etiquetada como `landing-v1`.
 
 ## Documentos que mandan
 
 No son sugerencias: son decisiones tomadas. Si algo parece equivocado, se discute antes de implementarlo; no se cambia por cuenta propia.
 
-- [docs/recomendaciones-sitio.md](docs/recomendaciones-sitio.md) — mapa de 21 páginas, 3 familias, sistema de diseño en 3 capas, qué se publica y qué no
+- [docs/recomendaciones-sitio.md](docs/recomendaciones-sitio.md) — mapa original de 21 páginas y sistema de diseño en 3 capas. La escalera y las 3 familias se reemplazaron por 4 frentes (ADR 0008)
 - [docs/contenido-sitio.md](docs/contenido-sitio.md) — el copy de cada página y las 3 reglas de redacción de la escalera
 - [docs/brief-drones.md](docs/brief-drones.md) — línea de drones
 - [docs/buenas-practicas-desarrollo.md](docs/buenas-practicas-desarrollo.md) — procedimiento de desarrollo LATCON
@@ -24,7 +24,7 @@ No son sugerencias: son decisiones tomadas. Si algo parece equivocado, se discut
 5. Dar a cada sección variante `compact` (home) y `full` (interiores), salvo las excepciones del ADR 0003.
 6. No inventar cifras, porcentajes ni testimonios. Hoy no hay ningún caso publicable.
 7. No nombrar clientes. No mencionar AgriCount en ninguna forma.
-8. Titular toda página de solución como "de X a Y", nunca con una categoría. Cerrarla con "Qué necesitas antes" y "Qué viene después", cada uno con enlace.
+8. Titular toda página de frente y de sector como "de X a Y", nunca con una categoría; el nombre del frente o del sector va como antetítulo. Cerrar cada página de frente con "Otros frentes", cada uno con enlace (ADR 0008).
 
 ## Cómo se trabaja
 
@@ -67,22 +67,24 @@ Actualizado: 2026-11-13 · Rama `sitio-web` (también en GitHub, sin PR) · En c
 | 7b · Instrumentación | Aprobado. Origen de la visita (UTM, página de entrada, referente) en `sessionStorage` y en la reserva; eventos de GA4 (`cta_click`, `scroll_depth`, embudo de `/agenda`); convención en `docs/utm.md` | `b8a68dc` |
 | 7c · SEO por página | Aprobado. `sitemap.xml` sale de `PAGINAS` (menos `PAGINAS_SIN_PUBLICAR`); imagen OG y tarjeta de X en todas las páginas; JSON-LD `Organization` con datos legales y `BreadcrumbList` en interiores; títulos con el nombre de la página y el término de búsqueda | `a2eb0c2` |
 | 8a · Revisión final (local) | Aprobado (2026-11-12). Hecho: página 404, `staticwebapp.config.json` en `public/`, idioma; auditoría de las 20 páginas; textos legales propios, Consent Mode básico, drones sin pulverización, casilla opcional de comunicaciones comerciales; sin obligación de RNBD (ADR 0007). Hallazgos importantes de la auditoría corregidos (títulos y descripciones SEO, frases sin comillas, escalones 1 y 6 con enlace, `/soluciones`, método de drones, H2 en `/metodo`, migas de 24 px, "Qué esperar" en `/agenda`). Hallazgos menores corregidos (todo el sitio en tú, enlaces con flecha de 24 px, título del home de 54 caracteres). Decisiones de 8a cerradas (avicultura, DJI, `/catalogo`, acento `#f58220`) y guía de lanzamiento en `docs/lanzamiento.md` | `21d229b` a `39705f7` |
-| 8b · Lanzamiento | **En curso.** Guía en `docs/lanzamiento.md`; cada acción que publica se autoriza por separado. Hecho: etiqueta `landing-v1` y rama `sitio-web` en GitHub; naranja de texto `#b05508` con botones `#f58220` y letra blanca (ADR 0002, 2026-11-13). **Rediseño (ADR 0008):** fase 1 (home, fuentes, footer oscuro, sin `/metodo`, botón "Contáctanos") hecha; fase 2 (4 páginas de soluciones en vez de 6 escalones, sectores sin escalera, DJI en drones) pendiente | — |
+| 8b · Lanzamiento | **En curso.** Guía en `docs/lanzamiento.md`; cada acción que publica se autoriza por separado. Hecho: etiqueta `landing-v1` y rama `sitio-web` en GitHub; naranja de texto `#b05508` con botones `#f58220` y letra blanca (ADR 0002, 2026-11-13). **Rediseño (ADR 0008):** fase 1 (home, fuentes, footer oscuro, sin `/metodo`, botón "Contáctanos") y fase 2 (4 páginas de frente en vez de 6 escalones, `/soluciones` y `/sectores` nuevas, sectores con recorrido por áreas, menú con foto, DJI en drones) hechas; 17 páginas | — |
 
 **Decisiones abiertas**
 
 | Decisión | Dónde | Se cierra en |
 |---|---|---|
-| Fase 2 del rediseño: 4 páginas de soluciones, sectores sin escalera, cambio de la regla 8 | ADR 0008 | Antes de publicar |
+| Respuesta "¿Tengo que cambiar los sistemas que ya uso?": hoy sin "No necesariamente" | ADR 0008 | Cuando la dirección lo confirme |
+| Agentes de IA en WhatsApp: confirmar que el equipo reporta y consulta por el chat y el agente registra (tarjeta de Seguimiento y control) | ADR 0008 | Antes de publicar |
+| Modelos de DJI en /soluciones/drones: solo los que LATCON opera. Los Agras (aspersión) no, mientras no haya certificación RAC 100 e ICA | ADR 0007 y 0008 | Cuando la dirección lo confirme |
 | Logos de Microsoft y LoRaWAN: hoy van como nombre con ícono genérico; logo solo si LATCON es socio con licencia | ADR 0008 | Cuando la dirección lo confirme |
 | Alinear la paleta de la web con la de las propuestas (`#152033`, `#16A34A`) | ADR 0002 | Decisión de marca, sin paso |
 | Publicar la migración `002` y la API en Azure (en ese orden, antes del front) | ADR 0006 | Paso 8 |
 | Volver obligatoria la autorización en la API cuando salga el formulario sin casilla | ADR 0006 | Después del lanzamiento |
 | En GA4: subir la retención a 14 meses, registrar las dimensiones personalizadas y marcar `generate_lead` como evento clave | docs/utm.md | Paso 8 |
 
-**Decidido en el paso 8a (2026-11-11):** avicultura se publica como sector, con su entrada por la captura de datos (sensores IoT); `/soluciones/drones` no nombra a DJI ni a sus modelos; `/catalogo` se elimina (ADR 0003); el acento vuelve a `#f58220` (ADR 0002).
+**Decidido en el paso 8a (2026-11-11):** avicultura se publica como sector, con su entrada por la captura de datos (sensores IoT); `/soluciones/drones` no nombra a DJI ni a sus modelos (revertido en el ADR 0008: se nombra la marca, sin modelos); `/catalogo` se elimina (ADR 0003); el acento vuelve a `#f58220` (ADR 0002).
 
-**Decidido en el paso 6:** escalón 6 en `/soluciones/agentes-ia`; `/recursos` queda fuera del sitio hasta definir su cadencia; `/lp/drones` se aplaza hasta tener video.
+**Decidido en el paso 6:** escalón 6 en `/soluciones/agentes-ia` (la escalera salió en el ADR 0008); `/recursos` queda fuera del sitio hasta definir su cadencia; `/lp/drones` se aplaza hasta tener video.
 
 **Conocido y aceptado:** no quedan enlaces internos rotos. Pendiente de material, no de código: capturas propias (sectores y `/desarrollo-a-la-medida`), fotos de drones y las etiquetas de `/nosotros` (hoy fuera). El error de lint en `src/app/global-error.tsx` ya estaba en `landing-v1`. `check:tokens -- --strict` pasa (0) y la paleta de Tailwind está desactivada: mantenerlo así. El home mide 4.009 px a 1440 (medido el 2026-11-13, ADR 0008) (landing: 5.879; límite: 6.130) y tiene 378 palabras en `<main>` (landing y límite: 992).
 

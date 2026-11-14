@@ -69,6 +69,8 @@ Treinta minutos de trabajo, no una decisión.
 
 ---
 
+> **ADR 0008 (2026-11-13):** el home, las soluciones y los sectores se rehicieron sin escalera. El contenido vigente de esas páginas está en `src/config/sitio/inicio.ts`, `soluciones.ts` y `sectores.ts`. Las secciones 1, 3 y 4 de este documento quedan como historia y como fuente del texto aprobado.
+
 # 1. Home
 
 > **Rehecho en el ADR 0008 (2026-11-13).** El contenido vigente del home está en `src/config/sitio/inicio.ts`: titular "InteligencIA al servicio de la Gestión", franja de tecnologías, cuatro frentes de soluciones, las cuatro etapas del método y un cierre con tres pasos. Salen "Dónde ya trabajamos", "Para quién" y la escalera. Lo que sigue en esta sección queda como historia.

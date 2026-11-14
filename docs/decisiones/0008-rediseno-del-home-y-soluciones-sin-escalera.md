@@ -1,7 +1,7 @@
 # 0008 · Rediseño del home y soluciones sin escalera
 
 Fecha: 2026-11-13
-Estado: aceptada (paso 8b). Fase 1 (home) aplicada; fase 2 (resto del sitio) pendiente.
+Estado: aceptada (paso 8b). Fase 1 (home) y fase 2 (resto del sitio) aplicadas.
 
 ## Contexto
 Con el sitio aprobado en el paso 8a, la dirección revisó el home contra diez sitios de referencia (Tryolabs, Mutt Data, Xmartlabs, Datatonic, phData, Wizeline, Arionkoder, Tulip, Samsara y Agrosmart). Conclusión: el home estaba ordenado y era corto, pero se veía plano. Tenía la fuente del sistema, un titular de 15 palabras, tres imágenes y cuatro secciones blancas seguidas. Además, la escalera de seis escalones se percibía complicada.
@@ -31,14 +31,32 @@ Las opciones se compararon en una página de maquetas: cinco tipografías, tres 
 - **Descartado:** sectores en el home, sección "Por qué LATCON" y preguntas frecuentes.
 - **Pausa del movimiento:** no se agrega botón de pausa. Se acepta que el hero y el carrusel no cumplen WCAG 2.2.2 (pausar lo que se mueve solo por más de 5 s). Sí respetan "reducir movimiento", y el carrusel se detiene con el cursor.
 
-**Fase 2 · resto del sitio (pendiente)**
+**Fase 2 · resto del sitio (aplicada el 2026-11-13)**
 - Las seis páginas de escalón se reemplazan por cuatro, una por frente. Drones sigue aparte. `/soluciones` se rehace con los cuatro frentes.
 - Las páginas de sector dejan de hablar de escalones y enlazan al frente que corresponda. Sale `EscaleraContextual`.
 - Cambia la regla 8 de `CLAUDE.md` ("de X a Y", "Qué necesitas antes / Qué viene después"), junto con `contenido-sitio.md` y `recomendaciones-sitio.md`.
 - Como el sitio nuevo no está publicado, no hace falta redirigir las rutas viejas.
 
+Lo que se eligió con maquetas (referentes: Tryolabs, Xmartlabs, Datatonic):
+- **Rutas:** `/soluciones/informacion-y-visibilidad`, `/seguimiento-y-control`, `/analitica-e-inteligencia` y `/gestion-y-mejora`.
+- **Página de frente (F2D, modelo Tryolabs):** hero en tarjeta oscura con el nombre del frente como antetítulo y el titular "de X a Y" (F3A) · "Las preguntas que nos hacen" con cuatro respuestas · seis tarjetas con ícono (las tres capacidades del home y tres piezas) · banda oscura hacia el método · "Otros frentes" · cierre. Sin testimonio ni artículos, que Tryolabs sí tiene.
+- **`/soluciones` (F6A, modelo Xmartlabs):** cada frente con foto, su titular y sus tres capacidades. Después van drones y "Lo que construimos".
+- **Drones (F5A):** conserva su página. Se nombra la marca DJI, sin modelos. "Otros frentes" reemplaza "Antes y después".
+- **Sectores (S2, modelo Datatonic):** el recorrido por las áreas de la operación (por ejemplo Campo → Lote y parcela → Certificación → Gerencia). Cada área lleva etiquetas de los frentes que intervienen. Llevan íconos en lugar de fotos, porque solo hay 8 imágenes para 16 áreas. La página del frente no repite los sectores: la solución dice qué hacemos; el sector, cómo se ve en su operación.
+- **`/sectores` (F9A):** tarjetas con foto, la línea del sector y su recorrido.
+- **Menú (M1):** dos desplegables separados, Sectores y Soluciones. Cada uno muestra una lista con ícono y una línea, y la foto del elemento que tiene el cursor. El pie de Sectores lleva a Soluciones.
+- **Contenido:** sale del texto aprobado de los seis escalones y los cuatro sectores, reordenado. Lo nuevo (títulos de "Otros frentes", nombres de las áreas, textos de Google) lo aprobó la dirección el 2026-11-13. "Ya ve lo que pasa" pasó a tú.
+- **Pendientes de la dirección:**
+  - "¿Tengo que cambiar los sistemas que ya uso?" queda solo con el texto aprobado ("Integramos ERP, apps…"), sin "No necesariamente".
+  - Confirmar cómo funcionan los agentes de IA en WhatsApp, por el texto de la tarjeta.
+  - Los modelos de DJI que se operan. Los Agras son de aspersión y siguen fuera (ADR 0007).
+
 ## Componentes
 Las piezas nuevas no conocen su contenido (regla 4):
+- Fase 2:
+  - Secciones sin variantes: `PreguntasRespuestas`, `BandaPanel`, `ListaEnlaces`, `Recorrido` y `TarjetasConDetalle`.
+  - `Hero` full admite `tarjeta` e `icono`. `Icono` reúne los íconos que el contenido pide por nombre, y `EnlaceNav` admite `descripcion`, `icono` e `imagen` para los desplegables.
+  - Sale `EscaleraContextual`. Token nuevo: `--radius-panel`.
 - `FranjaLogos` y `BandaImagen` son secciones sin variantes, igual que las excepciones del ADR 0003.
 - `TextoRico` es una primitiva que pinta fragmentos en cursiva o en naranja dentro de un título.
 - Cambios a secciones y piezas existentes:

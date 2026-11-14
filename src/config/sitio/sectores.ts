@@ -1,67 +1,46 @@
 /**
  * Contenido de las páginas de sector y de /sectores. Fuente: docs/contenido-sitio.md §3.
+ * Desde el ADR 0008 (fase 2) cada sector se recorre por las áreas de su operación (S2) y cada área enlaza
+ * a los frentes que intervienen; sale la escalera. Los textos de cada área salen de "Lo que hacemos aquí".
  * Solo en español hasta la fase de traducción (ADR 0004). Sin cifras, casos ni clientes (reglas 6 y 7).
  */
+import type { DatosImagen } from "@/components/ui/Imagen";
+import type { NombreIcono } from "@/components/ui/Icono";
 import type { DatosBloque } from "@/components/sections/TextoConImagen";
 import type { DatosPrueba } from "@/components/sections/FranjaPrueba";
+import type { DatosEtapa } from "@/components/sections/Recorrido";
 import type { EnlaceNav } from "@/lib/navegacion";
-import { CTA_PRINCIPAL, ESCALONES, RUTAS } from "./mapa";
+import { CTA_PRINCIPAL, RUTAS, SECTORES, frente, type IdFrente } from "./mapa";
 import { CIERRE_INTERIOR, INICIO } from "./inicio";
 
-type Familia = (typeof ESCALONES)[number]["familia"];
-
-const NOMBRE_FAMILIA: Record<Familia, string> = {
-  definir: "Definir y medir",
-  capturar: "Capturar y ver",
-  automatizar: "Automatizar y decidir",
-};
-
-const escalon = (n: number) => ESCALONES[n - 1];
-
-/** "Escalones 2 y 3 · Capturar el dato, Ver lo que pasa": qué escalones abarca una familia, según el mapa. */
-function escalonesDe(familia: Familia): string {
-  const lista = ESCALONES.filter((e) => e.familia === familia);
-  const numeros = lista.map((e) => e.numero);
-  const cifras = numeros.length > 1 ? `${numeros.slice(0, -1).join(", ")} y ${numeros.at(-1)}` : `${numeros[0]}`;
-  return `${numeros.length > 1 ? "Escalones" : "Escalón"} ${cifras} · ${lista.map((e) => e.nombre).join(", ")}`;
-}
-
-/** Enlace a la primera página de la familia. */
-function enlaceFamilia(familia: Familia): EnlaceNav {
-  const primero = ESCALONES.find((e) => e.familia === familia)!;
-  return { etiqueta: `${primero.nombre} →`, ruta: primero.ruta };
-}
-
-/** Un bloque de "Lo que hacemos aquí": la familia, sus escalones, la lista y la salida. */
-function porEtapa(familia: Familia, lista: readonly string[], extra?: Partial<DatosBloque>): DatosBloque {
-  return { titulo: NOMBRE_FAMILIA[familia], texto: escalonesDe(familia), lista, enlace: enlaceFamilia(familia), ...extra };
-}
+/** Etiquetas de los frentes que intervienen en un área. */
+const en = (...ids: IdFrente[]) => ids.map((id) => ({ etiqueta: frente(id).nombre, ruta: frente(id).ruta }));
 
 export type PaginaSector = {
   slug: string;
   ruta: string;
   nombre: string;
-  /** Línea de contexto para las tarjetas del home y de /sectores. */
+  /** Línea de contexto para el menú y para /sectores. */
   linea: string;
-  /** Escalón donde suele empezar el sector. */
-  empieza: number;
   metadatos: { titulo: string; descripcion: string };
-  hero: { antetitulo: string; titulo: string; bajada: string; cta: EnlaceNav };
-  /** El dolor y dónde suele empezar. Solo si el documento lo desarrolla. */
-  dolor?: { etiquetaResultado?: string; bloques: readonly DatosBloque[] };
-  loQueHacemos: readonly DatosBloque[];
+  hero: { antetitulo: string; titulo: string; bajada: string; cta: EnlaceNav; imagen: DatosImagen };
+  /** Lo que solemos oír en el sector. Solo si el documento lo desarrolla. */
+  dolor?: { bloques: readonly DatosBloque[] };
+  /** Del área donde nace el dato a la gerencia (S2). */
+  recorrido: { titulo: string; etapas: readonly DatosEtapa[] };
   /** Espacio de caso reservado: vacío hasta que un proyecto cierre (§2). Sin casos, la franja no se muestra. */
   casos: readonly DatosPrueba[];
   /** "Por qué nos entienden en este sector", como cierre. */
   cierre: { titulo: string; texto: string };
 };
 
+const imagenDe = (ruta: string, alt: string): DatosImagen => ({ src: SECTORES.find((s) => s.ruta === ruta)!.imagen!, alt });
+
 const ENERGIA: PaginaSector = {
   slug: "energia-petroleo-gas",
   ruta: RUTAS.energia,
   nombre: "Energía, petróleo y gas",
   linea: "Eventos de operación, producción diferida e indicadores comparables entre campos",
-  empieza: 2,
   metadatos: {
     titulo: "Energía, petróleo y gas: indicadores de operación",
     descripcion: "Eventos de operación, producción diferida e indicadores comparables entre campos, para saber a tiempo qué causa concentra las pérdidas.",
@@ -72,9 +51,9 @@ const ENERGIA: PaginaSector = {
     bajada:
       "El evento se registra en un lado, el impacto en otro, y la relación entre los dos la sostiene una persona con una hoja de cálculo. Cuando quieres saber qué causa concentra tus pérdidas, la respuesta llega tarde y no es comparable entre campos.",
     cta: CTA_PRINCIPAL,
+    imagen: imagenDe(RUTAS.energia, "Técnico en campo junto a un tablero de órdenes de trabajo"),
   },
   dolor: {
-    etiquetaResultado: "Dónde suele empezar",
     bloques: [
       {
         titulo: "Lo que solemos oír: tenemos los datos pero no podemos usarlos",
@@ -85,23 +64,42 @@ const ENERGIA: PaginaSector = {
           src: "/verticals/entornos_alta_carga_manual_informacion.webp",
           alt: "Persona consolidando a mano registros en papel y hojas de cálculo",
         },
-        resultado: `Escalón 2 · ${escalon(2).nombre}. El dato existe en la cabeza del técnico y en un formato que nadie consolida.`,
       },
     ],
   },
-  loQueHacemos: [
-    porEtapa("capturar", [
-      "Registro de eventos en campo, sin conexión, con ubicación y evidencia fotográfica",
-      "Esquema de clasificación único entre campos, con gobernanza que evita que todo termine en \"desconocido\"",
-      "Producción diferida asociada al evento, sin cruce manual",
-      "Mapa de incidencia: qué zonas concentran eventos y cuáles concentran pérdida, que no siempre son las mismas",
-    ]),
-    porEtapa("automatizar", [
-      "Indicadores comparables mes contra mes y año contra año, calculados solos",
-      "Detección de recurrencia por causa, estructura y zona",
-      "Anticipación de eventos a partir del histórico acumulado",
-    ]),
-  ],
+  recorrido: {
+    titulo: "Del campo a la gerencia",
+    etapas: [
+      {
+        area: "Campo",
+        icono: "mapa",
+        titulo: "El evento se registra donde ocurre",
+        texto: "Registro de eventos sin conexión, con ubicación y evidencia fotográfica.",
+        etiquetas: en("informacion", "seguimiento"),
+      },
+      {
+        area: "Operación",
+        icono: "operacion",
+        titulo: "Cada evento con su impacto",
+        texto: "Producción diferida asociada al evento, sin cruce manual, con una clasificación única entre campos.",
+        etiquetas: en("seguimiento"),
+      },
+      {
+        area: "Análisis",
+        icono: "analisis",
+        titulo: "Dónde se concentra la pérdida",
+        texto: "Mapa de incidencia, recurrencia por causa, estructura y zona, y anticipación de eventos.",
+        etiquetas: en("analitica"),
+      },
+      {
+        area: "Gerencia",
+        icono: "gerencia",
+        titulo: "Campos que se pueden comparar",
+        texto: "Indicadores comparables mes contra mes y año contra año, calculados solos.",
+        etiquetas: en("gestion"),
+      },
+    ],
+  },
   casos: [],
   cierre: {
     titulo: "La conversación arranca en la falla, no en la arquitectura.",
@@ -114,7 +112,6 @@ const AGROINDUSTRIA: PaginaSector = {
   ruta: RUTAS.agroindustria,
   nombre: "Agroindustria",
   linea: "Cacao, aguacate y flores: captura en campo, trazabilidad y automatización de riego",
-  empieza: 2,
   metadatos: {
     titulo: "Agroindustria: trazabilidad y captura en campo",
     descripcion: "Captura en campo sin señal, trazabilidad para certificación, drones y riego automatizado, para decidir con información de todo el lote.",
@@ -125,48 +122,50 @@ const AGROINDUSTRIA: PaginaSector = {
     bajada:
       "Cuadernos, WhatsApp y planillas que alguien digita en la noche. Para cuando la información llega a una decisión, la ventana para actuar ya se cerró — y en agro esa ventana dura días, no meses.",
     cta: CTA_PRINCIPAL,
+    imagen: imagenDe(RUTAS.agroindustria, "Dron sobre un cultivo, mapa de parcelas en una tableta, conteo de frutos e índice de vegetación"),
   },
   dolor: {
-    etiquetaResultado: "Dónde suele empezar",
     bloques: [
       {
         titulo: "Lo que solemos oír: coordinamos todo por WhatsApp y nadie sabe quién hizo qué",
         texto:
           "Equipos en campo, múltiples sedes o procesos entre áreas que se coordinan por WhatsApp y correo. Sin trazabilidad centralizada, es difícil saber qué pasó, quién lo hizo y cuándo — hasta que el error ya tiene consecuencias.",
-        resultado: `Escalón 2 · ${escalon(2).nombre}, y a veces el 1, cuando ni siquiera está definido qué vale la pena registrar.`,
       },
     ],
   },
-  loQueHacemos: [
-    porEtapa("definir", [
-      "Qué registrar en campo y con qué criterio, antes de comprar un solo sensor",
-      "Indicadores por unidad real de la operación: lote, parcela, productor",
-    ]),
-    porEtapa(
-      "capturar",
-      [
-        "Captura en campo que funciona sin señal y sincroniza al recuperar conexión",
-        "Parcelas y productores georreferenciados, con evidencia asociada",
-        "Sensores y actuadores en cultivo: riego, condiciones, alertas",
-        "Drones para monitoreo multiespectral, mapeo y levantamiento",
-        "Trazabilidad para certificación y cumplimiento",
-      ],
+  recorrido: {
+    titulo: "Del campo a la gerencia",
+    etapas: [
       {
-        /** Ilustrativa. Se reemplaza por capturas propias de parcelas georreferenciadas y conteo (§3). */
-        imagen: {
-          src: "/verticals/agroindustria_gestion_campo.webp",
-          alt: "Dron sobre un cultivo, mapa de parcelas en una tableta, conteo de frutos e índice de vegetación",
-        },
-        /** "Enlace destacado" del documento. */
-        enlace: { etiqueta: "Tecnología con drones →", ruta: RUTAS.drones },
+        area: "Campo",
+        icono: "cultivo",
+        titulo: "El dato nace donde ocurre",
+        texto: "Captura sin señal, sensores en cultivo y riego según condición medida.",
+        etiquetas: en("informacion", "seguimiento"),
       },
-    ),
-    porEtapa("automatizar", [
-      "Riego y labores que se ejecutan solos según condición medida",
-      "Conteo y detección por visión por computador",
-      "Anticipación de rendimiento y de riesgo por zona",
-    ]),
-  ],
+      {
+        area: "Lote y parcela",
+        icono: "mapa",
+        titulo: "Todo el lote a la vista",
+        texto: "Drones multiespectrales, parcelas georreferenciadas y conteo por visión por computador.",
+        etiquetas: [...en("informacion", "analitica"), { etiqueta: "Drones", ruta: RUTAS.drones }],
+      },
+      {
+        area: "Certificación",
+        icono: "evidencia",
+        titulo: "Trazabilidad que se puede mostrar",
+        texto: "Cada labor con su registro y su evidencia, lista para certificación y cumplimiento.",
+        etiquetas: en("seguimiento"),
+      },
+      {
+        area: "Gerencia",
+        icono: "gerencia",
+        titulo: "Indicadores por unidad real",
+        texto: "Por lote, parcela y productor, con anticipación de rendimiento y de riesgo por zona.",
+        etiquetas: en("gestion", "analitica"),
+      },
+    ],
+  },
   casos: [],
   cierre: {
     titulo: "Una app que exige señal no se usa.",
@@ -180,7 +179,6 @@ const AVICULTURA: PaginaSector = {
   ruta: RUTAS.avicultura,
   nombre: "Avicultura",
   linea: "Indicadores de lote capturados donde ocurren",
-  empieza: 3,
   metadatos: {
     titulo: "Avicultura: conversión y mortalidad por lote",
     descripcion: "Conversión, mortalidad y consumo comparables entre lotes, con alertas durante el lote para actuar antes del cierre y no después.",
@@ -191,26 +189,49 @@ const AVICULTURA: PaginaSector = {
     bajada:
       "En avicultura el costo de reaccionar tarde no se mide en meses sino en lotes. Conversión, mortalidad y consumo cuentan una historia todos los días, y esa historia normalmente vive en planillas que se revisan cuando ya no hay nada que corregir.",
     cta: CTA_PRINCIPAL,
+    imagen: imagenDe(RUTAS.avicultura, "Persona consolidando a mano registros en papel y hojas de cálculo"),
   },
   dolor: {
     bloques: [
       {
-        titulo: `Suele empezar en el escalón 3 · ${escalon(3).nombre}`,
+        titulo: "Lo que solemos oír: los indicadores llegan cuando el lote ya cerró",
         texto: "Los indicadores existen y son estándar del sector; lo que falta es que lleguen a tiempo.",
       },
     ],
   },
-  loQueHacemos: [
-    porEtapa("capturar", [
-      "Registro diario por galpón, capturado donde ocurre",
-      "Conversión, mortalidad y consumo comparables entre lotes y entre granjas",
-    ]),
-    porEtapa("automatizar", [
-      "Alertas por desviación durante el lote, no al cerrarlo",
-      "Detección de anomalías sobre el histórico acumulado",
-      "Anticipación de resultado de lote a partir de los primeros días",
-    ]),
-  ],
+  recorrido: {
+    titulo: "Del galpón a la gerencia",
+    etapas: [
+      {
+        area: "Galpón",
+        icono: "galpon",
+        titulo: "El registro del día, en el galpón",
+        texto: "Registro diario por galpón, capturado donde ocurre.",
+        etiquetas: en("informacion"),
+      },
+      {
+        area: "Lote en curso",
+        icono: "alerta",
+        titulo: "La alerta llega durante el lote",
+        texto: "Alertas por desviación durante el lote, no al cerrarlo, y detección de anomalías.",
+        etiquetas: en("analitica", "seguimiento"),
+      },
+      {
+        area: "Resultado del lote",
+        icono: "tendencia",
+        titulo: "El resultado, antes del cierre",
+        texto: "Anticipación del resultado de lote a partir de los primeros días.",
+        etiquetas: en("analitica"),
+      },
+      {
+        area: "Gerencia",
+        icono: "gerencia",
+        titulo: "Lotes y granjas comparables",
+        texto: "Conversión, mortalidad y consumo comparables entre lotes y entre granjas.",
+        etiquetas: en("gestion", "informacion"),
+      },
+    ],
+  },
   casos: [],
   cierre: {
     titulo: "Partimos de los indicadores que el sector ya usa.",
@@ -223,7 +244,6 @@ const FLORICULTURA: PaginaSector = {
   ruta: RUTAS.floricultura,
   nombre: "Floricultura",
   linea: "Condiciones de invernadero y productividad por unidad de cultivo",
-  empieza: 2,
   metadatos: {
     titulo: "Floricultura: monitoreo de invernadero y labores",
     descripcion: "Condiciones de invernadero, labores por bloque y productividad por unidad de cultivo, capturadas en campo y reunidas en un solo tablero.",
@@ -234,15 +254,41 @@ const FLORICULTURA: PaginaSector = {
     bajada:
       "Temperatura, humedad, riego y labores por cama generan información continua. Sin captura ni consolidación, las decisiones se toman por recorrido — que funciona hasta que hay que explicar por qué un bloque rindió distinto.",
     cta: CTA_PRINCIPAL,
+    imagen: imagenDe(RUTAS.floricultura, "Diagrama de captura en campo, consolidación en la nube y tableros"),
   },
-  loQueHacemos: [
-    porEtapa("capturar", [
-      "Sensores de condiciones en invernadero, con histórico consultable",
-      "Registro de labores por bloque, cama y barilla",
-      "Tableros de productividad por unidad de cultivo",
-    ]),
-    porEtapa("automatizar", ["Modelos que relacionan condiciones con resultado", "Alertas por condición fuera de rango"]),
-  ],
+  recorrido: {
+    titulo: "Del invernadero a la gerencia",
+    etapas: [
+      {
+        area: "Invernadero",
+        icono: "cultivo",
+        titulo: "Condiciones medidas y con historia",
+        texto: "Sensores de condiciones con histórico consultable y alertas por condición fuera de rango.",
+        etiquetas: en("informacion", "analitica"),
+      },
+      {
+        area: "Bloque y cama",
+        icono: "camas",
+        titulo: "Cada labor en su lugar",
+        texto: "Registro de labores por bloque, cama y barilla.",
+        etiquetas: en("seguimiento"),
+      },
+      {
+        area: "Productividad",
+        icono: "grafica",
+        titulo: "Por qué un bloque rindió distinto",
+        texto: "Tableros de productividad por unidad de cultivo y modelos que relacionan condiciones con resultado.",
+        etiquetas: en("informacion", "analitica"),
+      },
+      {
+        area: "Gerencia",
+        icono: "gerencia",
+        titulo: "La unidad real, no el promedio",
+        texto: "Bloque, cama, barilla: no promedios de finca.",
+        etiquetas: en("gestion"),
+      },
+    ],
+  },
   casos: [],
   cierre: {
     titulo: "Trabajamos con la unidad real de la operación.",
@@ -255,31 +301,31 @@ export const SECTORES_PAGINAS: readonly PaginaSector[] = [ENERGIA, AGROINDUSTRIA
 
 /** Textos comunes a las cuatro páginas de sector. */
 export const COMUN_SECTOR = {
-  etiquetaEscalera: "Dónde suele empezar este sector",
-  encabezadoLoQueHacemos: { titulo: "Lo que hacemos aquí, por etapa" },
+  recorrido: { antetitulo: "Cómo se ve en tu operación" },
   metodo: INICIO.metodo,
   cta: CTA_PRINCIPAL,
 };
 
-/** /sectores: overview. */
+/** /sectores (F9A): cada sector con su foto, su línea y su recorrido. */
 export const SECTORES_OVERVIEW = {
   ruta: RUTAS.sectores,
   metadatos: {
     titulo: "Sectores: tecnología para energía y agroindustria",
     descripcion:
-      "Energía, agroindustria, avicultura y floricultura: dónde ya trabajamos y en qué escalón suele empezar cada sector.",
+      "Energía, agroindustria, avicultura y floricultura: dónde ya trabajamos y cómo se ve cada solución en la operación de cada sector.",
   },
   hero: {
     antetitulo: "Sectores",
     titulo: "Conocemos cómo se opera en tu industria",
-    bajada:
-      "No llegamos a aprender tu operación con tu presupuesto. Estos son los sectores donde ya trabajamos y en qué escalón suele empezar cada uno.",
+    bajada: "No llegamos a aprender tu operación con tu presupuesto. Estos son los sectores donde ya trabajamos.",
     cta: CTA_PRINCIPAL,
+    icono: "operacion" as NombreIcono,
   },
   tarjetas: SECTORES_PAGINAS.map((s) => ({
     titulo: s.nombre,
     texto: s.linea,
-    pie: `Suele empezar en el escalón ${s.empieza} · ${escalon(s.empieza).nombre}`,
+    imagen: { src: s.hero.imagen.src, alt: "" },
+    pie: s.recorrido.etapas.map((e) => e.area).join(" → "),
     enlace: { etiqueta: "Ver el sector →", ruta: s.ruta },
   })),
   cierre: CIERRE_INTERIOR,

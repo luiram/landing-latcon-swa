@@ -28,7 +28,7 @@ const twMerge = extendTailwindMerge({
       tracking: ["display", "heading", "title", "label", "eyebrow"],
       container: ["prose-narrow", "prose", "prose-wide", "page"],
       spacing: ["section-sm", "section-md", "section-lg"],
-      radius: ["control", "card-sm", "card", "pill"],
+      radius: ["control", "card-sm", "card", "panel", "pill"],
       shadow: [
         "card",
         "card-hover",
