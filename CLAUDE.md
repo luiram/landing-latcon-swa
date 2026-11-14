@@ -1,6 +1,6 @@
 # CLAUDE.md · Sitio web LATCON
 
-Sitio de LATIN CONSULTING SERVICES SAS en latconservices.com. Se está convirtiendo la landing publicada en un sitio de 17 páginas (ADR 0008), en la rama `sitio-web`. La landing publicada está etiquetada como `landing-v1`.
+Sitio de LATIN CONSULTING SERVICES SAS en latconservices.com. Se está convirtiendo la landing publicada en un sitio de 14 páginas (ADR 0008), en la rama `sitio-web`. La landing publicada está etiquetada como `landing-v1`.
 
 ## Documentos que mandan
 
@@ -67,7 +67,7 @@ Actualizado: 2026-11-13 · Rama `sitio-web` (también en GitHub, sin PR) · En c
 | 7b · Instrumentación | Aprobado. Origen de la visita (UTM, página de entrada, referente) en `sessionStorage` y en la reserva; eventos de GA4 (`cta_click`, `scroll_depth`, embudo de `/agenda`); convención en `docs/utm.md` | `b8a68dc` |
 | 7c · SEO por página | Aprobado. `sitemap.xml` sale de `PAGINAS` (menos `PAGINAS_SIN_PUBLICAR`); imagen OG y tarjeta de X en todas las páginas; JSON-LD `Organization` con datos legales y `BreadcrumbList` en interiores; títulos con el nombre de la página y el término de búsqueda | `a2eb0c2` |
 | 8a · Revisión final (local) | Aprobado (2026-11-12). Hecho: página 404, `staticwebapp.config.json` en `public/`, idioma; auditoría de las 20 páginas; textos legales propios, Consent Mode básico, drones sin pulverización, casilla opcional de comunicaciones comerciales; sin obligación de RNBD (ADR 0007). Hallazgos importantes de la auditoría corregidos (títulos y descripciones SEO, frases sin comillas, escalones 1 y 6 con enlace, `/soluciones`, método de drones, H2 en `/metodo`, migas de 24 px, "Qué esperar" en `/agenda`). Hallazgos menores corregidos (todo el sitio en tú, enlaces con flecha de 24 px, título del home de 54 caracteres). Decisiones de 8a cerradas (avicultura, DJI, `/catalogo`, acento `#f58220`) y guía de lanzamiento en `docs/lanzamiento.md` | `21d229b` a `39705f7` |
-| 8b · Lanzamiento | **En curso.** Guía en `docs/lanzamiento.md`; cada acción que publica se autoriza por separado. Hecho: etiqueta `landing-v1` y rama `sitio-web` en GitHub; naranja de texto `#b05508` con botones `#f58220` y letra blanca (ADR 0002, 2026-11-13). **Rediseño (ADR 0008):** fase 1 (home, fuentes, footer oscuro, sin `/metodo`, botón "Contáctanos") y fase 2 (4 páginas de frente en vez de 6 escalones, `/soluciones` y `/sectores` nuevas, sectores con recorrido por áreas, menú con foto, DJI en drones) hechas; 17 páginas | — |
+| 8b · Lanzamiento | **En curso.** Guía en `docs/lanzamiento.md`; cada acción que publica se autoriza por separado. Hecho: etiqueta `landing-v1` y rama `sitio-web` en GitHub; naranja de texto `#b05508` con botones `#f58220` y letra blanca (ADR 0002, 2026-11-13). **Rediseño (ADR 0008):** fase 1 (home, fuentes, footer oscuro, sin `/metodo`, botón "Contáctanos") y fase 2 (4 páginas de frente en vez de 6 escalones, `/soluciones` y `/sectores` nuevas, sectores con recorrido por áreas, menú con foto, DJI en drones) hechas. Ajuste del 2026-11-14: salen `/soluciones`, `/sectores` y `/desarrollo-a-la-medida`, los pies del menú, la banda del método en los frentes y el enlace al método en sectores y drones; 14 páginas | — |
 
 **Decisiones abiertas**
 
@@ -86,7 +86,7 @@ Actualizado: 2026-11-13 · Rama `sitio-web` (también en GitHub, sin PR) · En c
 
 **Decidido en el paso 6:** escalón 6 en `/soluciones/agentes-ia` (la escalera salió en el ADR 0008); `/recursos` queda fuera del sitio hasta definir su cadencia; `/lp/drones` se aplaza hasta tener video.
 
-**Conocido y aceptado:** no quedan enlaces internos rotos. Pendiente de material, no de código: capturas propias (sectores y `/desarrollo-a-la-medida`), fotos de drones y las etiquetas de `/nosotros` (hoy fuera). El error de lint en `src/app/global-error.tsx` ya estaba en `landing-v1`. `check:tokens -- --strict` pasa (0) y la paleta de Tailwind está desactivada: mantenerlo así. El home mide 4.009 px a 1440 (medido el 2026-11-13, ADR 0008) (landing: 5.879; límite: 6.130) y tiene 378 palabras en `<main>` (landing y límite: 992).
+**Conocido y aceptado:** no quedan enlaces internos rotos. Pendiente de material, no de código: capturas propias (sectores), fotos de drones y las etiquetas de `/nosotros` (hoy fuera). El error de lint en `src/app/global-error.tsx` ya estaba en `landing-v1`. `check:tokens -- --strict` pasa (0) y la paleta de Tailwind está desactivada: mantenerlo así. El home mide 4.009 px a 1440 (medido el 2026-11-13, ADR 0008) (landing: 5.879; límite: 6.130) y tiene 378 palabras en `<main>` (landing y límite: 992).
 
 ## Comandos
 

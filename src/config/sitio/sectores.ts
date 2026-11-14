@@ -5,13 +5,12 @@
  * Solo en español hasta la fase de traducción (ADR 0004). Sin cifras, casos ni clientes (reglas 6 y 7).
  */
 import type { DatosImagen } from "@/components/ui/Imagen";
-import type { NombreIcono } from "@/components/ui/Icono";
 import type { DatosBloque } from "@/components/sections/TextoConImagen";
 import type { DatosPrueba } from "@/components/sections/FranjaPrueba";
 import type { DatosEtapa } from "@/components/sections/Recorrido";
 import type { EnlaceNav } from "@/lib/navegacion";
 import { CTA_PRINCIPAL, RUTAS, SECTORES, frente, type IdFrente } from "./mapa";
-import { CIERRE_INTERIOR, INICIO } from "./inicio";
+import { INICIO } from "./inicio";
 
 /** Etiquetas de los frentes que intervienen en un área. */
 const en = (...ids: IdFrente[]) => ids.map((id) => ({ etiqueta: frente(id).nombre, ruta: frente(id).ruta }));
@@ -304,29 +303,4 @@ export const COMUN_SECTOR = {
   recorrido: { antetitulo: "Cómo se ve en tu operación" },
   metodo: INICIO.metodo,
   cta: CTA_PRINCIPAL,
-};
-
-/** /sectores (F9A): cada sector con su foto, su línea y su recorrido. */
-export const SECTORES_OVERVIEW = {
-  ruta: RUTAS.sectores,
-  metadatos: {
-    titulo: "Sectores: tecnología para energía y agroindustria",
-    descripcion:
-      "Energía, agroindustria, avicultura y floricultura: dónde ya trabajamos y cómo se ve cada solución en la operación de cada sector.",
-  },
-  hero: {
-    antetitulo: "Sectores",
-    titulo: "Conocemos cómo se opera en tu industria",
-    bajada: "No llegamos a aprender tu operación con tu presupuesto. Estos son los sectores donde ya trabajamos.",
-    cta: CTA_PRINCIPAL,
-    icono: "operacion" as NombreIcono,
-  },
-  tarjetas: SECTORES_PAGINAS.map((s) => ({
-    titulo: s.nombre,
-    texto: s.linea,
-    imagen: { src: s.hero.imagen.src, alt: "" },
-    pie: s.recorrido.etapas.map((e) => e.area).join(" → "),
-    enlace: { etiqueta: "Ver el sector →", ruta: s.ruta },
-  })),
-  cierre: CIERRE_INTERIOR,
 };

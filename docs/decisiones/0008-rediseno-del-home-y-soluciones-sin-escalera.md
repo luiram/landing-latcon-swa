@@ -73,3 +73,10 @@ Las piezas nuevas no conocen su contenido (regla 4):
 - El home mide 4.009 px a 1440 y tiene 378 palabras en `<main>`, dentro de la regla 2.
 - Las páginas interiores conservan el cierre anterior (`CIERRE_INTERIOR` en `inicio.ts`) hasta la fase 2.
 - El sitio deja de tener 20 páginas: 19 en la fase 1 y 17 tras la fase 2 (6 escalones pasan a 4 frentes).
+
+## Ajuste del 2026-11-14 (dirección)
+Se quita lo que se leía como relleno; el sitio queda en 14 páginas:
+- Salen `/desarrollo-a-la-medida` ("Lo que construimos"), `/soluciones` y `/sectores`, con sus enlaces en el menú, el footer y "Otros frentes". Se llega a cada sector y a cada frente desde el menú. Las migas van Inicio › página.
+- Los desplegables quedan sin pie ("Ver todos los sectores", "Ver soluciones", "Ver todas las soluciones", "Lo que construimos").
+- Las páginas de frente pierden la banda del método, que repetía el home. Sectores y drones pierden "Ver el método de trabajo →"; el método sigue en el home y en el footer.
+- Salen `BandaPanel` y `TarjetasConDetalle`, que no usa ninguna página.

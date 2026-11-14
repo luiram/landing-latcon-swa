@@ -1,7 +1,8 @@
 /**
  * Mapa del sitio: única fuente de rutas y etiquetas de navegación.
  * Lo consumen el header, el footer, el breadcrumb y sitemap.xml.
- * Desde el ADR 0008 las soluciones son cuatro frentes (sin escalera) y drones.
+ * Desde el ADR 0008 las soluciones son cuatro frentes (sin escalera) y drones. Sin páginas índice de
+ * sectores ni de soluciones: se llega a cada una desde el menú (2026-11-14).
  * Solo en español hasta la fase de traducción (ADR 0004).
  */
 import type { NombreIcono } from "@/components/ui/Icono";
@@ -9,18 +10,15 @@ import type { EnlaceNav, EntradaMenu, GrupoNav, PaginaMapa } from "@/lib/navegac
 
 export const RUTAS = {
   inicio: "/",
-  sectores: "/sectores",
   energia: "/sectores/energia-petroleo-gas",
   agroindustria: "/sectores/agroindustria",
   avicultura: "/sectores/avicultura",
   floricultura: "/sectores/floricultura",
-  soluciones: "/soluciones",
   informacion: "/soluciones/informacion-y-visibilidad",
   seguimiento: "/soluciones/seguimiento-y-control",
   analitica: "/soluciones/analitica-e-inteligencia",
   gestion: "/soluciones/gestion-y-mejora",
   drones: "/soluciones/drones",
-  desarrollo: "/desarrollo-a-la-medida",
   /** El método vive en el home desde el ADR 0008: ya no hay página /metodo. */
   metodo: "/#metodo",
   nosotros: "/nosotros",
@@ -139,20 +137,12 @@ export const MENU: readonly EntradaMenu[] = [
     id: "sectores",
     etiqueta: "Sectores",
     grupos: [{ titulo: "Sectores", enlaces: SECTORES }],
-    pie: [
-      { etiqueta: "Ver todos los sectores", ruta: RUTAS.sectores },
-      { etiqueta: "Ver soluciones", ruta: RUTAS.soluciones },
-    ],
   },
   {
     tipo: "desplegable",
     id: "soluciones",
     etiqueta: "Soluciones",
     grupos: [{ titulo: "Soluciones", enlaces: SOLUCIONES_NAV }],
-    pie: [
-      { etiqueta: "Ver todas las soluciones", ruta: RUTAS.soluciones },
-      { etiqueta: "Lo que construimos", ruta: RUTAS.desarrollo },
-    ],
   },
   { tipo: "enlace", etiqueta: "Nosotros", ruta: RUTAS.nosotros },
 ];
@@ -168,7 +158,6 @@ export const COLUMNAS_FOOTER: readonly GrupoNav[] = [
     enlaces: [
       { etiqueta: "Método de trabajo", ruta: RUTAS.metodo },
       { etiqueta: "Nosotros", ruta: RUTAS.nosotros },
-      { etiqueta: "Lo que construimos", ruta: RUTAS.desarrollo },
       { etiqueta: "Agenda", ruta: RUTAS.agenda },
     ],
   },
@@ -179,15 +168,12 @@ export const ENLACES_LEGALES: readonly EnlaceNav[] = [
   { etiqueta: "Política de tratamiento de datos", ruta: RUTAS.tratamientoDatos },
 ];
 
-/** Registro de páginas para el breadcrumb: etiqueta y página padre. */
+/** Registro de páginas para el breadcrumb: etiqueta y página padre. Sectores y frentes cuelgan del inicio. */
 export const PAGINAS: Readonly<Record<string, PaginaMapa>> = {
   [RUTAS.inicio]: { etiqueta: "Inicio" },
-  [RUTAS.sectores]: { etiqueta: "Sectores", padre: RUTAS.inicio },
-  ...Object.fromEntries(SECTORES.map((s) => [s.ruta, { etiqueta: s.etiqueta, padre: RUTAS.sectores }])),
-  [RUTAS.soluciones]: { etiqueta: "Soluciones", padre: RUTAS.inicio },
-  ...Object.fromEntries(FRENTES.map((f) => [f.ruta, { etiqueta: f.nombre, padre: RUTAS.soluciones }])),
-  [RUTAS.drones]: { etiqueta: "Drones", padre: RUTAS.soluciones },
-  [RUTAS.desarrollo]: { etiqueta: "Lo que construimos", padre: RUTAS.inicio },
+  ...Object.fromEntries(SECTORES.map((s) => [s.ruta, { etiqueta: s.etiqueta, padre: RUTAS.inicio }])),
+  ...Object.fromEntries(FRENTES.map((f) => [f.ruta, { etiqueta: f.nombre, padre: RUTAS.inicio }])),
+  [RUTAS.drones]: { etiqueta: "Drones", padre: RUTAS.inicio },
   [RUTAS.nosotros]: { etiqueta: "Nosotros", padre: RUTAS.inicio },
   [RUTAS.agenda]: { etiqueta: "Agenda", padre: RUTAS.inicio },
   [RUTAS.recursos]: { etiqueta: "Recursos", padre: RUTAS.inicio },

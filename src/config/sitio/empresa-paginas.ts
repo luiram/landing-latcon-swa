@@ -1,12 +1,10 @@
 /**
- * Contenido de /agenda, /nosotros y /desarrollo-a-la-medida.
+ * Contenido de /agenda y /nosotros (/desarrollo-a-la-medida se eliminó el 2026-11-14).
  * Fuente: docs/contenido-sitio.md §5 y §6 (/metodo se eliminó en el ADR 0008). Solo en español hasta la fase de traducción (ADR 0004).
  * Sin cifras, casos ni clientes (reglas 6 y 7).
  */
-import { CTA_PRINCIPAL, RUTAS, frente, type IdFrente } from "./mapa";
+import { CTA_PRINCIPAL, RUTAS } from "./mapa";
 import { CIERRE_INTERIOR } from "./inicio";
-
-const irA = (id: IdFrente) => ({ etiqueta: `${frente(id).nombre} →`, ruta: frente(id).ruta });
 
 /** /agenda: qué esperar de la sesión, debajo del formulario (auditoría del paso 8a). Solo hechos confirmados. */
 export const AGENDA = {
@@ -71,54 +69,4 @@ export const NOSOTROS = {
     },
   ],
   cierre: CIERRE_INTERIOR,
-};
-
-/** /desarrollo-a-la-medida: capacidades por frente (ADR 0008). Solo texto hasta tener capturas propias (§9). */
-export const DESARROLLO = {
-  ruta: RUTAS.desarrollo,
-  metadatos: {
-    titulo: "Lo que construimos: software a la medida",
-    descripcion: "Aplicaciones sin conexión, plataformas multi-tenant, tableros, visión por computador, modelos predictivos y agentes.",
-  },
-  hero: {
-    antetitulo: "Lo que construimos",
-    titulo: "Lo que construimos en cada frente",
-    bajada:
-      "No somos una agencia que recibe especificaciones ni una consultora que entrega recomendaciones. El mismo equipo que entiende tu operación es el que escribe el código — y por eso una solución se puede construir completa con un solo interlocutor.",
-    cta: CTA_PRINCIPAL,
-  },
-  capacidades: [
-    {
-      titulo: "Capturar",
-      lista: [
-        "Aplicaciones móviles que funcionan sin conexión y sincronizan al recuperar señal",
-        "Captura georreferenciada de parcelas y activos",
-        "Integración con sensores y equipos en campo",
-      ],
-      enlace: irA("informacion"),
-    },
-    {
-      titulo: "Ver",
-      lista: [
-        "Plataformas multi-tenant con control de acceso, roles y auditoría",
-        "Tableros conectados a la fuente, sin consolidación manual",
-        "Integración entre sistemas que hoy no se hablan",
-      ],
-      enlace: irA("seguimiento"),
-    },
-    {
-      titulo: "Decidir",
-      lista: [
-        "Visión por computador para conteo y detección en campo",
-        "Modelos predictivos sobre operación real",
-        "Agentes y sistemas multiagente",
-      ],
-      enlace: irA("analitica"),
-    },
-  ],
-  cierre: {
-    titulo: "Lo que construimos se te transfiere.",
-    texto: "Sin dependencia del proveedor.",
-    cta: CTA_PRINCIPAL,
-  },
 };

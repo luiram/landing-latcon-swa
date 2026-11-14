@@ -46,7 +46,7 @@ export function normalizarRuta(ruta: string): string {
 
 /**
  * Rutas que marcan activa una entrada del menú: las de sus grupos y el primer enlace del pie (su página general).
- * Los demás enlaces del pie pueden llevar a otra familia ("Ver soluciones" desde Sectores) y no cuentan.
+ * Los demás enlaces del pie pueden llevar a otra familia y no cuentan.
  */
 export function rutasDeEntrada(entrada: EntradaMenu): string[] {
   if (entrada.tipo === "enlace") return [entrada.ruta];

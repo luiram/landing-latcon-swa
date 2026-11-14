@@ -78,7 +78,7 @@ La API publicada hoy no lee estas columnas, así que la agenda sigue funcionando
 3. **Purgar la caché de Cloudflare** (Caching → Configuration → Purge Everything). El sitio pasa por el proxy de Cloudflare y podría servir HTML de la landing.
 4. **Comprobar en `https://latconservices.com`:**
    - [ ] El home nuevo carga, y también con `www` (redirección 301).
-   - [ ] `/sitemap.xml` lista todas las páginas publicadas (19 tras la fase 1 del ADR 0008; 17 tras la fase 2); `/robots.txt` apunta a él.
+   - [ ] `/sitemap.xml` lista todas las páginas publicadas (19 tras la fase 1 del ADR 0008; 17 tras la fase 2; 14 tras el ajuste del 2026-11-14); `/robots.txt` apunta a él.
    - [ ] `/no-existe` responde 404 con la página propia, no con el home.
    - [ ] Compartir una URL en WhatsApp o LinkedIn muestra la imagen OG.
    - [ ] Cabeceras `X-Content-Type-Options` y `Referrer-Policy` presentes (F12 → Red).
@@ -93,7 +93,7 @@ La API publicada hoy no lee estas columnas, así que la agenda sigue funcionando
 
 ## 5 · Después del lanzamiento
 
-- [ ] **Search Console:** volver a enviar `https://latconservices.com/sitemap.xml` y pedir la indexación del home, `/soluciones` y `/sectores`.
+- [ ] **Search Console:** volver a enviar `https://latconservices.com/sitemap.xml` y pedir la indexación del home y de las páginas de frente y de sector.
 - [ ] **GA4** ([utm.md](utm.md)): retención de datos a 14 meses; dimensiones personalizadas `pagina`, `ubicacion`, `paso`, `tipo` y `porcentaje`; `generate_lead` como evento clave.
 - [ ] Mirar Application Insights → Fallas durante la primera semana (la alerta `alert-latcon-failed-requests` ya avisa al correo).
 - [ ] Actualizar "Estado actual" de `CLAUDE.md` y cerrar el paso 8b.
@@ -102,4 +102,4 @@ La API publicada hoy no lee estas columnas, así que la agenda sigue funcionando
 
 - Volver obligatoria la autorización en la API, cuando ya no quede en circulación el formulario sin casilla (ADR 0006).
 - Traducción a EN, PT y FR (ADR 0004).
-- Material propio: capturas de sectores y de `/desarrollo-a-la-medida`, fotos de drones.
+- Material propio: capturas de sectores, fotos de drones.

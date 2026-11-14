@@ -1,5 +1,5 @@
 /**
- * Contenido de /soluciones, las cuatro páginas de frente y /soluciones/drones (ADR 0008, fase 2).
+ * Contenido de las cuatro páginas de frente y /soluciones/drones (ADR 0008, fase 2; sin página /soluciones desde el 2026-11-14).
  * Sale del texto aprobado de los seis escalones, reordenado en cuatro frentes; lo nuevo quedó aprobado el 2026-11-13.
  * Solo en español hasta la fase de traducción (ADR 0004). Sin cifras, casos ni clientes (reglas 6 y 7).
  */
@@ -263,60 +263,8 @@ export function otrosFrentes(id: IdFrente) {
 export const COMUN_FRENTE = {
   preguntas: { antetitulo: "Dónde estás", titulo: "Las preguntas que nos hacen" },
   construimos: { titulo: "Lo que construimos en este frente" },
-  /** Banda oscura hacia el método del home. */
-  metodo: {
-    antetitulo: INICIO.metodo.encabezado.antetitulo,
-    titulo: INICIO.metodo.encabezado.titulo,
-    texto: INICIO.metodo.encabezado.bajada,
-    cta: { etiqueta: "Ver el método", ruta: RUTAS.metodo },
-    destacado: INICIO.pausa.frase,
-  },
-  otros: { antetitulo: "Otros frentes", cta: { etiqueta: "Ver todas las soluciones", ruta: RUTAS.soluciones } },
+  otros: { antetitulo: "Otros frentes" },
   cierre: { titulo: INICIO.cierre.titulo, texto: INICIO.cierre.texto, cta: CTA_PRINCIPAL },
-};
-
-/** /soluciones (F6A): cada frente con su foto y sus tres capacidades; después, drones y lo que construimos. */
-export const SOLUCIONES_OVERVIEW = {
-  ruta: RUTAS.soluciones,
-  metadatos: {
-    titulo: "Soluciones: información, seguimiento, analítica y gestión",
-    descripcion:
-      "Cuatro frentes para fortalecer la gestión de tu operación: datos conectados, trazabilidad, analítica e IA, e indicadores que producen acciones.",
-  },
-  hero: {
-    antetitulo: INICIO.soluciones.encabezado.antetitulo,
-    titulo: INICIO.soluciones.encabezado.titulo,
-    bajada: INICIO.soluciones.encabezado.bajada,
-    cta: CTA_PRINCIPAL,
-    icono: "objetivo" as NombreIcono,
-  },
-  filas: FRENTES_PAGINAS.map((p) => {
-    const f = frente(p.id);
-    return {
-      titulo: f.nombre,
-      subtitulo: p.hero.titulo,
-      imagen: { src: f.imagen, alt: "" },
-      detalle: p.tarjetas.slice(0, 3).map(({ titulo, texto, icono }) => ({ titulo, texto, icono })),
-      enlace: { etiqueta: `Ver ${f.nombre} →`, ruta: f.ruta },
-    };
-  }),
-  extra: {
-    tarjetas: [
-      {
-        titulo: "Drones",
-        texto: "Monitoreo multiespectral, mapeo y alta precisión con equipos DJI.",
-        imagen: { src: "/verticals/agroindustria_gestion_campo.webp", alt: "" },
-        enlace: { etiqueta: "Ver la línea de drones →", ruta: RUTAS.drones },
-      },
-      {
-        titulo: "Lo que construimos",
-        texto: "Lo que construimos se te transfiere. Sin dependencia del proveedor.",
-        imagen: { src: "/solutions/automatizacion_integracion.webp", alt: "" },
-        enlace: { etiqueta: "Ver lo que construimos →", ruta: RUTAS.desarrollo },
-      },
-    ],
-  },
-  cierre: COMUN_FRENTE.cierre,
 };
 
 /**
@@ -380,8 +328,6 @@ export const DRONES = {
       { titulo: "Construimos por etapas", texto: "Probamos y ajustamos la solución en condiciones reales." },
       { titulo: "Implementamos y ajustamos", texto: "Acompañamos la puesta en operación y la evolución de la solución." },
     ],
-    /** Mismas etapas que el método del home (ADR 0008). */
-    enlace: { etiqueta: "Ver el método de trabajo →", ruta: RUTAS.metodo },
   },
   /** Reemplaza "Antes y después" (ADR 0008). */
   otros: {

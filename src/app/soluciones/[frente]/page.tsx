@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { LayoutPagina } from "@/components/layout/LayoutPagina";
 import { BandaCTA } from "@/components/sections/BandaCTA";
-import { BandaPanel } from "@/components/sections/BandaPanel";
 import { GridDeTarjetas } from "@/components/sections/GridDeTarjetas";
 import { Hero } from "@/components/sections/Hero";
 import { ListaEnlaces } from "@/components/sections/ListaEnlaces";
@@ -31,7 +30,7 @@ export async function generateMetadata({ params }: Parametros) {
 
 /**
  * Página de frente (F2D, modelo Tryolabs, ADR 0008), igual en los cuatro:
- * hero en tarjeta · las preguntas que nos hacen · 6 tarjetas · banda del método · otros frentes · cierre.
+ * hero en tarjeta · las preguntas que nos hacen · 6 tarjetas · otros frentes · cierre. Sin banda del método (2026-11-14).
  */
 export default async function FrentePage({ params }: Parametros) {
   const f = frenteDe((await params).frente);
@@ -44,12 +43,10 @@ export default async function FrentePage({ params }: Parametros) {
       <Hero variante="full" tarjeta antetitulo={f.nombre} titulo={hero.titulo} bajada={hero.bajada} cta={CTA_PRINCIPAL} icono={f.icono} />
       <PreguntasRespuestas id="preguntas" encabezado={t.preguntas} texto={preguntas.texto} preguntas={preguntas.items} />
       <GridDeTarjetas id="que-construimos" variante="full" columnas={3} fondo="degradado" encabezado={t.construimos} tarjetas={tarjetas} />
-      <BandaPanel id="metodo" {...t.metodo} />
       <ListaEnlaces
         id="otros-frentes"
         encabezado={{ antetitulo: t.otros.antetitulo, titulo: otros.titulo }}
         texto={otros.texto}
-        cta={t.otros.cta}
         items={otrosFrentes(f.id)}
       />
       <BandaCTA variante="full" {...t.cierre} />

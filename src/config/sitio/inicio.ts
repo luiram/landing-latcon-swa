@@ -99,7 +99,7 @@ export const INICIO = {
     imagen: { src: "/solutions/arquitectura_sistemas.webp", alt: "" },
   },
 
-  /** Antes en /metodo, que se eliminó (ADR 0008). Las páginas de sector usan solo los nombres de etapa y el enlace. */
+  /** Antes en /metodo, que se eliminó (ADR 0008). Las páginas de sector usan solo los nombres de etapa. */
   metodo: {
     encabezado: {
       antetitulo: "Método de trabajo",
@@ -132,7 +132,6 @@ export const INICIO = {
         resultado: "Una solución funcionando en contexto real, con adopción y trazabilidad.",
       },
     ],
-    enlace: { etiqueta: "Ver el método de trabajo →", ruta: RUTAS.metodo },
   },
 
   /** 8A: los tres pasos de lo que pasa después de contactarnos, dentro del cierre (ADR 0008). */
