@@ -10,7 +10,6 @@ import type { DatosPrueba } from "@/components/sections/FranjaPrueba";
 import type { DatosEtapa } from "@/components/sections/Recorrido";
 import type { EnlaceNav } from "@/lib/navegacion";
 import { CTA_PRINCIPAL, RUTAS, SECTORES, frente, type IdFrente } from "./mapa";
-import { INICIO } from "./inicio";
 
 /** Etiquetas de los frentes que intervienen en un área. */
 const en = (...ids: IdFrente[]) => ids.map((id) => ({ etiqueta: frente(id).nombre, ruta: frente(id).ruta }));
@@ -301,6 +300,5 @@ export const SECTORES_PAGINAS: readonly PaginaSector[] = [ENERGIA, AGROINDUSTRIA
 /** Textos comunes a las cuatro páginas de sector. */
 export const COMUN_SECTOR = {
   recorrido: { antetitulo: "Cómo se ve en tu operación" },
-  metodo: INICIO.metodo,
   cta: CTA_PRINCIPAL,
 };

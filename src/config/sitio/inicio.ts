@@ -87,7 +87,7 @@ export const INICIO = {
 
   soluciones: {
     encabezado: {
-      antetitulo: "Soluciones",
+      antetitulo: "Servicios",
       titulo: "Cuatro frentes para fortalecer la gestión",
       bajada: "Cada uno resuelve una parte de la gestión. Empezamos por el que más pesa hoy en tu operación.",
     },

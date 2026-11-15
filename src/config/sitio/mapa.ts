@@ -130,7 +130,7 @@ export const SOLUCIONES_NAV: readonly EnlaceNav[] = [
 /** Lleva a /agenda: es el único destino de contacto del sitio. Texto cambiado en el ADR 0008. */
 export const CTA_PRINCIPAL: EnlaceNav = { etiqueta: "Contáctanos", ruta: RUTAS.agenda };
 
-/** Menú principal: Sectores · Soluciones · Nosotros (ADR 0008, menú M1). Recursos queda fuera hasta definir su cadencia. */
+/** Menú principal: Sectores · Servicios · Nosotros (ADR 0008, menú M1). Recursos queda fuera hasta definir su cadencia. */
 export const MENU: readonly EntradaMenu[] = [
   {
     tipo: "desplegable",
@@ -141,8 +141,8 @@ export const MENU: readonly EntradaMenu[] = [
   {
     tipo: "desplegable",
     id: "soluciones",
-    etiqueta: "Soluciones",
-    grupos: [{ titulo: "Soluciones", enlaces: SOLUCIONES_NAV }],
+    etiqueta: "Servicios",
+    grupos: [{ titulo: "Servicios", enlaces: SOLUCIONES_NAV }],
   },
   { tipo: "enlace", etiqueta: "Nosotros", ruta: RUTAS.nosotros },
 ];
@@ -152,7 +152,7 @@ const soloEnlace = ({ etiqueta, ruta }: EnlaceNav): EnlaceNav => ({ etiqueta, ru
 /** Columnas de navegación del footer. */
 export const COLUMNAS_FOOTER: readonly GrupoNav[] = [
   { titulo: "Sectores", enlaces: SECTORES.map(soloEnlace) },
-  { titulo: "Soluciones", enlaces: SOLUCIONES_NAV.map(soloEnlace) },
+  { titulo: "Servicios", enlaces: SOLUCIONES_NAV.map(soloEnlace) },
   {
     titulo: "Empresa",
     enlaces: [

@@ -80,3 +80,7 @@ Se quita lo que se leía como relleno; el sitio queda en 14 páginas:
 - Los desplegables quedan sin pie ("Ver todos los sectores", "Ver soluciones", "Ver todas las soluciones", "Lo que construimos").
 - Las páginas de frente pierden la banda del método, que repetía el home. Sectores y drones pierden "Ver el método de trabajo →"; el método sigue en el home y en el footer.
 - Salen `BandaPanel` y `TarjetasConDetalle`, que no usa ninguna página.
+
+## Ajuste del 2026-11-15 (dirección)
+- Las páginas de sector pierden la sección del método; queda solo en el home.
+- "Soluciones" pasa a "Servicios" en el menú, el footer y el antetítulo del home. Las rutas siguen en `/soluciones/...` hasta decidir si se cambian.

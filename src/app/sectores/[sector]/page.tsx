@@ -5,7 +5,6 @@ import { FranjaPrueba } from "@/components/sections/FranjaPrueba";
 import { Hero } from "@/components/sections/Hero";
 import { Recorrido } from "@/components/sections/Recorrido";
 import { TextoConImagen } from "@/components/sections/TextoConImagen";
-import { Timeline } from "@/components/sections/Timeline";
 import { COMUN_SECTOR, SECTORES_PAGINAS } from "@/config/sitio/sectores";
 import { metadatosPagina } from "@/lib/metadatos";
 
@@ -26,7 +25,7 @@ export async function generateMetadata({ params }: Parametros) {
 
 /**
  * Página de sector (S2, modelo Datatonic, ADR 0008), igual en los cuatro: hero en tarjeta · lo que solemos oír ·
- * recorrido por las áreas de la operación, cada una con los frentes que intervienen · método · cierre.
+ * recorrido por las áreas de la operación, cada una con los frentes que intervienen · cierre. Sin método (2026-11-15).
  */
 export default async function SectorPage({ params }: Parametros) {
   const { sector } = await params;
@@ -45,7 +44,6 @@ export default async function SectorPage({ params }: Parametros) {
         fondo="degradado"
       />
       <FranjaPrueba id="casos" variante="full" items={casos} />
-      <Timeline id="metodo" variante="compact" {...COMUN_SECTOR.metodo} />
       <BandaCTA variante="full" {...cierre} cta={COMUN_SECTOR.cta} />
     </LayoutPagina>
   );

@@ -37,9 +37,9 @@ function comprobar(descripcion, ok, detalle = "") {
   await page.addStyleTag({ content: SIN_ANIMACIONES });
   await captura(page, "01-header-1440", { clip: { x: 0, y: 0, width: 1440, height: 160 } });
 
-  await page.hover("header button:has-text('Soluciones')");
+  await page.hover("header button:has-text('Servicios')");
   await page.waitForTimeout(100);
-  comprobar("hover abre Soluciones", (await page.getAttribute("header button:has-text('Soluciones')", "aria-expanded")) === "true");
+  comprobar("hover abre Servicios", (await page.getAttribute("header button:has-text('Servicios')", "aria-expanded")) === "true");
   await captura(page, "02-soluciones-1440", { clip: { x: 0, y: 0, width: 1440, height: 520 } });
   await page.hover("#menu-soluciones a:has-text('Drones')");
   await page.waitForTimeout(300);
@@ -55,14 +55,14 @@ function comprobar(descripcion, ok, detalle = "") {
   await page.waitForTimeout(300);
 
   await page.goto(`${URL}/`, { waitUntil: "networkidle" });
-  for (let i = 0; i < 12 && (await foco(page)) !== "Soluciones"; i++) await page.keyboard.press("Tab");
+  for (let i = 0; i < 12 && (await foco(page)) !== "Servicios"; i++) await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
   comprobar("Enter abre el desplegable", (await page.evaluate(() => document.activeElement?.getAttribute("aria-expanded"))) === "true");
   await page.keyboard.press("Tab");
   const dentro = await foco(page);
   comprobar("Tab entra al panel", dentro === "Definir qué medir", dentro);
   await page.keyboard.press("Escape");
-  comprobar("Esc cierra y devuelve el foco", (await page.$("#menu-soluciones")) === null && (await foco(page)) === "Soluciones");
+  comprobar("Esc cierra y devuelve el foco", (await page.$("#menu-soluciones")) === null && (await foco(page)) === "Servicios");
   await page.click("header button:has-text('Sectores')");
   await page.mouse.click(700, 700);
   comprobar("clic afuera cierra", (await page.$("#menu-sectores")) === null);
@@ -91,7 +91,7 @@ function comprobar(descripcion, ok, detalle = "") {
   await mp.addStyleTag({ content: SIN_ANIMACIONES });
   await mp.tap("header button[aria-controls='menu-movil']");
   await captura(mp, "06-menu-movil-390");
-  await mp.tap("#menu-movil button:has-text('Soluciones')");
+  await mp.tap("#menu-movil button:has-text('Servicios')");
   await captura(mp, "07-menu-movil-soluciones-390");
   await mp.goto(`${URL}/privacidad`, { waitUntil: "networkidle" });
   comprobar("sin scroll horizontal a 390 px", !(await mp.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)));
