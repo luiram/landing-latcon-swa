@@ -85,3 +85,4 @@ Se quita lo que se leía como relleno; el sitio queda en 14 páginas:
 - Las páginas de sector pierden la sección del método; queda solo en el home.
 - "Soluciones" pasa a "Servicios" en el menú, el footer y el antetítulo del home. Las rutas siguen en `/soluciones/...` hasta decidir si se cambian.
 - En las páginas de frente, "Lo que construimos en este frente" pasa a antetítulo "Qué incluye" con una promesa por frente como título (opción 3B de la maqueta). Se descartaron separar capacidades y tecnologías, otros títulos y la oferta de entrada.
+- Las páginas de frente pierden "Otros frentes": terminan en "Qué incluye" y el cierre. Drones también la pierde y termina en "Cómo trabajamos" y el cierre. Sale `ListaEnlaces`, que no queda en uso. Cambia la regla 8 de `CLAUDE.md`.

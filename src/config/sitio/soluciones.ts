@@ -6,7 +6,7 @@
 import type { DatosTarjeta } from "@/components/piezas/Tarjeta";
 import type { DatosPregunta } from "@/components/sections/PreguntasRespuestas";
 import type { NombreIcono } from "@/components/ui/Icono";
-import { CTA_PRINCIPAL, FRENTES, RUTAS, frente, type IdFrente } from "./mapa";
+import { CTA_PRINCIPAL, RUTAS, type IdFrente } from "./mapa";
 import { INICIO } from "./inicio";
 
 export type PaginaFrente = {
@@ -21,8 +21,6 @@ export type PaginaFrente = {
   incluye: string;
   /** Las tres capacidades del home y tres piezas con las que se construyen. */
   tarjetas: readonly (DatosTarjeta & { icono: NombreIcono })[];
-  /** "Otros frentes": a dónde sigue el cliente. */
-  otros: { titulo: string; texto: string };
 };
 
 const INFORMACION: PaginaFrente = {
@@ -85,10 +83,6 @@ const INFORMACION: PaginaFrente = {
       enlace: { etiqueta: "Ver la línea de drones →", ruta: RUTAS.drones },
     },
   ],
-  otros: {
-    titulo: "Lo que sigue cuando el dato ya llega",
-    texto: "Ver lo que pasa es necesario, pero sigue exigiendo que alguien mire y actúe.",
-  },
 };
 
 const SEGUIMIENTO: PaginaFrente = {
@@ -140,10 +134,6 @@ const SEGUIMIENTO: PaginaFrente = {
       texto: "Tu equipo reporta y consulta desde el chat que ya usa, y el agente registra cada actividad con su responsable y su evidencia.",
     },
   ],
-  otros: {
-    titulo: "Lo que sigue cuando el proceso ya corre",
-    texto: "El proceso ya corre solo, pero sigue reaccionando a lo que ya ocurrió.",
-  },
 };
 
 const ANALITICA: PaginaFrente = {
@@ -197,10 +187,6 @@ const ANALITICA: PaginaFrente = {
       texto: "El sistema detecta la situación, decide qué hacer, lo ejecuta y cierra el caso, con límites definidos contigo.",
     },
   ],
-  otros: {
-    titulo: "Lo que sostiene a la analítica",
-    texto: "Un sistema no puede resolver solo lo que todavía no sabe predecir, ni predecir sin datos acumulados.",
-  },
 };
 
 const GESTION: PaginaFrente = {
@@ -247,10 +233,6 @@ const GESTION: PaginaFrente = {
     { icono: "unidad", titulo: "Indicadores por unidad real", texto: "Por lote, parcela, productor, galpón o bloque, no promedios de finca." },
     { icono: "equipo", titulo: "Acompañamiento directivo", texto: "Seguimiento por resultados con los equipos que deciden." },
   ],
-  otros: {
-    titulo: "Lo que sigue cuando ya sabes qué medir",
-    texto: "Definido el indicador, hay que conseguir el dato que lo alimenta.",
-  },
 };
 
 /** En el orden de los frentes del home. */
@@ -260,16 +242,10 @@ export function paginaFrente(id: IdFrente): PaginaFrente {
   return FRENTES_PAGINAS.find((p) => p.id === id)!;
 }
 
-/** Los otros tres frentes, como enlaces con ícono (sección "Otros frentes"). */
-export function otrosFrentes(id: IdFrente) {
-  return FRENTES.filter((f) => f.id !== id).map((f) => ({ titulo: f.nombre, texto: f.frase, icono: f.icono, ruta: f.ruta }));
-}
-
 /** Textos comunes a las cuatro páginas de frente (F2D). */
 export const COMUN_FRENTE = {
   preguntas: { antetitulo: "Dónde estás", titulo: "Las preguntas que nos hacen" },
   incluye: { antetitulo: "Qué incluye" },
-  otros: { antetitulo: "Otros frentes" },
   cierre: { titulo: INICIO.cierre.titulo, texto: INICIO.cierre.texto, cta: CTA_PRINCIPAL },
 };
 
@@ -335,23 +311,9 @@ export const DRONES = {
       { titulo: "Implementamos y ajustamos", texto: "Acompañamos la puesta en operación y la evolución de la solución." },
     ],
   },
-  /** Reemplaza "Antes y después" (ADR 0008). */
-  otros: {
-    encabezado: { antetitulo: "Otros frentes", titulo: "El dron es una forma de capturar el dato" },
-    texto: "Antes hay que saber qué medir; después, qué hacer con lo que captura.",
-    items: [
-      { ...otroFrente("informacion"), texto: "Lo que captura el dron llega a un tablero que se actualiza solo." },
-      { ...otroFrente("analitica"), texto: "Con el histórico de vuelos, anticipar rendimiento y riesgo por zona." },
-    ],
-  },
   cierre: {
     titulo: "¿Quieres conocer qué solución con drones puede aplicarse a tu operación?",
     texto: "Hablemos de tu proyecto.",
     cta: CTA_PRINCIPAL,
   },
 };
-
-function otroFrente(id: IdFrente) {
-  const f = frente(id);
-  return { titulo: f.nombre, icono: f.icono, ruta: f.ruta };
-}
