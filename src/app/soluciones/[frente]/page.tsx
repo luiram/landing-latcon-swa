@@ -30,19 +30,19 @@ export async function generateMetadata({ params }: Parametros) {
 
 /**
  * Página de frente (F2D, modelo Tryolabs, ADR 0008), igual en los cuatro:
- * hero en tarjeta · las preguntas que nos hacen · 6 tarjetas · otros frentes · cierre. Sin banda del método (2026-11-14).
+ * hero en tarjeta · las preguntas que nos hacen · qué incluye (6 tarjetas) · otros frentes · cierre. Sin banda del método (2026-11-14).
  */
 export default async function FrentePage({ params }: Parametros) {
   const f = frenteDe((await params).frente);
   if (!f) notFound();
-  const { hero, preguntas, tarjetas, otros } = FRENTES_PAGINAS.find((p) => p.id === f.id)!;
+  const { hero, preguntas, incluye, tarjetas, otros } = FRENTES_PAGINAS.find((p) => p.id === f.id)!;
   const t = COMUN_FRENTE;
 
   return (
     <LayoutPagina ruta={f.ruta} aRasDelFooter>
       <Hero variante="full" tarjeta antetitulo={f.nombre} titulo={hero.titulo} bajada={hero.bajada} cta={CTA_PRINCIPAL} icono={f.icono} />
       <PreguntasRespuestas id="preguntas" encabezado={t.preguntas} texto={preguntas.texto} preguntas={preguntas.items} />
-      <GridDeTarjetas id="que-construimos" variante="full" columnas={3} fondo="degradado" encabezado={t.construimos} tarjetas={tarjetas} />
+      <GridDeTarjetas id="que-incluye" variante="full" columnas={3} fondo="degradado" encabezado={{ antetitulo: t.incluye.antetitulo, titulo: incluye }} tarjetas={tarjetas} />
       <ListaEnlaces
         id="otros-frentes"
         encabezado={{ antetitulo: t.otros.antetitulo, titulo: otros.titulo }}

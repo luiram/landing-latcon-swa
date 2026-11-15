@@ -17,6 +17,8 @@ export type PaginaFrente = {
   hero: { titulo: string; bajada: string };
   /** "Las preguntas que nos hacen": dónde está el cliente y cuatro preguntas con respuesta. */
   preguntas: { texto: string; items: readonly DatosPregunta[] };
+  /** Título de "Qué incluye": la promesa del frente (opción 3B, aprobada el 2026-11-15). */
+  incluye: string;
   /** Las tres capacidades del home y tres piezas con las que se construyen. */
   tarjetas: readonly (DatosTarjeta & { icono: NombreIcono })[];
   /** "Otros frentes": a dónde sigue el cliente. */
@@ -61,6 +63,7 @@ const INFORMACION: PaginaFrente = {
       },
     ],
   },
+  incluye: "Tus datos conectados, organizados y a la vista",
   tarjetas: [
     { icono: "integracion", titulo: "Integración de fuentes de información", texto: "Tus fuentes de datos conectadas en un solo lugar, sin consolidación manual." },
     {
@@ -123,6 +126,7 @@ const SEGUIMIENTO: PaginaFrente = {
       },
     ],
   },
+  incluye: "Cada actividad registrada, verificada y con responsable",
   tarjetas: [
     { icono: "flujo", titulo: "Seguimiento de procesos y compromisos", texto: "Procesos manuales convertidos en flujos automáticos, validados y trazables." },
     { icono: "verificacion", titulo: "Registro y trazabilidad de actividades", texto: "Qué pasó, quién lo hizo y cuándo, en un solo registro." },
@@ -176,6 +180,7 @@ const ANALITICA: PaginaFrente = {
       },
     ],
   },
+  incluye: "Tendencias, alertas y respuestas antes de que las pidas",
   tarjetas: [
     { icono: "tendencia", titulo: "Análisis de información y tendencias", texto: "Modelos predictivos para demanda, inventario y cuellos de botella." },
     {
@@ -229,6 +234,7 @@ const GESTION: PaginaFrente = {
       },
     ],
   },
+  incluye: "Pocos indicadores, comparables y conectados a la acción",
   tarjetas: [
     { icono: "objetivo", titulo: "Conexión entre objetivos e indicadores", texto: "De la estrategia declarada a lo que cada área hace el lunes." },
     { icono: "grafica", titulo: "Análisis de resultados y desviaciones", texto: "Indicadores comparables mes contra mes y año contra año, calculados solos." },
@@ -262,7 +268,7 @@ export function otrosFrentes(id: IdFrente) {
 /** Textos comunes a las cuatro páginas de frente (F2D). */
 export const COMUN_FRENTE = {
   preguntas: { antetitulo: "Dónde estás", titulo: "Las preguntas que nos hacen" },
-  construimos: { titulo: "Lo que construimos en este frente" },
+  incluye: { antetitulo: "Qué incluye" },
   otros: { antetitulo: "Otros frentes" },
   cierre: { titulo: INICIO.cierre.titulo, texto: INICIO.cierre.texto, cta: CTA_PRINCIPAL },
 };
