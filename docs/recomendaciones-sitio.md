@@ -134,7 +134,7 @@ latconservices.com
 │    ├── [11]  /sectores/agroindustria      cacao, aguacate — entrada natural a [5]
 │    ├── [12]  /sectores/energia-petroleo-gas
 │    ├── [13]  /sectores/avicultura
-│    └── [14]  /sectores/floricultura
+│    └── [14]  /sectores/agricultura-protegida   (antes /sectores/floricultura, 2026-12-12)
 │
 ├── [15] /desarrollo-a-la-medida             Pilar 5 · lo que construimos, sin nombrar clientes (§1.7)
 ├── [16] /metodo                             Las 4 etapas en detalle + qué es la Fase 0

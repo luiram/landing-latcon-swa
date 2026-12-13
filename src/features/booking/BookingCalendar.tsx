@@ -171,7 +171,7 @@ export function BookingCalendar({
         >
           <ChevronLeft className="h-5 w-5" aria-hidden />
         </button>
-        <h3 className="min-w-0 truncate text-center text-base font-semibold capitalize text-text-primary">
+        <h3 className="min-w-0 truncate text-center text-base font-semibold text-text-primary first-letter:uppercase">
           {monthTitle(view, locale)}
         </h3>
         <button

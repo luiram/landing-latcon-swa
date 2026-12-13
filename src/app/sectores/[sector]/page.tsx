@@ -3,8 +3,8 @@ import { LayoutPagina } from "@/components/layout/LayoutPagina";
 import { BandaCTA } from "@/components/sections/BandaCTA";
 import { FranjaPrueba } from "@/components/sections/FranjaPrueba";
 import { Hero } from "@/components/sections/Hero";
+import { PreguntasRespuestas } from "@/components/sections/PreguntasRespuestas";
 import { Recorrido } from "@/components/sections/Recorrido";
-import { TextoConImagen } from "@/components/sections/TextoConImagen";
 import { COMUN_SECTOR, SECTORES_PAGINAS } from "@/config/sitio/sectores";
 import { metadatosPagina } from "@/lib/metadatos";
 
@@ -36,7 +36,14 @@ export default async function SectorPage({ params }: Parametros) {
   return (
     <LayoutPagina ruta={pagina.ruta} aRasDelFooter>
       <Hero variante="full" tarjeta {...hero} />
-      {dolor ? <TextoConImagen id="el-problema" variante="full" {...dolor} /> : null}
+      {dolor ? (
+        <PreguntasRespuestas
+          id="el-problema"
+          encabezado={{ antetitulo: COMUN_SECTOR.dolor.antetitulo, titulo: dolor.titulo }}
+          texto={dolor.texto}
+          preguntas={dolor.puntos.map((p) => ({ pregunta: p.titulo, respuesta: p.texto }))}
+        />
+      ) : null}
       <Recorrido
         id="recorrido"
         encabezado={{ antetitulo: COMUN_SECTOR.recorrido.antetitulo, titulo: recorrido.titulo }}

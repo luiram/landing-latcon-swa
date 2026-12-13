@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal, RevealGrupo } from "@/components/motion/Reveal";
 import { Encabezado, type DatosEncabezado } from "@/components/piezas/Encabezado";
 import { Texto } from "@/components/ui/Texto";
 import { Seccion, type Fondo } from "./Seccion";
@@ -22,8 +22,10 @@ export function PreguntasRespuestas({ encabezado, texto, preguntas, fondo, id }:
   if (preguntas.length === 0) return null;
   return (
     <Seccion id={id} variante="full" fondo={fondo}>
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-        <Reveal>
+      {/* Las dos columnas aparecen juntas al entrar en pantalla, no un lado y luego el otro. */}
+      <RevealGrupo className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+        {/* En escritorio el encabezado acompaña el scroll mientras se leen las preguntas (revisión del 2026-12-13). */}
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <Encabezado {...encabezado} rol="heading-lg" />
           {texto ? <Texto className="mt-5 max-w-prose">{texto}</Texto> : null}
         </Reveal>
@@ -35,7 +37,7 @@ export function PreguntasRespuestas({ encabezado, texto, preguntas, fondo, id }:
             </Reveal>
           ))}
         </dl>
-      </div>
+      </RevealGrupo>
     </Seccion>
   );
 }

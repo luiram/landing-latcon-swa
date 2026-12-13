@@ -5,6 +5,7 @@
  */
 import type { DatosTarjeta } from "@/components/piezas/Tarjeta";
 import type { DatosPregunta } from "@/components/sections/PreguntasRespuestas";
+import type { DatosImagen } from "@/components/ui/Imagen";
 import type { NombreIcono } from "@/components/ui/Icono";
 import { CTA_PRINCIPAL, RUTAS, type IdFrente } from "./mapa";
 import { INICIO } from "./inicio";
@@ -13,9 +14,16 @@ export type PaginaFrente = {
   id: IdFrente;
   /** El título empieza por el nombre del frente y sigue con lo que se busca. */
   metadatos: { titulo: string; descripcion: string };
-  /** Regla 8: el titular va como "de X a Y"; el nombre del frente, como antetítulo. */
-  hero: { titulo: string; bajada: string };
-  /** "Las preguntas que nos hacen": dónde está el cliente y cuatro preguntas con respuesta. */
+  /**
+   * Regla 8: el titular va como "de X a Y"; el nombre del frente, como antetítulo. La imagen es propia de la
+   * página (2026-12-13), distinta de la del home y el menú: una composición como la de drones (foto principal
+   * con paneles y tres celdas, una por pieza de "Qué incluye"). Fotos de Unsplash y paneles de maqueta, hasta tener material propio.
+   */
+  hero: { titulo: string; bajada: string; imagen: DatosImagen };
+  /**
+   * "Las preguntas que nos hacen": dónde está el cliente y cinco preguntas con respuesta. La quinta dice que el software
+   * (apps, plataformas web, tableros) lo desarrolla LATCON y se transfiere (2026-12-13); las páginas web corporativas quedan fuera.
+   */
   preguntas: { texto: string; items: readonly DatosPregunta[] };
   /** Título de "Qué incluye": la promesa del frente (opción 3B, aprobada el 2026-11-15). */
   incluye: string;
@@ -31,9 +39,10 @@ const INFORMACION: PaginaFrente = {
       "Sensores, captura sin señal, drones y tus sistemas conectados en un solo lugar, con tableros en tiempo real y alertas antes de que el problema sea visible.",
   },
   hero: {
-    titulo: "Del reporte que llega tarde a la señal que llega a tiempo",
+    titulo: "Del dato disperso a la decisión oportuna",
     bajada:
-      "Tu operación genera datos en múltiples sistemas. Los conectamos, los organizamos y los convertimos en señales claras para que tu equipo actúe.",
+      "Reunimos en una sola fuente la información de toda tu operación, para que decidas con datos completos y actuales, no con el reporte de la semana pasada.",
+    imagen: { src: "/solutions/informacion_composicion.webp", alt: "Vista aérea de una operación con sus puntos de datos y un tablero en vivo; fuentes integradas en una sola, una estación de clima en línea y captura móvil sin señal" },
   },
   preguntas: {
     texto:
@@ -51,13 +60,18 @@ const INFORMACION: PaginaFrente = {
       },
       {
         pregunta: "¿Tengo que cambiar los sistemas que ya uso?",
-        /** Pendiente de la dirección: confirmar si se puede prometer "no necesariamente" (ADR 0008). */
-        respuesta: "Integramos ERP, apps, formularios y mensajería en un solo flujo de información.",
+        respuesta:
+          "No. Partimos de lo que ya usas y conectamos tu ERP, tus apps, formularios y mensajería en un solo flujo de información. Solo te proponemos reemplazar algo si el diagnóstico muestra que frena la operación.",
       },
       {
         pregunta: "¿Qué cambia para mi equipo?",
         respuesta:
           "El dato deja de depender de que alguien se acuerde de anotarlo. Menos tiempo esperando datos; decisiones que llegan cuando todavía sirven para actuar.",
+      },
+      {
+        pregunta: "¿Ustedes desarrollan el software o solo lo recomiendan?",
+        respuesta:
+          "Lo desarrollamos nosotros: apps móviles que capturan sin señal, plataformas web, tableros e integraciones con lo que ya usas. Lo que construimos se te transfiere, sin dependencia del proveedor.",
       },
     ],
   },
@@ -93,9 +107,10 @@ const SEGUIMIENTO: PaginaFrente = {
       "Cada actividad registrada con responsable, hora y evidencia, y procesos manuales convertidos en flujos automáticos, validados y trazables.",
   },
   hero: {
-    titulo: "Del mensaje suelto a la actividad registrada: quién hizo qué, cuándo y con qué evidencia",
+    titulo: "De la palabra a la evidencia",
     bajada:
-      "Cada proceso manual es un punto de fallo. Identificamos cuáles frenan tu operación y los convertimos en flujos automáticos, trazables y confiables.",
+      "Cada actividad queda registrada con su responsable, su hora y su evidencia. Tienes el control de la operación sin perseguir reportes ni depender de la memoria de nadie.",
+    imagen: { src: "/solutions/seguimiento_composicion.webp", alt: "Persona fotografiando el cultivo con su celular y el registro de la actividad con responsable, hora, ubicación y fotos; un agente que registra desde el chat, riego que se activa solo y una orden de trabajo con sus pasos" },
   },
   preguntas: {
     texto: "Ya ves lo que pasa. El problema es que entre verlo y que algo cambie hay tres personas, dos correos y un archivo.",
@@ -118,6 +133,11 @@ const SEGUIMIENTO: PaginaFrente = {
         respuesta:
           "Operación que fluye sin cuellos de botella, con trazabilidad completa y capacidad de crecer sin agregar complejidad.",
       },
+      {
+        pregunta: "¿Ustedes desarrollan el software o solo lo recomiendan?",
+        respuesta:
+          "Lo desarrollamos nosotros: apps de registro en campo, plataformas web de seguimiento, flujos automáticos e integraciones con tu ERP y tu mensajería. Lo que construimos se te transfiere, sin dependencia del proveedor.",
+      },
     ],
   },
   incluye: "Cada actividad registrada, verificada y con responsable",
@@ -130,8 +150,7 @@ const SEGUIMIENTO: PaginaFrente = {
     {
       icono: "whatsapp",
       titulo: "Agentes de IA, también en WhatsApp",
-      /** Pendiente de la dirección: confirmar que así funcionan los agentes en WhatsApp (ADR 0008). */
-      texto: "Tu equipo reporta y consulta desde el chat que ya usa, y el agente registra cada actividad con su responsable y su evidencia.",
+      texto: "Tu equipo reporta y consulta desde el chat que ya usa: el agente registra cada actividad con su responsable y su evidencia, y responde con la información del negocio.",
     },
   ],
 };
@@ -144,9 +163,10 @@ const ANALITICA: PaginaFrente = {
       "Modelos predictivos, visión artificial y agentes de IA con límites definidos, para decidir con lo que viene y no con lo que pasó.",
   },
   hero: {
-    titulo: "De explicar lo que pasó a saber lo que viene",
+    titulo: "Del informe de ayer a la alerta de mañana",
     bajada:
-      "Tu equipo ya toma decisiones todos los días. La diferencia es si las toma con datos del pasado o con modelos que ven lo que viene — antes de que sea urgente.",
+      "Modelos que anticipan fallas, pérdidas y desvíos con tiempo para corregirlos. Tu equipo decide antes de que el problema cueste, no después.",
+    imagen: { src: "/solutions/analitica_composicion.webp", alt: "Planta industrial de noche con un pronóstico y una anomalía detectada; conteo de frutos por visión por computador, una alerta anticipada de falla y una consulta en lenguaje natural" },
   },
   preguntas: {
     texto: "Los tableros ya explican bien el mes anterior. Lo que falta es enterarse antes, no después.",
@@ -167,6 +187,11 @@ const ANALITICA: PaginaFrente = {
       {
         pregunta: "¿Qué cambia para mi equipo?",
         respuesta: "Decisiones basadas en lo que viene, no en lo que ya pasó. Problemas detectados antes de que tengan costo visible.",
+      },
+      {
+        pregunta: "¿Ustedes desarrollan el software o solo lo recomiendan?",
+        respuesta:
+          "Lo desarrollamos nosotros: los modelos, los agentes de IA y las plataformas web y apps donde tu equipo los consulta. Lo que construimos se te transfiere, sin dependencia del proveedor.",
       },
     ],
   },
@@ -197,8 +222,9 @@ const GESTION: PaginaFrente = {
       "Despliegue de objetivos, diseño de indicadores y una rutina de gestión que produce acciones. Decidir qué vale la pena medir.",
   },
   hero: {
-    titulo: "De la estrategia en el papel al indicador que alguien mira el lunes",
-    bajada: "El indicador deja de ser un número que se reporta y pasa a ser un número que cambia decisiones.",
+    titulo: "Del plan en el papel al plan en marcha",
+    bajada: "Pocos indicadores, conectados a tu estrategia, que te muestran a tiempo dónde se desvía el resultado y quién debe actuar.",
+    imagen: { src: "/solutions/gestion_composicion.webp", alt: "Equipo directivo revisando los indicadores del mes frente a su meta; un objetivo desglosado en indicadores, el indicador por bloque y un plan de acción con responsables" },
   },
   preguntas: {
     texto:
@@ -217,6 +243,11 @@ const GESTION: PaginaFrente = {
       {
         pregunta: "¿Cómo se sostiene en el tiempo?",
         respuesta: "Con una rutina de gestión en el nivel operativo (RPPA), para que el indicador se mire, se discuta y produzca una acción.",
+      },
+      {
+        pregunta: "¿Ustedes desarrollan el software o solo lo recomiendan?",
+        respuesta:
+          "Lo desarrollamos nosotros: los tableros de indicadores, la plataforma web donde se siguen las acciones y las apps con que cada área reporta. Lo que construimos se te transfiere, sin dependencia del proveedor.",
       },
     ],
   },
@@ -263,54 +294,73 @@ export const DRONES = {
   },
   hero: {
     antetitulo: "Drones · con equipos DJI",
-    titulo: "Del recorrido a pie a la información de todo el lote",
+    titulo: "Del recorrido a pie a la vista completa del lote",
     bajada:
-      "Integramos drones, sensores, datos y analítica para ayudar a productores y organizaciones agrícolas a mejorar la eficiencia de sus operaciones y tomar mejores decisiones en campo.",
+      "Monitoreo multiespectral y mapeo que te muestran el estado de cada zona del cultivo, para concentrar los recursos donde rinden y actuar antes de que el problema avance.",
     cta: CTA_PRINCIPAL,
     imagen: { src: "/verticals/agroindustria_gestion_campo.webp", alt: "Dron sobre un cultivo, mapa de parcelas en una tableta, conteo de frutos e índice de vegetación" },
   },
-  posicionamiento: [
+  /** "Dónde estás", como en los frentes (2026-12-13). Aquí entra el posicionamiento del brief (§3). */
+  preguntas: {
+    texto:
+      "Recorrer el lote a pie toma días y siempre quedan zonas sin ver. Cuando el problema se nota desde el camino, ya avanzó, y lo que se observa en cada visita queda en notas y fotos sueltas que no se pueden comparar de una visita a la siguiente.",
+    items: [
+      {
+        pregunta: "¿Qué veo con un dron que no vea recorriendo el lote?",
+        respuesta:
+          "El lote entero en una sola salida, no solo lo que alcanzas a caminar. Las imágenes multiespectrales muestran diferencias de vigor entre zonas que a simple vista no se distinguen y te dicen a dónde ir primero.",
+      },
+      {
+        pregunta: "¿Solo me venden el equipo?",
+        respuesta:
+          "No. Combinamos equipo, configuración, capacitación, datos y acompañamiento, y definimos la solución según tu cultivo, tu operación y tus objetivos. Trabajamos con equipos DJI.",
+      },
+      {
+        pregunta: "¿Qué pasa con las imágenes después del vuelo?",
+        respuesta:
+          "Se procesan y se convierten en mapas del lote que puedes comparar de una visita a la siguiente, integrados con el resto de la información de tu operación.",
+      },
+      {
+        pregunta: "¿Qué cambia para mi equipo?",
+        respuesta:
+          "Menos tiempo recorriendo sin saber a dónde ir y más tiempo actuando donde hace falta. Cada vuelo queda registrado y georreferenciado, listo para comparar con el anterior.",
+      },
+    ],
+  },
+  /** "Qué incluye", en 6 tarjetas como los frentes: los frentes del brief (§2), sin pulverización, y su forma de trabajo (§3 y §4). */
+  incluye: "Del vuelo al mapa, y del mapa a la decisión",
+  tarjetas: [
     {
-      titulo: "No vendemos solamente drones. Diseñamos soluciones para el campo.",
-      texto:
-        "Nuestro enfoque combina equipo, configuración, capacitación, datos, tecnología y acompañamiento. La solución se define según las características del cultivo, la operación y los objetivos del cliente. Trabajamos con equipos DJI.",
-      /** Ilustrativa. Sin material oficial del fabricante (brief §6). */
-      imagen: {
-        src: "/solutions/analitica_avanzada_machine_learning.webp",
-        alt: "Equipo revisando en una pantalla la información capturada",
-      },
+      icono: "cultivo",
+      titulo: "Monitoreo RGB y multiespectral",
+      texto: "Captura de información del cultivo para seguimiento, análisis y toma de decisiones agrícolas.",
     },
-  ],
-  frentes: {
-    encabezado: { titulo: "Qué construimos" },
-    tarjetas: [
-      {
-        titulo: "Monitoreo y análisis",
-        texto: "Captura de información RGB y multiespectral para seguimiento, análisis y toma de decisiones agrícolas.",
-      },
-      {
-        titulo: "Posicionamiento de alta precisión",
-        texto: "Tecnología RTK para operaciones que requieren precisión, repetibilidad y control de información geoespacial.",
-      },
-      {
-        titulo: "Levantamiento y mapeo",
-        texto: "Mapas y modelos del lote para medir áreas, planear labores y comparar el cultivo de una visita a la siguiente.",
-      },
-      {
-        titulo: "Datos que se convierten en decisiones",
-        texto: "Integración de la captura en campo con procesamiento, almacenamiento, analítica e inteligencia artificial.",
-      },
-    ],
-  },
-  comoTrabajamos: {
-    encabezado: { titulo: "Cómo trabajamos" },
-    pasos: [
-      { titulo: "Entendemos el contexto", texto: "Conocemos el cultivo, la operación y la necesidad." },
-      { titulo: "Diseñamos la solución", texto: "Definimos la tecnología y la configuración adecuadas." },
-      { titulo: "Construimos por etapas", texto: "Probamos y ajustamos la solución en condiciones reales." },
-      { titulo: "Implementamos y ajustamos", texto: "Acompañamos la puesta en operación y la evolución de la solución." },
-    ],
-  },
+    {
+      icono: "mapa",
+      titulo: "Levantamiento y mapeo",
+      texto: "Mapas y modelos del lote para medir áreas, planear labores y comparar el cultivo de una visita a la siguiente.",
+    },
+    {
+      icono: "objetivo",
+      titulo: "Posicionamiento de alta precisión",
+      texto: "Tecnología RTK para operaciones que requieren precisión, repetibilidad y control de la información geoespacial.",
+    },
+    {
+      icono: "analisis",
+      titulo: "Datos que se convierten en decisiones",
+      texto: "La captura en campo integrada con procesamiento, almacenamiento, analítica e inteligencia artificial.",
+    },
+    {
+      icono: "equipo",
+      titulo: "Configuración y capacitación",
+      texto: "Equipos DJI configurados según tu cultivo y tu operación, y capacitación para tu equipo.",
+    },
+    {
+      icono: "verificacion",
+      titulo: "Acompañamiento en campo",
+      texto: "Probamos y ajustamos la solución en condiciones reales y te acompañamos en la puesta en operación.",
+    },
+  ] satisfies PaginaFrente["tarjetas"],
   cierre: {
     titulo: "¿Quieres conocer qué solución con drones puede aplicarse a tu operación?",
     texto: "Hablemos de tu proyecto.",

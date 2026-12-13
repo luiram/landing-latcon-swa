@@ -46,10 +46,12 @@ export function Recorrido({ encabezado, etapas, fondo, id }: RecorridoProps) {
 
       <ol className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {etapas.map((e, i) => (
-          <Reveal key={e.area} as="li" delay={0.06 + i * 0.06} y={14} className="flex flex-col rounded-card bg-bg-panel p-6 shadow-card">
-            <div className="flex items-center justify-between">
+          <Reveal key={e.area} as="li" delay={0.06 + i * 0.06} y={14} className="@container flex flex-col rounded-card bg-bg-panel p-6 shadow-card">
+            <div className="flex flex-col items-start gap-3 @[13rem]:flex-row @[13rem]:items-center @[13rem]:justify-between">
               <Icono nombre={e.icono} />
-              <span className="text-caption font-semibold uppercase tracking-label text-accent-text">
+              {/* La etiqueta va en una sola línea (13 caracteres o menos por convención): al lado del ícono si la
+                tarjeta la deja caber (13rem de ancho interior), debajo en las tarjetas angostas de 1024 a 1100 px. */}
+              <span className="whitespace-nowrap text-caption font-semibold uppercase tracking-label text-accent-text">
                 {String(i + 1).padStart(2, "0")} · {e.area}
               </span>
             </div>
@@ -60,7 +62,7 @@ export function Recorrido({ encabezado, etapas, fondo, id }: RecorridoProps) {
                 <li key={et.ruta}>
                   <Link
                     href={et.ruta}
-                    className="inline-flex min-h-6 items-center rounded-pill bg-bg-accent-soft px-3 py-1 text-caption font-semibold text-accent-text transition-colors hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="inline-flex min-h-8 items-center rounded-pill sm:min-h-6 bg-bg-accent-soft px-3 py-1 text-caption font-semibold text-accent-text transition-colors hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     {et.etiqueta}
                   </Link>

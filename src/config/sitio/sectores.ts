@@ -5,7 +5,6 @@
  * Solo en español hasta la fase de traducción (ADR 0004). Sin cifras, casos ni clientes (reglas 6 y 7).
  */
 import type { DatosImagen } from "@/components/ui/Imagen";
-import type { DatosBloque } from "@/components/sections/TextoConImagen";
 import type { DatosPrueba } from "@/components/sections/FranjaPrueba";
 import type { DatosEtapa } from "@/components/sections/Recorrido";
 import type { EnlaceNav } from "@/lib/navegacion";
@@ -22,8 +21,11 @@ export type PaginaSector = {
   linea: string;
   metadatos: { titulo: string; descripcion: string };
   hero: { antetitulo: string; titulo: string; bajada: string; cta: EnlaceNav; imagen: DatosImagen };
-  /** Lo que solemos oír en el sector. Solo si el documento lo desarrolla. */
-  dolor?: { bloques: readonly DatosBloque[] };
+  /**
+   * Lo que solemos oír en el sector, con el diseño de "Dónde estás" de los servicios (PreguntasRespuestas):
+   * la frase como título y la idea general a la izquierda; los puntos de detalle a la derecha.
+   */
+  dolor?: { titulo: string; texto: string; puntos: readonly { titulo: string; texto: string }[] };
   /** Del área donde nace el dato a la gerencia (S2). */
   recorrido: { titulo: string; etapas: readonly DatosEtapa[] };
   /** Espacio de caso reservado: vacío hasta que un proyecto cierre (§2). Sin casos, la franja no se muestra. */
@@ -38,70 +40,86 @@ const ENERGIA: PaginaSector = {
   slug: "energia-petroleo-gas",
   ruta: RUTAS.energia,
   nombre: "Energía, petróleo y gas",
-  linea: "Eventos de operación, producción diferida e indicadores comparables entre campos",
+  linea: "Información integrada y analítica para decidir a tiempo",
   metadatos: {
-    titulo: "Energía, petróleo y gas: indicadores de operación",
-    descripcion: "Eventos de operación, producción diferida e indicadores comparables entre campos, para saber a tiempo qué causa concentra las pérdidas.",
+    titulo: "Energía, petróleo y gas: producción y mantenimiento con datos",
+    descripcion:
+      "Gestión de información, control de producción y mantenimiento de equipos, con modelos descriptivos, predictivos y prescriptivos para decidir a tiempo.",
   },
   hero: {
     antetitulo: "Energía, petróleo y gas",
-    titulo: "De la falla que se registra en tres formatos al indicador que compara los tres campos",
+    titulo: "De datos que informan a modelos que anticipan",
     bajada:
-      "El evento se registra en un lado, el impacto en otro, y la relación entre los dos la sostiene una persona con una hoja de cálculo. Cuando quieres saber qué causa concentra tus pérdidas, la respuesta llega tarde y no es comparable entre campos.",
+      "Unimos la información de toda tu operación en una sola fuente confiable, con analítica que explica, predice y recomienda. El resultado: menos interrupciones imprevistas, activos que rinden más y decisiones que llegan antes que el problema.",
     cta: CTA_PRINCIPAL,
-    imagen: imagenDe(RUTAS.energia, "Técnico en campo junto a un tablero de órdenes de trabajo"),
+    // El menú usa la vista aérea (SECTORES en mapa.ts); la página, el campo rodeado de naturaleza.
+    imagen: {
+      src: "/verticals/energia_campo_valle.webp",
+      alt: "Unidad de bombeo en un campo petrolero rodeado de pastizales, bosque y el valle de un río",
+    },
   },
   dolor: {
-    bloques: [
+    titulo: "Los datos están; integrarlos le quita tiempo al análisis",
+    texto:
+      "En energía, petróleo y gas la información abunda: sensores, sistemas de control, reportes de turno, órdenes de trabajo y hojas de cálculo. El reto no es generarla sino integrarla a tiempo: cuando cada fuente vive por separado, ingenieros y analistas dedican a consolidar las horas que podrían dedicar a decidir.",
+    puntos: [
       {
-        titulo: "Lo que solemos oír: tenemos los datos pero no podemos usarlos",
-        texto:
-          "Los datos están ahí, pero analizarlos en tiempo real requiere tiempo y personal que la operación no tiene disponible. Las oportunidades pasan y los problemas se detectan tarde — cuando ya tienen un costo visible.",
-        /** Ilustrativa. Se reemplaza por capturas propias del formulario y del tablero cuando existan (§3). */
-        imagen: {
-          src: "/verticals/entornos_alta_carga_manual_informacion.webp",
-          alt: "Persona consolidando a mano registros en papel y hojas de cálculo",
-        },
+        titulo: "Fuentes que no se hablan",
+        texto: "Cada área trabaja con su propio sistema, y conciliar sus cifras toma tiempo de personas clave.",
+      },
+      {
+        titulo: "Pérdidas difíciles de atribuir",
+        texto: "Saber cuánto se dejó de producir es inmediato; atribuirlo a un evento, un equipo o una zona exige cruzar varias fuentes.",
+      },
+      {
+        titulo: "Del calendario a la condición",
+        texto: "Pasar del mantenimiento por calendario al mantenimiento por condición exige datos del equipo integrados y continuos.",
+      },
+      {
+        titulo: "Análisis que compite con la operación",
+        texto: "Los modelos que la gerencia necesita compiten por tiempo con la operación del día a día.",
       },
     ],
   },
+  // Las etapas siguen la escala de la analítica (descriptiva, diagnóstica, predictiva, prescriptiva):
+  // una pregunta por paso, válida para cualquier área del sector, y la ganancia como título.
   recorrido: {
-    titulo: "Del campo a la gerencia",
+    titulo: "Cuatro preguntas que tu operación responde a tiempo",
     etapas: [
       {
-        area: "Campo",
-        icono: "mapa",
-        titulo: "El evento se registra donde ocurre",
-        texto: "Registro de eventos sin conexión, con ubicación y evidencia fotográfica.",
-        etiquetas: en("informacion", "seguimiento"),
+        area: "Qué pasa",
+        icono: "datos",
+        titulo: "Toda la operación en una sola vista",
+        texto: "Sensores, sistemas de control, reportes de turno y registros de campo en una fuente confiable y actualizada, con captura sin señal y evidencia. Igual para un pozo, una planta, una red o un ducto.",
+        etiquetas: en("informacion"),
       },
       {
-        area: "Operación",
-        icono: "operacion",
-        titulo: "Cada evento con su impacto",
-        texto: "Producción diferida asociada al evento, sin cruce manual, con una clasificación única entre campos.",
-        etiquetas: en("seguimiento"),
-      },
-      {
-        area: "Análisis",
+        area: "Por qué pasó",
         icono: "analisis",
-        titulo: "Dónde se concentra la pérdida",
-        texto: "Mapa de incidencia, recurrencia por causa, estructura y zona, y anticipación de eventos.",
-        etiquetas: en("analitica"),
+        titulo: "Cada desviación, con su causa",
+        texto: "Cuando la producción, la disponibilidad o el costo se apartan de la meta, el evento, el equipo y la zona aparecen asociados, sin tener que cruzar fuentes.",
+        etiquetas: en("seguimiento", "informacion"),
       },
       {
-        area: "Gerencia",
+        area: "Qué pasará",
+        icono: "actividad",
+        titulo: "La falla se ve antes de que llegue",
+        texto: "Modelos de machine learning que aprenden el comportamiento normal de tus activos, detectan anomalías y anticipan fallas, pérdidas o desvíos con tiempo para ajustar el plan antes de que pare el equipo.",
+        etiquetas: en("seguimiento", "analitica"),
+      },
+      {
+        area: "Qué hacer",
         icono: "gerencia",
-        titulo: "Campos que se pueden comparar",
-        texto: "Indicadores comparables mes contra mes y año contra año, calculados solos.",
-        etiquetas: en("gestion"),
+        titulo: "La mejor decisión, a tiempo",
+        texto: "Modelos prescriptivos que comparan escenarios y recomiendan la acción, y agentes de IA que responden en lenguaje natural sobre cualquier área de la operación.",
+        etiquetas: en("analitica", "gestion"),
       },
     ],
   },
   casos: [],
   cierre: {
-    titulo: "La conversación arranca en la falla, no en la arquitectura.",
-    texto: "Trabajamos con equipos de mantenimiento, no con áreas de tecnología.",
+    titulo: "Empezamos por la decisión que necesitas tomar, no por la tecnología.",
+    texto: "Trabajamos con los equipos técnicos de cada área y partimos de su conocimiento: la tecnología llega cuando ya sabemos qué tiene que resolver.",
   },
 };
 
@@ -109,7 +127,7 @@ const AGROINDUSTRIA: PaginaSector = {
   slug: "agroindustria",
   ruta: RUTAS.agroindustria,
   nombre: "Agroindustria",
-  linea: "Cacao, aguacate y flores: captura en campo, trazabilidad y automatización de riego",
+  linea: "Cacao y aguacate: captura en campo, trazabilidad y automatización de riego",
   metadatos: {
     titulo: "Agroindustria: trazabilidad y captura en campo",
     descripcion: "Captura en campo sin señal, trazabilidad para certificación, drones y riego automatizado, para decidir con información de todo el lote.",
@@ -120,46 +138,60 @@ const AGROINDUSTRIA: PaginaSector = {
     bajada:
       "Cuadernos, WhatsApp y planillas que alguien digita en la noche. Para cuando la información llega a una decisión, la ventana para actuar ya se cerró — y en agro esa ventana dura días, no meses.",
     cta: CTA_PRINCIPAL,
-    imagen: imagenDe(RUTAS.agroindustria, "Dron sobre un cultivo, mapa de parcelas en una tableta, conteo de frutos e índice de vegetación"),
+    imagen: imagenDe(RUTAS.agroindustria, "Productor en un cultivo de cacao con mazorcas recién cosechadas en un canasto"),
   },
   dolor: {
-    bloques: [
+    titulo: "Coordinamos todo por WhatsApp y nadie sabe quién hizo qué",
+    texto:
+      "Equipos en campo, múltiples sedes o procesos entre áreas que se coordinan por WhatsApp y correo. Sin trazabilidad centralizada, es difícil saber qué pasó, quién lo hizo y cuándo, hasta que el error ya tiene consecuencias.",
+    puntos: [
       {
-        titulo: "Lo que solemos oír: coordinamos todo por WhatsApp y nadie sabe quién hizo qué",
-        texto:
-          "Equipos en campo, múltiples sedes o procesos entre áreas que se coordinan por WhatsApp y correo. Sin trazabilidad centralizada, es difícil saber qué pasó, quién lo hizo y cuándo — hasta que el error ya tiene consecuencias.",
+        titulo: "El cuaderno que se digita en la noche",
+        texto: "Cuadernos, WhatsApp y planillas: el dato llega a la oficina horas o días después de que ocurrió.",
+      },
+      {
+        titulo: "Sin señal, sin registro",
+        texto: "En campo la conectividad falla y el operario tiene las manos ocupadas: una app que exige señal no se usa.",
+      },
+      {
+        titulo: "Labor y evidencia separadas",
+        texto: "Lo que se hizo, quién lo hizo y la foto que lo prueba quedan en lugares distintos, y la certificación se arma a mano.",
+      },
+      {
+        titulo: "La ventana se cierra",
+        texto: "En agro la ventana para actuar dura días, no meses. Cuando el dato llega a una decisión, ya pasó.",
       },
     ],
   },
   recorrido: {
-    titulo: "Del campo a la gerencia",
+    titulo: "Del campo a la gerencia, a tiempo para actuar",
     etapas: [
       {
         area: "Campo",
         icono: "cultivo",
-        titulo: "El dato nace donde ocurre",
-        texto: "Captura sin señal, sensores en cultivo y riego según condición medida.",
+        titulo: "Registras todo, aun sin señal",
+        texto: "Captura en el sitio que sincroniza al volver la conexión, sensores en cultivo y riego que se activa según la condición medida.",
         etiquetas: en("informacion", "seguimiento"),
       },
       {
-        area: "Lote y parcela",
+        area: "Parcela",
         icono: "mapa",
-        titulo: "Todo el lote a la vista",
-        texto: "Drones multiespectrales, parcelas georreferenciadas y conteo por visión por computador.",
+        titulo: "Ves el lote entero sin recorrerlo",
+        texto: "Drones multiespectrales, parcelas georreferenciadas y conteo de frutos por visión por computador: el estado de cada parcela en un mapa.",
         etiquetas: [...en("informacion", "analitica"), { etiqueta: "Drones", ruta: RUTAS.drones }],
       },
       {
         area: "Certificación",
         icono: "evidencia",
-        titulo: "Trazabilidad que se puede mostrar",
-        texto: "Cada labor con su registro y su evidencia, lista para certificación y cumplimiento.",
+        titulo: "Auditorías que se pasan con evidencia",
+        texto: "Cada labor con su responsable, su fecha y su evidencia, lista para mostrar en certificación y cumplimiento.",
         etiquetas: en("seguimiento"),
       },
       {
         area: "Gerencia",
         icono: "gerencia",
-        titulo: "Indicadores por unidad real",
-        texto: "Por lote, parcela y productor, con anticipación de rendimiento y de riesgo por zona.",
+        titulo: "Decides por lote, no por promedio",
+        texto: "Indicadores por lote, parcela y productor, con anticipación de rendimiento y de riesgo por zona.",
         etiquetas: en("gestion", "analitica"),
       },
     ],
@@ -187,45 +219,59 @@ const AVICULTURA: PaginaSector = {
     bajada:
       "En avicultura el costo de reaccionar tarde no se mide en meses sino en lotes. Conversión, mortalidad y consumo cuentan una historia todos los días, y esa historia normalmente vive en planillas que se revisan cuando ya no hay nada que corregir.",
     cta: CTA_PRINCIPAL,
-    imagen: imagenDe(RUTAS.avicultura, "Persona consolidando a mano registros en papel y hojas de cálculo"),
+    imagen: imagenDe(RUTAS.avicultura, "Galpón abierto de pollos de engorde con líneas de comederos"),
   },
   dolor: {
-    bloques: [
+    titulo: "Los indicadores llegan cuando el lote ya cerró",
+    texto: "Los indicadores existen y son estándar del sector; lo que falta es que lleguen a tiempo.",
+    puntos: [
       {
-        titulo: "Lo que solemos oír: los indicadores llegan cuando el lote ya cerró",
-        texto: "Los indicadores existen y son estándar del sector; lo que falta es que lleguen a tiempo.",
+        titulo: "El costo se mide en lotes",
+        texto: "Reaccionar tarde no cuesta meses: cuesta un lote entero.",
+      },
+      {
+        titulo: "La historia vive en planillas",
+        texto: "Conversión, mortalidad y consumo se anotan todos los días, pero se consolidan cuando ya no hay nada que corregir.",
+      },
+      {
+        titulo: "La desviación se ve al cierre",
+        texto: "Un cambio en el consumo o en la mortalidad se descubre cuando el lote termina, no el día en que empieza.",
+      },
+      {
+        titulo: "Granjas que no se comparan",
+        texto: "Cada galpón lleva su propia planilla y los lotes no se pueden comparar entre granjas.",
       },
     ],
   },
   recorrido: {
-    titulo: "Del galpón a la gerencia",
+    titulo: "Del galpón a la gerencia, antes de que el lote cierre",
     etapas: [
       {
         area: "Galpón",
         icono: "galpon",
-        titulo: "El registro del día, en el galpón",
-        texto: "Registro diario por galpón, capturado donde ocurre.",
+        titulo: "Cada día del galpón, registrado",
+        texto: "Mortalidad, consumo y peso capturados en el galpón el mismo día, con sensores de ambiente donde aportan.",
         etiquetas: en("informacion"),
       },
       {
         area: "Lote en curso",
         icono: "alerta",
-        titulo: "La alerta llega durante el lote",
-        texto: "Alertas por desviación durante el lote, no al cerrarlo, y detección de anomalías.",
+        titulo: "Corriges cuando todavía sirve",
+        texto: "Alertas cuando conversión, mortalidad o consumo se apartan de lo esperado, y detección de anomalías durante el lote, no al cerrarlo.",
         etiquetas: en("analitica", "seguimiento"),
       },
       {
-        area: "Resultado del lote",
+        area: "Resultado",
         icono: "tendencia",
-        titulo: "El resultado, antes del cierre",
-        texto: "Anticipación del resultado de lote a partir de los primeros días.",
+        titulo: "Ves el cierre desde los primeros días",
+        texto: "Modelos que anticipan el resultado del lote a partir de sus primeros días, con tiempo para cambiar el rumbo.",
         etiquetas: en("analitica"),
       },
       {
         area: "Gerencia",
         icono: "gerencia",
-        titulo: "Lotes y granjas comparables",
-        texto: "Conversión, mortalidad y consumo comparables entre lotes y entre granjas.",
+        titulo: "Cada granja aprende de la mejor",
+        texto: "Conversión, mortalidad y consumo comparables entre lotes y entre granjas, para repetir lo que funciona.",
         etiquetas: en("gestion", "informacion"),
       },
     ],
@@ -237,68 +283,95 @@ const AVICULTURA: PaginaSector = {
   },
 };
 
-const FLORICULTURA: PaginaSector = {
-  slug: "floricultura",
-  ruta: RUTAS.floricultura,
-  nombre: "Floricultura",
-  linea: "Condiciones de invernadero y productividad por unidad de cultivo",
+const AGRICULTURA_PROTEGIDA: PaginaSector = {
+  slug: "agricultura-protegida",
+  ruta: RUTAS.agriculturaProtegida,
+  nombre: "Agricultura protegida",
+  linea: "Clima, riego y producción bajo cubierta, medidos y controlados",
   metadatos: {
-    titulo: "Floricultura: monitoreo de invernadero y labores",
-    descripcion: "Condiciones de invernadero, labores por bloque y productividad por unidad de cultivo, capturadas en campo y reunidas en un solo tablero.",
+    titulo: "Agricultura protegida: control de clima en invernadero",
+    descripcion: "Temperatura, humedad, CO₂ y riego medidos y controlados bajo cubierta, para prevenir plagas y enfermedades y planear la cosecha por nave o bloque.",
   },
   hero: {
-    antetitulo: "Floricultura",
-    titulo: "Del recorrido y la experiencia al bloque que se explica con datos",
+    antetitulo: "Agricultura protegida",
+    titulo: "Del invernadero que se ajusta por recorrido al clima que se controla con datos",
     bajada:
-      "Temperatura, humedad, riego y labores por cama generan información continua. Sin captura ni consolidación, las decisiones se toman por recorrido — que funciona hasta que hay que explicar por qué un bloque rindió distinto.",
+      "Flores, hongos, hortalizas y frutos bajo cubierta dependen de lo mismo: temperatura, humedad, CO₂, riego y luz. Cuando el clima se mueve sin que nadie lo vea, la cosecha se corre, la calidad cae y la enfermedad ya te lleva ventaja.",
     cta: CTA_PRINCIPAL,
-    imagen: imagenDe(RUTAS.floricultura, "Diagrama de captura en campo, consolidación en la nube y tableros"),
+    imagen: {
+      src: "/verticals/agricultura_protegida_collage.webp",
+      alt: "Invernadero de rosas, cuarto de cultivo de hongos, invernadero de tomate, sensor de clima e hidroponía vertical",
+    },
+  },
+  dolor: {
+    titulo: "La botrytis apareció y nadie sabe qué noche empezó",
+    texto:
+      "Bajo cubierta, el clima explica buena parte de lo que después aparece en el cultivo. Una madrugada húmeda sin ventilar, un mediodía de calor seco o una semana con el CO₂ fuera de rango no se notan el día que pasan: se notan días después, en la planta y en la cosecha. Con el clima medido y controlado, previenes en lugar de curar, aplicas cuando el riesgo es real y planeas la cosecha con fechas y calidad más predecibles.",
+    puntos: [
+      {
+        titulo: "Enfermedades que avanzan con la humedad",
+        texto: "Botrytis y mildiu en flores y hortalizas; mancha bacteriana y moho verde en hongos.",
+      },
+      {
+        titulo: "Plagas que se disparan con el calor seco",
+        texto: "Ácaros y trips aprovechan los días de calor y aire seco que nadie registró.",
+      },
+      {
+        titulo: "Aplicaciones a ciegas",
+        texto: "Por calendario o de emergencia, porque no se sabe cuándo el riesgo es real.",
+      },
+      {
+        titulo: "Cosechas que no se pueden planear",
+        texto: "Se adelantan o se atrasan, y la calidad cambia de una nave a otra.",
+      },
+    ],
   },
   recorrido: {
-    titulo: "Del invernadero a la gerencia",
+    titulo: "Del clima que se controla a la cosecha que se planea",
     etapas: [
       {
-        area: "Invernadero",
-        icono: "cultivo",
-        titulo: "Condiciones medidas y con historia",
-        texto: "Sensores de condiciones con histórico consultable y alertas por condición fuera de rango.",
+        area: "Clima",
+        icono: "sensor",
+        titulo: "Ves el riesgo antes que la enfermedad",
+        texto: "Sensores de temperatura, humedad, CO₂ y luz por nave, con histórico y alertas cuando una condición sale del rango sano del cultivo, antes de que aparezca el síntoma.",
         etiquetas: en("informacion", "analitica"),
       },
       {
-        area: "Bloque y cama",
+        area: "Ventilación",
+        icono: "flujo",
+        titulo: "El clima se corrige solo, aun de noche",
+        texto: "Riego y ventilación automatizados según lo medido: la humedad que favorece la botrytis sale a tiempo, sin esperar al recorrido de la mañana.",
+        etiquetas: en("informacion", "seguimiento"),
+      },
+      {
+        area: "Nave o bloque",
         icono: "camas",
-        titulo: "Cada labor en su lugar",
-        texto: "Registro de labores por bloque, cama y barilla.",
+        titulo: "Cada aplicación, en su nave y su fecha",
+        texto: "Labores, aplicaciones y producción registradas por nave, bloque, cama o estantería: qué se hizo, dónde y con qué resultado.",
         etiquetas: en("seguimiento"),
-      },
-      {
-        area: "Productividad",
-        icono: "grafica",
-        titulo: "Por qué un bloque rindió distinto",
-        texto: "Tableros de productividad por unidad de cultivo y modelos que relacionan condiciones con resultado.",
-        etiquetas: en("informacion", "analitica"),
       },
       {
         area: "Gerencia",
         icono: "gerencia",
-        titulo: "La unidad real, no el promedio",
-        texto: "Bloque, cama, barilla: no promedios de finca.",
-        etiquetas: en("gestion"),
+        titulo: "Cosechas que se pueden planear",
+        texto: "Producción y calidad por unidad de cultivo, cruzadas con el clima que tuvo cada una: sabes por qué una nave rindió distinto y anticipas la cosecha.",
+        etiquetas: en("gestion", "analitica"),
       },
     ],
   },
   casos: [],
   cierre: {
-    titulo: "Trabajamos con la unidad real de la operación.",
-    texto: "Bloque, cama, barilla — no promedios de finca.",
+    titulo: "Trabajamos con la unidad real del cultivo.",
+    texto: "Nave, bloque, cama o estantería: no promedios de finca.",
   },
 };
 
 /** En el orden del menú. */
-export const SECTORES_PAGINAS: readonly PaginaSector[] = [ENERGIA, AGROINDUSTRIA, AVICULTURA, FLORICULTURA];
+export const SECTORES_PAGINAS: readonly PaginaSector[] = [ENERGIA, AGROINDUSTRIA, AVICULTURA, AGRICULTURA_PROTEGIDA];
 
 /** Textos comunes a las cuatro páginas de sector. */
 export const COMUN_SECTOR = {
+  dolor: { antetitulo: "Lo que solemos oír" },
   recorrido: { antetitulo: "Cómo se ve en tu operación" },
   cta: CTA_PRINCIPAL,
 };

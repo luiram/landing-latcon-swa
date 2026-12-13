@@ -71,6 +71,12 @@ Treinta minutos de trabajo, no una decisión.
 
 > **ADR 0008 (2026-11-13):** el home, las soluciones y los sectores se rehicieron sin escalera. El contenido vigente de esas páginas está en `src/config/sitio/inicio.ts`, `soluciones.ts` y `sectores.ts`. Las secciones 1, 3 y 4 de este documento quedan como historia y como fuente del texto aprobado.
 
+> **Imágenes de los servicios (2026-12-13):** cada página de frente lleva en el hero una composición propia, como la de drones, en lugar del ícono: una foto principal con paneles y tres celdas que muestran piezas de "Qué incluye" (información: vista aérea con puntos de datos, tablero, integración de fuentes, sensor y captura sin señal; seguimiento: registro con evidencia, agente en el chat, riego automático y orden de trabajo; analítica: pronóstico con anomalía, visión por computador, alerta anticipada y consulta en lenguaje natural; gestión: indicadores contra meta, objetivo desglosado, indicador por bloque y plan de acción). Fotos de Unsplash (uso comercial, sin logos) y paneles de maqueta, en `public/solutions/*_composicion.webp`, hasta tener material propio. Las cifras de los paneles son ilustrativas.
+
+> **Desarrollo propio (2026-12-13, aprobado):** las cuatro páginas de servicio suman en "Dónde estás" la pregunta *¿Ustedes desarrollan el software o solo lo recomiendan?*, con una respuesta por servicio que nombra lo que se construye (apps móviles, plataformas web, tableros, integraciones, modelos o agentes) y cierra con "Lo que construimos se te transfiere, sin dependencia del proveedor". La bajada de "Servicios" en el home pasa a: "Cada uno resuelve una parte de la gestión, y las apps, plataformas web y tableros los desarrollamos nosotros. Empezamos por el que más pesa hoy en tu operación." Las páginas web corporativas o comerciales no se ofrecen hasta que la dirección decida si son un servicio.
+
+> **Titulares de los servicios (2026-12-13):** más cortos y elegantes, siempre "de X a Y": Información · *Del dato disperso a la decisión oportuna* · Seguimiento · *De la palabra a la evidencia* · Analítica · *Del informe de ayer a la alerta de mañana* · Gestión · *Del plan en el papel al plan en marcha* · Drones · *Del recorrido a pie a la vista completa del lote*. Las bajadas se reescriben para quien decide y lo que gana: decidir con datos completos y actuales (información), control sin perseguir reportes (seguimiento), decidir antes de que el problema cueste (analítica), ver a tiempo dónde se desvía el resultado y quién actúa (gestión) y concentrar recursos donde rinden (drones). El texto vigente está en `src/config/sitio/soluciones.ts`. Agroindustria deja de compartir la foto del dron con drones: en el menú y en su página lleva un productor de cacao con su cosecha (`public/verticals/agroindustria_cosecha_cacao.webp`, Unsplash); la del dron queda para drones y el carrusel del home. El carrusel del home y las fotos del menú no cambian.
+
 # 1. Home
 
 > **Rehecho en el ADR 0008 (2026-11-13).** El contenido vigente del home está en `src/config/sitio/inicio.ts`: titular "InteligencIA al servicio de la Gestión", franja de tecnologías, cuatro frentes de soluciones, las cuatro etapas del método y un cierre con tres pasos. Salen "Dónde ya trabajamos", "Para quién" y la escalera. Lo que sigue en esta sección queda como historia.
@@ -100,10 +106,10 @@ Cuatro tarjetas, una por sector, cada una con una línea de contexto y enlace a 
 
 | Sector | Línea |
 |---|---|
-| Energía, petróleo y gas | Eventos de operación, producción diferida e indicadores comparables entre campos |
-| Agroindustria | Cacao, aguacate y flores: captura en campo, trazabilidad y automatización de riego |
+| Energía, petróleo y gas | Información integrada y analítica para decidir a tiempo |
+| Agroindustria | Cacao y aguacate: captura en campo, trazabilidad y automatización de riego |
 | Avicultura | Indicadores de lote capturados donde ocurren |
-| Floricultura | Condiciones de invernadero y productividad por unidad de cultivo |
+| Agricultura protegida | Clima, riego y producción bajo cubierta, medidos y controlados |
 
 **Sin cifras y sin nombres.** Es el equivalente de la banda de logos de la referencia, adaptado a lo que LATCON puede publicar hoy (§2). Comunica alcance y familiaridad con el sector, que es lo que el visitante necesita en los primeros diez segundos, y **no depende de ninguna autorización ni de ningún dato pendiente**.
 
@@ -222,34 +228,36 @@ Declarar los dos escalones hace que la escalera se vea recorrida y no declarada:
 
 Rejilla con los cuatro sectores, cada uno con lo que se hace ahí y en qué escalón suele empezar. Los casos entran cuando existan (§2).
 
-## `/sectores/energia-petroleo-gas` — [FUENTE: propuesta SierraCol]
+## `/sectores/energia-petroleo-gas` — [AMPLIADO 2026-12-12]
 
-**Titular:** De la falla que se registra en tres formatos al indicador que compara los tres campos
+> Antes giraba sobre un caso (la falla registrada en tres formatos). Desde el 2026-12-12 cubre todo el sector: gestión de información, control de producción, mantenimiento de equipos y modelos descriptivos, predictivos y prescriptivos con IA, para decidir con información.
 
-**Bajada:** El evento se registra en un lado, el impacto en otro, y la relación entre los dos la sostiene una persona con una hoja de cálculo. Cuando quieres saber qué causa concentra tus pérdidas, la respuesta llega tarde y no es comparable entre campos.
+**Titular:** De datos que informan a modelos que anticipan
 
-**El dolor, desarrollado [ACTUAL]:** Los datos están ahí, pero analizarlos en tiempo real requiere tiempo y personal que la operación no tiene disponible. Las oportunidades pasan y los problemas se detectan tarde — cuando ya tienen un costo visible.
+> **Tono:** el sector lo forman profesionales muy preparados. El problema se plantea como de sistemas y de tiempo, nunca de capacidad de las personas; se evita todo lo que suene a trabajo rudimentario ("reportes que se arman a mano").
 
-**Dónde suele empezar este sector:** escalón 2. El dato existe en la cabeza del técnico y en un formato que nadie consolida.
+**Bajada:** Unimos la información de toda tu operación en una sola fuente confiable, con analítica que explica, predice y recomienda. El resultado: menos interrupciones imprevistas, activos que rinden más y decisiones que llegan antes que el problema.
 
-**Lo que hacemos aquí, por etapa:**
+**Lo que solemos oír:** los datos están; integrarlos le quita tiempo al análisis. En energía, petróleo y gas la información abunda: sensores, sistemas de control, reportes de turno, órdenes de trabajo y hojas de cálculo. El reto no es generarla sino integrarla a tiempo: cuando cada fuente vive por separado, ingenieros y analistas dedican a consolidar las horas que podrían dedicar a decidir.
 
-*Capturar y ver*
-- Registro de eventos en campo, sin conexión, con ubicación y evidencia fotográfica
-- Esquema de clasificación único entre campos, con gobernanza que evita que todo termine en "desconocido"
-- Producción diferida asociada al evento, sin cruce manual
-- Mapa de incidencia: qué zonas concentran eventos y cuáles concentran pérdida, que no siempre son las mismas
+- *Fuentes que no se hablan:* cada área trabaja con su propio sistema, y conciliar sus cifras toma tiempo de personas clave
+- *Pérdidas difíciles de atribuir:* saber cuánto se dejó de producir es inmediato; atribuirlo a un evento, un equipo o una zona exige cruzar varias fuentes
+- *Del calendario a la condición:* pasar del mantenimiento por calendario al mantenimiento por condición exige datos del equipo integrados y continuos
+- *Análisis que compite con la operación:* los modelos que la gerencia necesita compiten por tiempo con la operación del día a día
 
-*Automatizar y decidir*
-- Indicadores comparables mes contra mes y año contra año, calculados solos
-- Detección de recurrencia por causa, estructura y zona
-- Anticipación de eventos a partir del histórico acumulado
+**Recorrido (cuatro preguntas que tu operación responde a tiempo) [AJUSTADO 2026-12-12]:** las etapas siguen la escala de la analítica (descriptiva, diagnóstica, predictiva, prescriptiva) en vez de nombrar áreas, para que el visitante de cualquier área del sector (producción, mantenimiento, integridad, HSE, transporte, generación o la que sea) se vea en la página. Cada etapa es una pregunta y su título es la ganancia. Etiquetas cortas (13 caracteres o menos) para que quepan en una línea de la tarjeta.
 
-**Por qué nos entienden en este sector:** trabajamos con equipos de mantenimiento, no con áreas de tecnología. La conversación arranca en la falla, no en la arquitectura.
+- *Qué pasa · Toda la operación en una sola vista:* sensores, sistemas de control, reportes de turno y registros de campo en una fuente confiable y actualizada, con captura sin señal y evidencia; igual para un pozo, una planta, una red o un ducto
+- *Por qué pasó · Cada desviación, con su causa:* cuando la producción, la disponibilidad o el costo se apartan de la meta, el evento, el equipo y la zona aparecen asociados, sin tener que cruzar fuentes
+- *Qué pasará · La falla se ve antes de que llegue:* modelos de machine learning que aprenden el comportamiento normal de los activos, detectan anomalías y anticipan fallas, pérdidas o desvíos con tiempo para ajustar el plan antes de que pare el equipo
+- *Qué hacer · La mejor decisión, a tiempo:* modelos prescriptivos que comparan escenarios y recomiendan la acción, y agentes de IA que responden en lenguaje natural sobre cualquier área de la operación
+
+**Cierre:** Empezamos por la decisión que necesitas tomar, no por la tecnología. Trabajamos con los equipos técnicos de cada área y partimos de su conocimiento: la tecnología llega cuando ya sabemos qué tiene que resolver.
+
+**Imagen:** unidad de bombeo en un campo rodeado de pastizales, bosque y el valle de un río (Unsplash R5Ob28wpWzo, licencia libre; Alberta, Canadá). Se borró por retoque el rótulo del fabricante del balancín. Muestra que la operación convive con un entorno que también se protege. No hay foto libre de un campo colombiano: se reemplaza por una toma propia con dron cuando exista. En el menú de Sectores se mantiene la vista aérea del campo con pozos, red eléctrica y subestación (Unsplash 3Ww8PTyD8po).
 
 **Prueba disponible hoy:** capturas propias del formulario de captura y del tablero, sin cliente identificable.
 **Espacio de caso:** reservado, se llena cuando el proyecto cierre (§2).
-**CTA:** Agenda tu diagnóstico
 
 ## `/sectores/agroindustria` — [NUEVO]
 
@@ -258,6 +266,8 @@ Rejilla con los cuatro sectores, cada uno con lo que se hace ahí y en qué esca
 **Bajada:** Cuadernos, WhatsApp y planillas que alguien digita en la noche. Para cuando la información llega a una decisión, la ventana para actuar ya se cerró — y en agro esa ventana dura días, no meses.
 
 **El dolor, desarrollado [ACTUAL]:** Equipos en campo, múltiples sedes o procesos entre áreas que se coordinan por WhatsApp y correo. Sin trazabilidad centralizada, es difícil saber qué pasó, quién lo hizo y cuándo — hasta que el error ya tiene consecuencias.
+
+**Lo que solemos oír (puntos):** El cuaderno que se digita en la noche · Sin señal, sin registro · Labor y evidencia separadas · La ventana se cierra.
 
 **Dónde suele empezar este sector:** escalón 2, y a veces en el 1, cuando ni siquiera está definido qué vale la pena registrar.
 
@@ -279,6 +289,13 @@ Rejilla con los cuatro sectores, cada uno con lo que se hace ahí y en qué esca
 - Conteo y detección por visión por computador
 - Anticipación de rendimiento y de riesgo por zona
 
+**Recorrido (del campo a la gerencia, a tiempo para actuar) [AJUSTADO 2026-12-12]:** cada tarjeta lleva la ganancia como título y una etiqueta corta.
+
+- *Campo · Registras todo, aun sin señal:* captura en el sitio que sincroniza al volver la conexión, sensores en cultivo y riego que se activa según la condición medida
+- *Parcela · Ves el lote entero sin recorrerlo:* drones multiespectrales, parcelas georreferenciadas y conteo de frutos por visión por computador
+- *Certificación · Auditorías que se pasan con evidencia:* cada labor con su responsable, su fecha y su evidencia
+- *Gerencia · Decides por lote, no por promedio:* indicadores por lote, parcela y productor, con anticipación de rendimiento y de riesgo por zona
+
 **Por qué nos entienden en este sector:** el equipo viene de trabajar con productores de cacao, aguacate y flores. Sabemos que la conectividad falla, que el operario tiene las manos ocupadas y que una app que exige señal no se usa.
 
 **Prueba disponible hoy:** capturas de captura georreferenciada de parcelas y de conteo por visión, sin cliente identificable.
@@ -293,6 +310,8 @@ Rejilla con los cuatro sectores, cada uno con lo que se hace ahí y en qué esca
 
 **Dónde suele empezar este sector:** escalón 3. Los indicadores existen y son estándar del sector; lo que falta es que lleguen a tiempo.
 
+**Lo que solemos oír:** los indicadores llegan cuando el lote ya cerró. Puntos: El costo se mide en lotes · La historia vive en planillas · La desviación se ve al cierre · Granjas que no se comparan.
+
 **Lo que hacemos aquí, por etapa:**
 
 *Capturar y ver*
@@ -304,30 +323,49 @@ Rejilla con los cuatro sectores, cada uno con lo que se hace ahí y en qué esca
 - Detección de anomalías sobre el histórico acumulado
 - Anticipación de resultado de lote a partir de los primeros días
 
+**Recorrido (del galpón a la gerencia, antes de que el lote cierre) [AJUSTADO 2026-12-12]:**
+
+- *Galpón · Cada día del galpón, registrado:* mortalidad, consumo y peso capturados en el galpón el mismo día, con sensores de ambiente donde aportan
+- *Lote en curso · Corriges cuando todavía sirve:* alertas cuando conversión, mortalidad o consumo se apartan de lo esperado, y detección de anomalías durante el lote
+- *Resultado · Ves el cierre desde los primeros días:* modelos que anticipan el resultado del lote con tiempo para cambiar el rumbo
+- *Gerencia · Cada granja aprende de la mejor:* conversión, mortalidad y consumo comparables entre lotes y entre granjas
+
 **Por qué nos entienden en este sector:** partimos de los indicadores que el sector ya usa. No proponemos métricas nuevas antes de que las que existen estén bien medidas.
 
 **Prueba disponible hoy:** ninguna específica del sector. Ver §9 sobre si esta página entra en el primer lanzamiento.
 
-## `/sectores/floricultura` — [NUEVO]
+## `/sectores/agricultura-protegida` — [NUEVO]
 
-**Titular:** Del recorrido y la experiencia al bloque que se explica con datos
+> Antes `/sectores/floricultura`. Se amplió a todo cultivo bajo cubierta (flores, hongos, hortalizas, frutos) con el foco en el control del microclima. "Agricultura protegida" es el término del sector en Latinoamérica; "ambiente controlado" va en la bajada y el SEO (2026-12-12, ver ADR 0008).
 
-**Bajada:** Temperatura, humedad, riego y labores por cama generan información continua. Sin captura ni consolidación, las decisiones se toman por recorrido — que funciona hasta que hay que explicar por qué un bloque rindió distinto.
+**Antetítulo:** Agricultura protegida
 
-**Dónde suele empezar este sector:** escalón 2.
+**Titular:** Del invernadero que se ajusta por recorrido al clima que se controla con datos
 
-**Lo que hacemos aquí, por etapa:**
+**Bajada:** Flores, hongos, hortalizas y frutos bajo cubierta dependen de lo mismo: temperatura, humedad, CO₂, riego y luz. Cuando el clima se mueve sin que nadie lo vea, la cosecha se corre, la calidad cae y la enfermedad ya te lleva ventaja.
 
-*Capturar y ver*
-- Sensores de condiciones en invernadero, con histórico consultable
-- Registro de labores por bloque, cama y barilla
-- Tableros de productividad por unidad de cultivo
+**El problema (lo que solemos oír):** la botrytis apareció y nadie sabe qué noche empezó. En la página, los cuatro costos van como tarjetas a la derecha (Enfermedades que avanzan con la humedad · Plagas que se disparan con el calor seco · Aplicaciones a ciegas · Cosechas que no se pueden planear) y la ganancia cierra el párrafo de la izquierda.
 
-*Automatizar y decidir*
-- Modelos que relacionan condiciones con resultado
-- Alertas por condición fuera de rango
+Bajo cubierta, el clima explica buena parte de lo que después aparece en el cultivo. Una madrugada húmeda sin ventilar, un mediodía de calor seco o una semana con el CO₂ fuera de rango no se notan el día que pasan: se notan días después, en la planta y en la cosecha.
 
-**Por qué nos entienden en este sector:** trabajamos con la unidad real de la operación —bloque, cama, barilla— no con promedios de finca.
+*Lo que cuesta un clima que nadie mide:*
+- Enfermedades que avanzan con la humedad: botrytis y mildiu; en hongos, mancha bacteriana y moho verde
+- Plagas que se disparan con calor y aire seco, como ácaros y trips
+- Aplicaciones por calendario o de emergencia, porque no se sabe cuándo el riesgo es real
+- Cosechas que se adelantan o se atrasan y calidad que cambia de una nave a otra
+
+*Con el clima medido y controlado:* previenes en lugar de curar, aplicas cuando el riesgo es real y planeas la cosecha con fechas y calidad más predecibles.
+
+**Recorrido (del clima que se controla a la cosecha que se planea):** cada tarjeta lleva una ganancia como título.
+
+- *Clima · Ves el riesgo antes que la enfermedad:* sensores de temperatura, humedad, CO₂ y luz por nave, con histórico y alertas cuando una condición sale del rango sano del cultivo, antes de que aparezca el síntoma
+- *Ventilación · El clima se corrige solo, aun de noche:* riego y ventilación automatizados según lo medido; la humedad que favorece la botrytis sale a tiempo, sin esperar al recorrido de la mañana
+- *Nave o bloque · Cada aplicación, en su nave y su fecha:* labores, aplicaciones y producción registradas por nave, bloque, cama o estantería; qué se hizo, dónde y con qué resultado
+- *Gerencia · Cosechas que se pueden planear:* producción y calidad por unidad de cultivo, cruzadas con el clima que tuvo cada una; sabes por qué una nave rindió distinto y anticipas la cosecha
+
+**Por qué nos entienden en este sector:** trabajamos con la unidad real del cultivo —nave, bloque, cama o estantería— no con promedios de finca.
+
+**Imagen:** collage de invernadero de rosas, cuarto de cultivo de hongos, invernadero de tomate, sensor de clima e hidroponía vertical (Pexels y Unsplash, licencias libres). En el menú, solo el invernadero de rosas.
 
 **Prueba disponible hoy:** capturas de monitoreo de invernadero, sin cliente identificable.
 
@@ -358,7 +396,7 @@ Las tres familias con su titular de transición, y dentro de cada una las págin
 
 ## `/soluciones/estrategia-e-indicadores` — [NUEVO] · escalón 1
 
-**Titular:** De la estrategia en el papel al indicador que alguien mira el lunes
+**Titular:** Del plan en el papel al plan en marcha *(antes: De la estrategia en el papel al indicador que alguien mira el lunes; acortado el 2026-12-13)*
 
 **Dónde estás si esto te suena:** Hay objetivos definidos, hay reuniones de seguimiento, y aun así nadie sabe con certeza si el mes va bien. Cada área lleva sus propios números y ninguno se puede comparar con el otro.
 
@@ -395,17 +433,20 @@ Las tres familias con su titular de transición, y dentro de cada una las págin
 
 ## `/soluciones/drones` — [FUENTE: brief del módulo] · dentro del escalón 2
 
-**Titular:** Del recorrido a pie a la información de todo el lote
+**Titular:** Del recorrido a pie a la vista completa del lote *(antes: Del recorrido a pie a la información de todo el lote; acortado el 2026-12-13)*
 
 **Bajada:** Integramos drones, sensores, datos y analítica para ayudar a productores y organizaciones agrícolas a mejorar la eficiencia de sus operaciones y tomar mejores decisiones en campo.
 
-**Posicionamiento:** No vendemos solamente drones. Diseñamos soluciones para el campo. Nuestro enfoque combina equipo, configuración, capacitación, datos, tecnología y acompañamiento. La solución se define según las características del cultivo, la operación y los objetivos del cliente.
+> **[AJUSTADO 2026-12-13]** Misma estructura que las páginas de frente: hero · Dónde estás · Qué incluye · cierre. Sale "Cómo trabajamos" (el método queda en el home) y el bloque de posicionamiento entra como respuesta en "Dónde estás".
 
-**Qué construimos:** Monitoreo y análisis RGB y multiespectral · Posicionamiento de alta precisión · Levantamiento y mapeo · Integración de la captura con procesamiento y analítica (sin pulverización: ADR 0007)
+**Dónde estás:** Recorrer el lote a pie toma días y siempre quedan zonas sin ver. Cuando el problema se nota desde el camino, ya avanzó, y lo que se observa en cada visita queda en notas y fotos sueltas que no se pueden comparar de una visita a la siguiente.
 
-**Cómo trabajamos:** 01 Entendemos · 02 Diseñamos · 03 Validamos · 04 Implementamos
+- *¿Qué veo con un dron que no vea recorriendo el lote?* El lote entero en una sola salida, no solo lo que alcanzas a caminar. Las imágenes multiespectrales muestran diferencias de vigor entre zonas que a simple vista no se distinguen y te dicen a dónde ir primero.
+- *¿Solo me venden el equipo?* No. Combinamos equipo, configuración, capacitación, datos y acompañamiento, y definimos la solución según tu cultivo, tu operación y tus objetivos. Trabajamos con equipos DJI.
+- *¿Qué pasa con las imágenes después del vuelo?* Se procesan y se convierten en mapas del lote que puedes comparar de una visita a la siguiente, integrados con el resto de la información de tu operación.
+- *¿Qué cambia para mi equipo?* Menos tiempo recorriendo sin saber a dónde ir y más tiempo actuando donde hace falta. Cada vuelo queda registrado y georreferenciado, listo para comparar con el anterior.
 
-**Qué viene después:** El dron captura; lo que decide qué hacer con eso está en los escalones siguientes. *Ver lo que pasa* → · *Anticipar* →
+**Qué incluye · Del vuelo al mapa, y del mapa a la decisión:** Monitoreo RGB y multiespectral · Levantamiento y mapeo · Posicionamiento de alta precisión (RTK) · Datos que se convierten en decisiones · Configuración y capacitación · Acompañamiento en campo (sin pulverización: ADR 0007)
 
 **Cierre:** ¿Quieres conocer qué solución con drones puede aplicarse a tu operación? Hablemos de tu proyecto →
 
@@ -413,7 +454,7 @@ Las tres familias con su titular de transición, y dentro de cada una las págin
 
 ## `/soluciones/visibilidad-operativa` — [ACTUAL, reencuadrado] · escalón 3
 
-**Titular:** Del reporte que llega tarde a la señal que llega a tiempo
+**Titular:** Del dato disperso a la decisión oportuna *(antes: Del reporte que llega tarde a la señal que llega a tiempo; acortado el 2026-12-13)*
 
 **Dónde estás si esto te suena:** El dato existe y está capturado, pero vive en varios sistemas y consolidarlo es trabajo de alguien todas las semanas.
 
@@ -447,7 +488,7 @@ Las tres familias con su titular de transición, y dentro de cada una las págin
 
 ## `/soluciones/inteligencia-predictiva` — [ACTUAL, reencuadrado] · escalón 5
 
-**Titular:** De explicar lo que pasó a saber lo que viene
+**Titular:** Del informe de ayer a la alerta de mañana *(antes: De explicar lo que pasó a saber lo que viene; acortado el 2026-12-13)*
 
 **Dónde estás si esto te suena:** Los tableros ya explican bien el mes anterior. Lo que falta es enterarse antes, no después.
 
@@ -606,3 +647,9 @@ Dos formas de que no pase: darle al sitio una fecha propia atada a algo real —
 ---
 
 *Documento de trabajo — el copy marcado [NUEVO] es propuesta, no versión final.*
+
+**Revisión de recorrido del 2026-12-13.** Se entró a las 14 páginas y a la 404, a 1440 y a 390 px, haciendo scroll en cada una. No hay desbordes, imágenes rotas, contenido que se quede invisible ni errores de consola (el único 404 es el de la página 404). Ajustes:
+- En "Dónde estás" las dos columnas aparecen juntas, no un lado y luego el otro (`RevealGrupo`). En escritorio, el encabezado acompaña el scroll mientras se leen las preguntas.
+- Los enlaces de etapa del recorrido de los sectores tienen 32 px de alto en móvil, para que sean fáciles de tocar.
+- El cierre del inicio queda sin foto ni numerales, en dos columnas.
+- Las bajadas de los servicios hablan a quien decide y de lo que gana; los titulares están en la nota de titulares.

@@ -362,7 +362,7 @@ export function BookingWizard() {
                   <p className="mt-3 text-sm text-text-muted">{t.selectDayFirst}</p>
                 ) : (
                   <>
-                    <p className="mt-1 text-xs capitalize text-text-muted">
+                    <p className="mt-1 text-xs text-text-muted first-letter:uppercase">
                       {formatDayCard(selectedDate, locale as LocaleCode)}
                     </p>
                     <p className="mt-3 text-xs text-text-muted">{t.selectSlot}</p>

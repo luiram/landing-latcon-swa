@@ -1,8 +1,7 @@
-import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/cn";
 import { Boton } from "@/components/ui/Boton";
-import type { DatosImagen } from "@/components/ui/Imagen";
+import { Icono } from "@/components/ui/Icono";
 import { Texto } from "@/components/ui/Texto";
 import { Titulo } from "@/components/ui/Titulo";
 import type { EnlaceNav } from "@/lib/navegacion";
@@ -14,21 +13,19 @@ type BandaCTAProps = {
   cta: EnlaceNav;
   /** Micro-copy bajo el botón. */
   nota?: string;
-  /** Pasos cortos sobre el botón: qué pasa después de hacer clic (ADR 0008). */
-  pasos?: readonly string[];
   /**
-   * Con imagen, el cierre es una tarjeta oscura con la foto a un lado (home, ADR 0008).
-   * Sin imagen, una banda centrada.
+   * Qué pasa después de hacer clic (ADR 0008). Con pasos y variante `compact`, el cierre es una tarjeta oscura en dos
+   * columnas (home); en la banda `full` van como etiquetas bajo el texto.
    */
-  imagen?: DatosImagen;
+  pasos?: readonly string[];
   /** `compact`: fondo claro. `full`: banda oscura que cierra una página interior. */
   variante?: Variante;
   id?: string;
 };
 
 /** Titular, botón y micro-copy. Cierra casi todas las páginas. */
-export function BandaCTA({ titulo, texto, cta, nota, pasos, imagen, variante = "compact", id }: BandaCTAProps) {
-  if (imagen) return <TarjetaCTA titulo={titulo} texto={texto} cta={cta} pasos={pasos} imagen={imagen} id={id} />;
+export function BandaCTA({ titulo, texto, cta, nota, pasos, variante = "compact", id }: BandaCTAProps) {
+  if (pasos && variante === "compact") return <TarjetaCTA titulo={titulo} texto={texto} cta={cta} pasos={pasos} id={id} />;
 
   const oscura = variante === "full";
   return (
@@ -58,22 +55,22 @@ export function BandaCTA({ titulo, texto, cta, nota, pasos, imagen, variante = "
   );
 }
 
+/**
+ * Cierre del home (ADR 0008; sin foto ni numerales desde el 2026-12-13): tarjeta oscura con el titular, el texto y el botón
+ * a la izquierda, y a la derecha lo que pasa después de hacer clic, en lista con ícono.
+ */
 function TarjetaCTA({
   titulo,
   texto,
   cta,
   pasos,
-  imagen,
   id,
-}: Required<Pick<BandaCTAProps, "titulo" | "cta" | "imagen">> & Pick<BandaCTAProps, "texto" | "pasos" | "id">) {
+}: Required<Pick<BandaCTAProps, "titulo" | "cta" | "pasos">> & Pick<BandaCTAProps, "texto" | "id">) {
   return (
     <Seccion id={id} variante="compact" className="py-14 sm:py-16 lg:py-20">
       <Reveal>
-        <div className="grid overflow-hidden rounded-card bg-bg-inverse md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <div className="relative min-h-52 md:min-h-full">
-            <Image src={imagen.src} alt={imagen.alt} fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" />
-          </div>
-          <div className="px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
+        <div className="grid gap-10 rounded-card bg-bg-inverse px-6 py-10 sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:px-14 lg:py-14">
+          <div>
             <Titulo rol="heading" tono="on-dark">
               {titulo}
             </Titulo>
@@ -82,11 +79,18 @@ function TarjetaCTA({
                 {texto}
               </Texto>
             ) : null}
-            {pasos ? <Pasos pasos={pasos} oscuro alineacion="inicio" /> : null}
             <Boton href={cta.ruta} className="mt-8">
               {cta.etiqueta}
             </Boton>
           </div>
+          <ul className="divide-y divide-on-dark/15 border-y border-on-dark/15">
+            {pasos.map((paso) => (
+              <li key={paso} className="flex items-center gap-4 py-4 text-body font-medium text-text-on-dark">
+                <Icono nombre="verificacion" tono="oscuro" className="size-10 bg-on-dark/8" />
+                {paso}
+              </li>
+            ))}
+          </ul>
         </div>
       </Reveal>
     </Seccion>
@@ -96,7 +100,7 @@ function TarjetaCTA({
 function Pasos({ pasos, oscuro, alineacion = "centro" }: { pasos: readonly string[]; oscuro?: boolean; alineacion?: "centro" | "inicio" }) {
   return (
     <ol className={cn("mt-6 flex flex-wrap gap-2", alineacion === "centro" && "justify-center")}>
-      {pasos.map((paso, i) => (
+      {pasos.map((paso) => (
         <li
           key={paso}
           className={cn(
@@ -104,7 +108,7 @@ function Pasos({ pasos, oscuro, alineacion = "centro" }: { pasos: readonly strin
             oscuro ? "border-on-dark/35 text-text-on-dark" : "border-border-subtle text-text-primary",
           )}
         >
-          {i + 1} · {paso}
+          {paso}
         </li>
       ))}
     </ol>

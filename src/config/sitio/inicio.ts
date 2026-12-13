@@ -66,22 +66,22 @@ export const INICIO = {
     pilares: SOLUCIONES.map((s) => ({ etiqueta: s.titulo, ruta: `#${s.id}` })),
   },
 
-  /** Solo lo que LATCON usa de verdad. Microsoft y LoRaWAN van sin su logo: su uso exige licencia de socio. */
+  /**
+   * Solo lo que LATCON usa de verdad, y solo con el nombre: ningún logo de marca, porque su uso exige
+   * autorización o licencia de socio. Sin Microsoft ni LoRaWAN (2026-12-12).
+   */
   tecnologias: {
     titulo: "Tecnologías con las que trabajamos",
     /** Agrupadas por tipo: nube y datos · desarrollo · móvil · IoT · drones. */
     items: [
-      { nombre: "Microsoft Azure", logo: "/logos/tecnologias/nube.svg" },
-      { nombre: "AWS", logo: "/logos/tecnologias/aws.svg", logoEsNombre: true },
-      { nombre: "Microsoft Fabric", logo: "/logos/tecnologias/capas.svg" },
-      { nombre: "Python", logo: "/logos/tecnologias/python.svg" },
-      { nombre: "Android", logo: "/logos/tecnologias/android.svg" },
-      { nombre: "iOS", logo: "/logos/tecnologias/ios.svg", logoEsNombre: true },
-      { nombre: "ESP32", logo: "/logos/tecnologias/espressif.svg" },
-      { nombre: "Arduino", logo: "/logos/tecnologias/arduino.svg" },
-      { nombre: "Raspberry Pi", logo: "/logos/tecnologias/raspberrypi.svg" },
-      { nombre: "LoRaWAN", logo: "/logos/tecnologias/antena.svg" },
-      { nombre: "DJI", logo: "/logos/tecnologias/dji.svg" },
+      { nombre: "AWS" },
+      { nombre: "Python" },
+      { nombre: "Android" },
+      { nombre: "iOS" },
+      { nombre: "ESP32" },
+      { nombre: "Arduino" },
+      { nombre: "Raspberry Pi" },
+      { nombre: "DJI" },
     ],
   },
 
@@ -89,7 +89,9 @@ export const INICIO = {
     encabezado: {
       antetitulo: "Servicios",
       titulo: "Cuatro frentes para fortalecer la gestión",
-      bajada: "Cada uno resuelve una parte de la gestión. Empezamos por el que más pesa hoy en tu operación.",
+      /** Dice que el software lo desarrolla LATCON (2026-12-13), sin ofrecer páginas web corporativas. */
+      bajada:
+        "Cada uno resuelve una parte de la gestión, y las apps, plataformas web y tableros los desarrollamos nosotros. Empezamos por el que más pesa hoy en tu operación.",
     },
     tarjetas: SOLUCIONES,
   },
@@ -134,13 +136,12 @@ export const INICIO = {
     ],
   },
 
-  /** 8A: los tres pasos de lo que pasa después de contactarnos, dentro del cierre (ADR 0008). */
+  /** 8A: los tres pasos de lo que pasa después de contactarnos, dentro del cierre (ADR 0008). Sin foto ni numerales (2026-12-13). */
   cierre: {
     titulo: "¿Hablamos de tu operación?",
     texto: "Revisamos juntos cómo fluye tu operación y te damos una recomendación concreta, aunque no trabajes con nosotros.",
     pasos: ["Conversamos 30 minutos", "Identificamos oportunidades de mejora", "Te llevas una recomendación concreta"],
     cta: CTA_PRINCIPAL,
-    imagen: { src: "/hero-background.webp", alt: "Equipo revisando información en un portátil" },
   },
 } as const;
 
