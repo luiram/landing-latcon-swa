@@ -44,8 +44,16 @@ export function FranjaLogos({ items, titulo, id }: FranjaLogosProps) {
   );
 }
 
-/** La segunda copia solo existe para que el carrusel no tenga corte: los lectores de pantalla la ignoran. */
+/**
+ * Cada mitad de la pista debe ser más ancha que la caja, o el carrusel deja un hueco a la derecha.
+ * Con pocos elementos se repiten dentro de cada mitad hasta llegar a este mínimo (2026-12-13: la franja quedó en cinco).
+ */
+const MINIMO_POR_MITAD = 12;
+
+/** La segunda copia y las repeticiones solo existen para que el carrusel no tenga corte: los lectores de pantalla las ignoran. */
 function Lista({ items, copia }: { items: readonly DatosLogo[]; copia?: boolean }) {
+  const veces = Math.max(1, Math.ceil(MINIMO_POR_MITAD / items.length));
+  const repetidos = Array.from({ length: veces }, (_, vuelta) => items.map((item) => ({ item, vuelta }))).flat();
   return (
     <ul
       aria-hidden={copia || undefined}
@@ -55,8 +63,15 @@ function Lista({ items, copia }: { items: readonly DatosLogo[]; copia?: boolean 
         copia && "motion-reduce:hidden",
       )}
     >
-      {items.map((item) => (
-        <li key={item.nombre} className="flex shrink-0 items-center gap-2.5 text-body-sm font-semibold whitespace-nowrap text-text-muted">
+      {repetidos.map(({ item, vuelta }) => (
+        <li
+          key={`${item.nombre}-${vuelta}`}
+          aria-hidden={vuelta > 0 || undefined}
+          className={cn(
+            "flex shrink-0 items-center gap-2.5 text-body-sm font-semibold whitespace-nowrap text-text-muted",
+            vuelta > 0 && "motion-reduce:hidden",
+          )}
+        >
           {item.logo ? (
             <span
               className={cn("logo-mascara block bg-text-muted", item.logoEsNombre ? "-my-1.5 size-9" : "size-6")}

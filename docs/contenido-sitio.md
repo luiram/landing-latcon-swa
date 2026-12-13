@@ -79,6 +79,8 @@ Treinta minutos de trabajo, no una decisión.
 
 # 1. Home
 
+> **Objetivos vigentes (2026-12-13):** el objetivo de cada sección, a quién le habla y los detonantes por sector están en [objetivos-paginas.md](objetivos-paginas.md) (ADR 0009). Lo de aquí sobre objetivos queda como historia.
+
 > **Rehecho en el ADR 0008 (2026-11-13).** El contenido vigente del home está en `src/config/sitio/inicio.ts`: titular "InteligencIA al servicio de la Gestión", franja de tecnologías, cuatro frentes de soluciones, las cuatro etapas del método y un cierre con tres pasos. Salen "Dónde ya trabajamos", "Para quién" y la escalera. Lo que sigue en esta sección queda como historia.
 
 Seis bloques cortos, cinco con salida a una sección.
@@ -218,6 +220,8 @@ Declarar los dos escalones hace que la escalera se vea recorrida y no declarada:
 **Orden de llegada previsto:** el proyecto de eventos eléctricos es el primero que puede producir un caso, y para entonces las páginas de sector ya estarán publicadas. El caso se agrega, no bloquea.
 
 # 3. Páginas de sector
+
+> **Objetivos vigentes (2026-12-13):** el objetivo de cada sección, a quién le habla y los detonantes por sector están en [objetivos-paginas.md](objetivos-paginas.md) (ADR 0009). Lo de aquí sobre objetivos queda como historia.
 
 **Cambio estructural:** el bloque "lo que resolvemos aquí" deja de ser una lista plana y **se agrupa por los tres escalones de familia**. Así el visitante ve la escalera en su propio vocabulario, en la página donde más gente aterriza desde búsqueda.
 
@@ -372,6 +376,8 @@ Bajo cubierta, el clima explica buena parte de lo que después aparece en el cul
 ---
 
 # 4. Páginas de solución
+
+> **Objetivos vigentes (2026-12-13):** el objetivo de cada sección, a quién le habla y los detonantes por sector están en [objetivos-paginas.md](objetivos-paginas.md) (ADR 0009). Lo de aquí sobre objetivos queda como historia.
 
 **Esqueleto fijo para las siete.** La repetición es lo que instala el modelo mental:
 

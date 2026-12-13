@@ -68,19 +68,17 @@ export const INICIO = {
 
   /**
    * Solo lo que LATCON usa de verdad, y solo con el nombre: ningún logo de marca, porque su uso exige
-   * autorización o licencia de socio. Sin Microsoft ni LoRaWAN (2026-12-12).
+   * autorización o licencia de socio. Sin Microsoft ni LoRaWAN (2026-12-12). Sin ESP32, Arduino ni Raspberry Pi
+   * (2026-12-13): el hardware se reserva para la conversación comercial (ADR 0009).
    */
   tecnologias: {
     titulo: "Tecnologías con las que trabajamos",
-    /** Agrupadas por tipo: nube y datos · desarrollo · móvil · IoT · drones. */
+    /** Agrupadas por tipo: nube y datos · desarrollo · móvil · drones. */
     items: [
       { nombre: "AWS" },
       { nombre: "Python" },
       { nombre: "Android" },
       { nombre: "iOS" },
-      { nombre: "ESP32" },
-      { nombre: "Arduino" },
-      { nombre: "Raspberry Pi" },
       { nombre: "DJI" },
     ],
   },

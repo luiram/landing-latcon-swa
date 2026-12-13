@@ -325,6 +325,8 @@ Es la misma lógica del núcleo compartido de la Parte 2, aplicada al diseño en
 
 ## 1.5 El home: distribuidor, no embudo
 
+> **Objetivos vigentes (2026-12-13):** el objetivo de cada sección, a quién le habla y los detonantes por sector están en [objetivos-paginas.md](objetivos-paginas.md) (ADR 0009). Lo de aquí sobre objetivos queda como historia.
+
 El home actual es una landing: seis bloques largos, cada uno con su desarrollo completo, en un solo scroll. Funciona cuando no hay a dónde ir. Con un sitio detrás, ese mismo contenido se vuelve un obstáculo: el visitante lee mucho antes de llegar a lo suyo, y las páginas interiores nacen vacías porque su contenido se quedó en el home.
 
 **A dónde se va cada bloque de la landing actual:**
@@ -359,6 +361,8 @@ Traducido a LATCON, en orden de preferencia:
 **Reescritura de biografías** (ahora en `/nosotros`). Reemplazar antigüedad por capacidad. Referencia para Luis: *automatización de procesos de información, analítica de datos e implementación de modelos de IA.* Aplicar el mismo criterio a César y John para que las tres tarjetas sean comparables en forma, no en años.
 
 ## 1.6 Páginas de sector: la prioridad del sitio
+
+> **Objetivos vigentes (2026-12-13):** el objetivo de cada sección, a quién le habla y los detonantes por sector están en [objetivos-paginas.md](objetivos-paginas.md) (ADR 0009). Lo de aquí sobre objetivos queda como historia.
 
 Son el destino del QR en el stand de Alimentec, SmartCity, el Congreso Avicultor y el Congreso del Cacao. Un asistente que escanea y cae en el home genérico pierde el contexto que acaba de tener en la conversación; uno que cae en `/sectores/agroindustria` lo mantiene.
 
