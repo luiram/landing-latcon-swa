@@ -126,10 +126,10 @@ export const INICIO = {
         resultado: "Solución parcial funcionando, validada con usuarios reales antes de la entrega final.",
       },
       {
-        titulo: "Implementamos y ajustamos",
+        titulo: "Implementamos y escalamos",
         texto:
-          "Acompañamos la puesta en marcha y los ajustes necesarios para que la solución empiece a usarse bien y genere resultados desde el inicio.",
-        resultado: "Una solución funcionando en contexto real, con adopción y trazabilidad.",
+          "Acompañamos la puesta en marcha hasta que tu equipo la usa por su cuenta, y la llevamos a otras áreas, sedes o procesos cuando el resultado lo justifica.",
+        resultado: "Una solución en uso en tu operación, lista para crecer con ella.",
       },
     ],
   },
