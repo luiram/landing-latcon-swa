@@ -604,7 +604,8 @@ export function BookingWizard() {
             backDisabled={submitting}
             onNext={() => void confirmBooking()}
             nextLabel={submitting ? t.submitting : t.confirm}
-            nextDisabled={submitting}
+            nextDisabled={submitting || !consent}
+            hint={consent ? undefined : t.errorConsent}
             nextLoading={submitting}
           />
         </div>

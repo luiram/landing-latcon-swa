@@ -26,7 +26,7 @@ type BotonComoBoton = Comun & {
 export type BotonProps = BotonComoEnlace | BotonComoBoton;
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-control px-5 py-2.5 text-body-sm leading-5 font-semibold transition-[color,background-color,border-color,transform,box-shadow] duration-300 ease-out-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-warm";
+  "inline-flex items-center justify-center gap-2 rounded-control px-5 py-2.5 text-body-sm leading-5 font-semibold transition-[color,background-color,border-color,transform,box-shadow] duration-300 ease-out-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-warm disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none";
 
 const variantes: Record<VarianteBoton, string> = {
   primario:

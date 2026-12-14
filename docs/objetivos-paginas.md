@@ -138,7 +138,6 @@ La ventaja frente a la competencia está en la primera fila: la mayoría de las 
 | **`/nosotros` · Equipo** | Mostrar a quién va a conocer en la conversación y qué sabe hacer cada uno | Quien aprueba y quien evalúa | "Ya sé con quién voy a hablar" | — |
 | **`/nosotros` · Cierre** | Llevar a la conversación | Quien aprueba | "Hablemos" | `/agenda` |
 | **`/agenda` · Reserva** | Agendar sin fricción y con la autorización de datos clara | Quien aprueba o quien impulsa | "Fue fácil y sé qué va a pasar" | Confirmación |
-| **`/agenda` · Qué esperar** | Quitar el temor a una reunión de ventas | Quien aprueba | "No es una visita comercial: me llevo una recomendación" | — |
 
 ---
 

@@ -6,35 +6,6 @@
 import { CTA_PRINCIPAL, RUTAS } from "./mapa";
 import { CIERRE_INTERIOR } from "./inicio";
 
-/** /agenda: qué esperar de la sesión, debajo del formulario (auditoría del paso 8a). Solo hechos confirmados. */
-export const AGENDA = {
-  queEsperar: {
-    encabezado: {
-      antetitulo: "Qué esperar",
-      titulo: "Treinta minutos para saber por dónde empezar",
-      bajada: CIERRE_INTERIOR.nota,
-    },
-    tarjetas: [
-      {
-        antetitulo: "Antes",
-        titulo: "Confirmación por correo",
-        texto: "Al terminar la reserva recibes la confirmación por correo. La sesión es por videollamada en Google Meet.",
-      },
-      {
-        antetitulo: "Durante",
-        titulo: "Revisamos tu operación",
-        texto: "Revisamos juntos cómo fluye tu operación e identificamos dónde se pierden datos, tiempo o decisiones.",
-      },
-      {
-        antetitulo: "Al final",
-        titulo: "Una recomendación concreta",
-        texto:
-          "Te decimos por dónde empezar y qué sigue, aunque la respuesta sea que todavía no necesitas lo que viniste a pedir, y aunque no trabajes con nosotros.",
-      },
-    ],
-  },
-};
-
 /** /nosotros: bajada nueva y los tres socios sin años (§6). */
 export const NOSOTROS = {
   ruta: RUTAS.nosotros,
