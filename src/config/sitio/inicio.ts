@@ -22,7 +22,7 @@ const SOLUCIONES = [
     icono: "verificacion",
     titulo: "Seguimiento y control",
     lista: [
-      "Seguimiento de procesos y compromisos",
+      "Automatización y seguimiento de procesos",
       "Registro y trazabilidad de actividades",
       "Verificación de información y evidencias",
     ],
@@ -52,7 +52,7 @@ const SOLUCIONES = [
 export const INICIO = {
   hero: {
     titulo: [{ texto: "Inteligenc", cursiva: true }, { texto: "IA", cursiva: true, acento: true }, " al servicio de la Gestión"],
-    bajada: "Gestión, tecnología e inteligencia para fortalecer la operación y los resultados.",
+    bajada: "Gestión, tecnología e inteligencia para decidir a tiempo y lograr mejores resultados.",
     cta: CTA_PRINCIPAL,
     ctaSecundario: { etiqueta: "Método de trabajo", ruta: RUTAS.metodo },
     /** Equipo, drones en campo, operación en terreno y tablero: 3 s cada una. */
@@ -149,5 +149,5 @@ export const CIERRE_INTERIOR = {
   texto:
     "Agenda una sesión de diagnóstico de 30 minutos. Revisamos juntos cómo fluye tu operación, identificamos dónde se pierden datos, tiempo o decisiones — y te damos una recomendación concreta, aunque no trabajes con nosotros.",
   cta: CTA_PRINCIPAL,
-  nota: "Sin pitch de ventas · Sin compromiso · 30 minutos",
+  nota: "Sin discurso de ventas · Sin compromiso · 30 minutos",
 } as const;

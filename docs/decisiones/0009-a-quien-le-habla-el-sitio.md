@@ -52,6 +52,17 @@ La dirección planteó una hipótesis: decide la dirección o gerencia, que tien
   - **Lógica de costos y piloto:** decisión abierta de la dirección.
   - **Blog:** fuera del sitio por ahora.
 
+## Cambios posteriores
+
+- **2026-12-13 · Detonante de energía.** Pasa de la producción diferida por bloqueos ("ver cada pozo sin ir al campo") a la integración de los datos que ya existen: los campos tienen personal en turnos y telemetría, así que el problema no es ver la operación sino integrar lo que ya se mide y anticipar la falla. La fila de energía del §4 de [objetivos-paginas.md](../objetivos-paginas.md) ya lo recoge. La página `/sectores/energia-petroleo-gas` se queda como está: su texto ya dice esto.
+- **2026-12-13 · Revisión del texto contra los objetivos.** Se revisaron las 14 páginas cambio por cambio con la dirección:
+  - **Agroindustria:** el detonante pasa a la información que se consolida tarde, el plan de labores y el comprador que pregunta de dónde viene el lote.
+  - **Avicultura:** se reenfoca en la automatización del galpón (ambiente, alimento, agua, pesaje y mortalidad) y cubre engorde y postura. La dirección confirmó qué automatizaciones hace LATCON.
+  - **Agricultura protegida:** el detonante pasa a las variables que los sentidos no perciben, incluida la conductividad eléctrica y el pH del riego, y a la venta anticipada de la cosecha. Se dice "invernadero" en las frases generales.
+  - **Google:** los títulos de avicultura y agricultura protegida usan lo que la gente busca en Colombia ("galpones automatizados", "invernaderos automatizados en Colombia").
+  - **Automatización:** queda en el frente Seguimiento y control, sin crear un frente nuevo.
+  - **Lecciones, ya en el §2 y el §8 de objetivos-paginas.md:** solo se nombran actividades que LATCON hace; los detonantes se validan con alguien de la operación; cada sector con voz propia.
+
 ## Fuentes principales
 Consultadas el 2026-12-13.
 

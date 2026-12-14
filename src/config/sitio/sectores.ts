@@ -134,32 +134,32 @@ const AGROINDUSTRIA: PaginaSector = {
   },
   hero: {
     antetitulo: "Agroindustria",
-    titulo: "Del dato que nace en el cuaderno al que llega a tiempo para decidir",
+    titulo: "De consolidar después a decidir mientras ocurre",
     bajada:
-      "Cuadernos, WhatsApp y planillas que alguien digita en la noche. Para cuando la información llega a una decisión, la ventana para actuar ya se cerró — y en agro esa ventana dura días, no meses.",
+      "Tu operación avanza todos los días, pero la información suele consolidarse después, cuando ya es tarde para ajustar lo que estaba pendiente. Conectamos lo que ocurre en campo con quienes toman las decisiones, para que cada área trabaje con información al día y tenga la evidencia lista cuando la necesite.",
     cta: CTA_PRINCIPAL,
     imagen: imagenDe(RUTAS.agroindustria, "Productor en un cultivo de cacao con mazorcas recién cosechadas en un canasto"),
   },
   dolor: {
     titulo: "Coordinamos todo por WhatsApp y nadie sabe quién hizo qué",
     texto:
-      "Equipos en campo, múltiples sedes o procesos entre áreas que se coordinan por WhatsApp y correo. Sin trazabilidad centralizada, es difícil saber qué pasó, quién lo hizo y cuándo, hasta que el error ya tiene consecuencias.",
+      "La labor se anota en una planilla o en un Excel, se reporta por WhatsApp y se digita días después en la oficina. Cuando alguien pide la evidencia, consolidarla, validarla y corregirla le quita a tu equipo un tiempo que debería ir a la operación.",
     puntos: [
       {
-        titulo: "El cuaderno que se digita en la noche",
-        texto: "Cuadernos, WhatsApp y planillas: el dato llega a la oficina horas o días después de que ocurrió.",
+        titulo: "El plan de labores se queda en el papel",
+        texto: "Podas, fertilizaciones, control de malezas y cosechas se planean, pero sin ver qué se hizo y qué quedó pendiente, se atrasan sin que nadie lo note a tiempo, y la producción lo paga.",
       },
       {
         titulo: "Sin señal, sin registro",
-        texto: "En campo la conectividad falla y el operario tiene las manos ocupadas: una app que exige señal no se usa.",
+        texto: "En campo la conectividad falla y el operario tiene las manos ocupadas: si el registro exige señal, no se hace.",
       },
       {
         titulo: "Labor y evidencia separadas",
         texto: "Lo que se hizo, quién lo hizo y la foto que lo prueba quedan en lugares distintos, y la certificación se arma a mano.",
       },
       {
-        titulo: "La ventana se cierra",
-        texto: "En agro la ventana para actuar dura días, no meses. Cuando el dato llega a una decisión, ya pasó.",
+        titulo: "El comprador pregunta de dónde viene",
+        texto: "Compradores y certificaciones piden saber de qué parcela sale cada lote y quién hizo cada labor.",
       },
     ],
   },
@@ -191,7 +191,7 @@ const AGROINDUSTRIA: PaginaSector = {
         area: "Gerencia",
         icono: "gerencia",
         titulo: "Decides por lote, no por promedio",
-        texto: "Indicadores por lote, parcela y productor, con anticipación de rendimiento y de riesgo por zona.",
+        texto: "El plan de labores frente a lo ejecutado, e indicadores por lote, parcela y productor, con anticipación de rendimiento y de riesgo por zona.",
         etiquetas: en("gestion", "analitica"),
       },
     ],
@@ -208,78 +208,80 @@ const AVICULTURA: PaginaSector = {
   slug: "avicultura",
   ruta: RUTAS.avicultura,
   nombre: "Avicultura",
-  linea: "Indicadores de lote capturados donde ocurren",
+  linea: "Galpones automatizados para engorde y postura",
   metadatos: {
-    titulo: "Avicultura: conversión y mortalidad por lote",
-    descripcion: "Conversión, mortalidad y consumo comparables entre lotes, con alertas durante el lote para actuar antes del cierre y no después.",
+    titulo: "Avicultura de precisión: galpones automatizados y gestión del lote",
+    descripcion:
+      "Galpones de engorde y postura con ambiente automatizado, consumo de alimento y agua medido y alertas a tiempo, para menos mortalidad y mejor conversión.",
   },
   hero: {
     antetitulo: "Avicultura",
-    titulo: "De la planilla que se consolida cuando el lote ya cerró a la alerta que llega el martes",
+    titulo: "De ajustar el galpón a mano a que se ajuste solo y te avise",
     bajada:
-      "En avicultura el costo de reaccionar tarde no se mide en meses sino en lotes. Conversión, mortalidad y consumo cuentan una historia todos los días, y esa historia normalmente vive en planillas que se revisan cuando ya no hay nada que corregir.",
+      "El alimento, la mano de obra y la energía son los mayores costos de cada lote, y los tres dependen de que el galpón esté bien manejado a toda hora. Automatizamos el ambiente del galpón con los rangos que define tu equipo técnico y te avisamos cuando algo se sale de lo esperado, para que el lote convierta mejor con menos trabajo manual.",
     cta: CTA_PRINCIPAL,
     imagen: imagenDe(RUTAS.avicultura, "Galpón abierto de pollos de engorde con líneas de comederos"),
   },
   dolor: {
-    titulo: "Los indicadores llegan cuando el lote ya cerró",
-    texto: "Los indicadores existen y son estándar del sector; lo que falta es que lleguen a tiempo.",
+    titulo: "Las condiciones del galpón cambian más rápido de lo que alcanzamos a corregir",
+    texto:
+      "Cortinas, ventiladores, luces, comederos y bebederos se manejan a mano, y dependen de que alguien esté ahí para hacerlo. Cuando el clima cambia de noche o llega una tarde de calor, el ajuste llega tarde, y el efecto aparece después en la conversión, la postura y la mortalidad.",
     puntos: [
       {
-        titulo: "El costo se mide en lotes",
-        texto: "Reaccionar tarde no cuesta meses: cuesta un lote entero.",
+        titulo: "Calor y humedad que no perdonan",
+        texto: "Cuando el ambiente pasa el confort del ave, come menos, convierte peor, baja la postura y sube la mortalidad.",
       },
       {
-        titulo: "La historia vive en planillas",
-        texto: "Conversión, mortalidad y consumo se anotan todos los días, pero se consolidan cuando ya no hay nada que corregir.",
+        titulo: "Engorde y postura, cada uno con su programa",
+        texto: "El pollo de engorde y la gallina de postura necesitan un programa de iluminación y un ambiente distintos en cada etapa, y sostenerlos a mano exige estar pendiente todos los días.",
       },
       {
-        titulo: "La desviación se ve al cierre",
-        texto: "Un cambio en el consumo o en la mortalidad se descubre cuando el lote termina, no el día en que empieza.",
+        titulo: "Alimento y agua que no se ven",
+        texto: "Sin medir el consumo ni el nivel del silo, el desperdicio y el pedido que llega tarde se descubren cuando ya costaron. Y el agua, que suele avisar primero de un problema de salud, casi nunca se mide a diario.",
       },
       {
-        titulo: "Granjas que no se comparan",
-        texto: "Cada galpón lleva su propia planilla y los lotes no se pueden comparar entre granjas.",
+        titulo: "Registros que se arman a mano",
+        texto: "Pesajes, mortalidad y registros de bioseguridad se llevan en planillas, y consolidarlos para quien los pida le quita tiempo al galpón.",
       },
     ],
   },
   recorrido: {
-    titulo: "Del galpón a la gerencia, antes de que el lote cierre",
+    titulo: "Del galpón a la gerencia, mientras el lote avanza",
     etapas: [
       {
-        area: "Galpón",
+        area: "Ambiente",
+        icono: "sensor",
+        titulo: "El galpón se ajusta solo, aun de noche",
+        texto: "Temperatura, humedad, ventilación e iluminación medidas y ajustadas de forma automática, con los rangos y el programa de luz que define tu equipo técnico para engorde o postura.",
+        etiquetas: en("seguimiento", "informacion"),
+      },
+      {
+        area: "Alimento y agua",
         icono: "galpon",
-        titulo: "Cada día del galpón, registrado",
-        texto: "Mortalidad, consumo y peso capturados en el galpón el mismo día, con sensores de ambiente donde aportan.",
-        etiquetas: en("informacion"),
+        titulo: "Cada kilo de alimento, a la vista",
+        texto: "Consumo de alimento y agua medido por galpón, nivel del silo con aviso para pedir a tiempo, pesaje automático de las aves y conexión con comederos y bebederos.",
+        etiquetas: en("informacion", "seguimiento"),
       },
       {
         area: "Lote en curso",
         icono: "alerta",
-        titulo: "Corriges cuando todavía sirve",
-        texto: "Alertas cuando conversión, mortalidad o consumo se apartan de lo esperado, y detección de anomalías durante el lote, no al cerrarlo.",
+        titulo: "Menos mortalidad, porque actúas a tiempo",
+        texto: "Alertas cuando el consumo de agua, el peso, la postura o la mortalidad se apartan de lo esperado, y detección de aves muertas con cámaras, para corregir mientras el lote avanza.",
         etiquetas: en("analitica", "seguimiento"),
-      },
-      {
-        area: "Resultado",
-        icono: "tendencia",
-        titulo: "Ves el cierre desde los primeros días",
-        texto: "Modelos que anticipan el resultado del lote a partir de sus primeros días, con tiempo para cambiar el rumbo.",
-        etiquetas: en("analitica"),
       },
       {
         area: "Gerencia",
         icono: "gerencia",
-        titulo: "Cada granja aprende de la mejor",
-        texto: "Conversión, mortalidad y consumo comparables entre lotes y entre granjas, para repetir lo que funciona.",
+        titulo: "Mejores resultados, lote tras lote",
+        texto: "Conversión, postura y mortalidad comparables entre lotes y granjas, con seguimiento remoto desde una app y los registros generados sin armarlos a mano, para repetir lo que funciona.",
         etiquetas: en("gestion", "informacion"),
       },
     ],
   },
   casos: [],
   cierre: {
-    titulo: "Partimos de los indicadores que el sector ya usa.",
-    texto: "No proponemos métricas nuevas antes de que las que existen estén bien medidas.",
+    titulo: "Los rangos los define tu equipo técnico; nosotros los sostenemos día y noche.",
+    texto: "Tu veterinario fija las condiciones de cada etapa del lote, la automatización las cumple y cada ajuste queda registrado.",
   },
 };
 
@@ -287,16 +289,17 @@ const AGRICULTURA_PROTEGIDA: PaginaSector = {
   slug: "agricultura-protegida",
   ruta: RUTAS.agriculturaProtegida,
   nombre: "Agricultura protegida",
-  linea: "Clima, riego y producción bajo cubierta, medidos y controlados",
+  linea: "Invernaderos automatizados: clima, riego y producción",
   metadatos: {
-    titulo: "Agricultura protegida: control de clima en invernadero",
-    descripcion: "Temperatura, humedad, CO₂ y riego medidos y controlados bajo cubierta, para prevenir plagas y enfermedades y planear la cosecha por nave o bloque.",
+    titulo: "Agricultura protegida: invernaderos automatizados en Colombia",
+    descripcion:
+      "Cultivos bajo invernadero con clima y riego automatizados: temperatura, humedad y CO₂ medidos y controlados para prevenir plagas y enfermedades y planear la cosecha.",
   },
   hero: {
     antetitulo: "Agricultura protegida",
-    titulo: "Del invernadero que se ajusta por recorrido al clima que se controla con datos",
+    titulo: "De lo que alcanzas a ver a lo que el cultivo realmente siente",
     bajada:
-      "Flores, hongos, hortalizas y frutos bajo cubierta dependen de lo mismo: temperatura, humedad, CO₂, riego y luz. Cuando el clima se mueve sin que nadie lo vea, la cosecha se corre, la calidad cae y la enfermedad ya te lleva ventaja.",
+      "Humedad, temperatura, CO₂, luz y la nutrición que llega por el riego cambian sin que nadie lo perciba, y deciden cuánto y qué tan bien produce cada invernadero. Con sensores las hacemos visibles, y el riego y la ventilación responden con los rangos que define tu equipo técnico, para prevenir en lugar de curar y planear la cosecha con más certeza.",
     cta: CTA_PRINCIPAL,
     imagen: {
       src: "/verticals/agricultura_protegida_collage.webp",
@@ -304,25 +307,25 @@ const AGRICULTURA_PROTEGIDA: PaginaSector = {
     },
   },
   dolor: {
-    titulo: "La botrytis apareció y nadie sabe qué noche empezó",
+    titulo: "Cuando la plaga o la enfermedad aparece, empezó días atrás",
     texto:
-      "Bajo cubierta, el clima explica buena parte de lo que después aparece en el cultivo. Una madrugada húmeda sin ventilar, un mediodía de calor seco o una semana con el CO₂ fuera de rango no se notan el día que pasan: se notan días después, en la planta y en la cosecha. Con el clima medido y controlado, previenes en lugar de curar, aplicas cuando el riesgo es real y planeas la cosecha con fechas y calidad más predecibles.",
+      "Bajo cubierta, el clima explica buena parte de lo que después aparece en el cultivo. Una madrugada húmeda sin ventilar, un mediodía de calor seco o una semana con el CO₂ fuera de rango no se notan el día que pasan: se notan días después, en la planta y en la cosecha. Y con menos personal para recorrer cada invernadero, la ronda de la mañana ya no alcanza para verlo a tiempo.",
     puntos: [
       {
-        titulo: "Enfermedades que avanzan con la humedad",
-        texto: "Botrytis y mildiu en flores y hortalizas; mancha bacteriana y moho verde en hongos.",
-      },
-      {
-        titulo: "Plagas que se disparan con el calor seco",
-        texto: "Ácaros y trips aprovechan los días de calor y aire seco que nadie registró.",
+        titulo: "Plagas y enfermedades que siguen al clima",
+        texto: "La humedad sin control favorece hongos como la botrytis y el mildiu; el calor seco, ácaros y trips.",
       },
       {
         titulo: "Aplicaciones a ciegas",
         texto: "Por calendario o de emergencia, porque no se sabe cuándo el riesgo es real.",
       },
       {
-        titulo: "Cosechas que no se pueden planear",
-        texto: "Se adelantan o se atrasan, y la calidad cambia de una nave a otra.",
+        titulo: "Producción que no se puede planear",
+        texto: "La cosecha se adelanta o se atrasa y la calidad cambia de un invernadero a otro, así que es difícil saber cuánto y cuándo vas a cosechar.",
+      },
+      {
+        titulo: "Vender la cosecha con respaldo",
+        texto: "Quien compra la cosecha por anticipado quiere saber cómo se cultivó. Con trazabilidad, comprometer un lote deja de ser un riesgo.",
       },
     ],
   },
@@ -330,39 +333,39 @@ const AGRICULTURA_PROTEGIDA: PaginaSector = {
     titulo: "Del clima que se controla a la cosecha que se planea",
     etapas: [
       {
-        area: "Clima",
+        area: "Clima y riego",
         icono: "sensor",
         titulo: "Ves el riesgo antes que la enfermedad",
-        texto: "Sensores de temperatura, humedad, CO₂ y luz por nave, con histórico y alertas cuando una condición sale del rango sano del cultivo, antes de que aparezca el síntoma.",
+        texto: "Sensores de temperatura, humedad, CO₂ y luz por invernadero, y de conductividad eléctrica y pH en el riego, con histórico y alertas cuando una condición sale del rango sano del cultivo, antes de que aparezca el síntoma.",
         etiquetas: en("informacion", "analitica"),
       },
       {
         area: "Ventilación",
         icono: "flujo",
-        titulo: "El clima se corrige solo, aun de noche",
-        texto: "Riego y ventilación automatizados según lo medido: la humedad que favorece la botrytis sale a tiempo, sin esperar al recorrido de la mañana.",
+        titulo: "Riego y ventilación que responden a tiempo",
+        texto: "Riego y ventilación automatizados según lo medido y los rangos que define tu equipo técnico: la humedad que favorece los hongos sale a tiempo, también de madrugada.",
         etiquetas: en("informacion", "seguimiento"),
       },
       {
         area: "Nave o bloque",
         icono: "camas",
         titulo: "Cada aplicación, en su nave y su fecha",
-        texto: "Labores, aplicaciones y producción registradas por nave, bloque, cama o estantería: qué se hizo, dónde y con qué resultado.",
+        texto: "Labores, aplicaciones y producción registradas por nave, bloque, cama o estantería: qué se hizo, dónde y con qué resultado, con la trazabilidad que pide tu comprador.",
         etiquetas: en("seguimiento"),
       },
       {
         area: "Gerencia",
         icono: "gerencia",
         titulo: "Cosechas que se pueden planear",
-        texto: "Producción y calidad por unidad de cultivo, cruzadas con el clima que tuvo cada una: sabes por qué una nave rindió distinto y anticipas la cosecha.",
+        texto: "Producción y calidad por unidad de cultivo, cruzadas con el clima que tuvo cada una: sabes por qué un invernadero rindió distinto, anticipas la cosecha y la comprometes con tus compradores con respaldo.",
         etiquetas: en("gestion", "analitica"),
       },
     ],
   },
   casos: [],
   cierre: {
-    titulo: "Trabajamos con la unidad real del cultivo.",
-    texto: "Nave, bloque, cama o estantería: no promedios de finca.",
+    titulo: "Lo que tu cultivo siente, a la vista de tu equipo.",
+    texto: "Hablemos de tu invernadero y de las variables que hoy no alcanzas a ver, y te mostramos por dónde empezar.",
   },
 };
 

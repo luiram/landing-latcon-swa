@@ -122,7 +122,7 @@ const SEGUIMIENTO: PaginaFrente = {
       },
       {
         pregunta: "¿Sirve para certificación y auditorías?",
-        respuesta: "Sí: la trazabilidad de cada labor queda lista para certificación y cumplimiento.",
+        respuesta: "Sí: cada labor queda registrada con su evidencia, lista para mostrarla en una certificación o una auditoría.",
       },
       {
         pregunta: "¿Se puede automatizar un proceso que todavía no está claro?",
@@ -131,7 +131,7 @@ const SEGUIMIENTO: PaginaFrente = {
       {
         pregunta: "¿Qué cambia para mi equipo?",
         respuesta:
-          "Operación que fluye sin cuellos de botella, con trazabilidad completa y capacidad de crecer sin agregar complejidad.",
+          "Cada persona reporta desde el celular o el chat que ya usa, y deja de armar reportes a mano. Lo que se hizo queda registrado y a la vista de quien lo necesita.",
       },
       {
         pregunta: "¿Ustedes desarrollan el software o solo lo recomiendan?",
@@ -146,7 +146,11 @@ const SEGUIMIENTO: PaginaFrente = {
     { icono: "verificacion", titulo: "Registro y trazabilidad de actividades", texto: "Qué pasó, quién lo hizo y cuándo, en un solo registro." },
     { icono: "evidencia", titulo: "Verificación de información y evidencias", texto: "Ubicación y evidencia fotográfica asociadas a cada registro." },
     { icono: "integracion", titulo: "Integración de sistemas", texto: "ERP, apps, formularios y mensajería integrados en un solo flujo de información." },
-    { icono: "actividad", titulo: "Labores que se ejecutan solas", texto: "Riego y labores que se ejecutan según la condición medida." },
+    {
+      icono: "actividad",
+      titulo: "Automatización de equipos y labores",
+      texto: "Riego, ventilación, clima e iluminación que se ajustan según lo medido y los rangos que define tu equipo técnico.",
+    },
     {
       icono: "whatsapp",
       titulo: "Agentes de IA, también en WhatsApp",
@@ -208,8 +212,8 @@ const ANALITICA: PaginaFrente = {
     { icono: "conversacion", titulo: "Consultas en lenguaje natural", texto: "Preguntar sobre la operación y recibir la respuesta, sin pedirle un reporte a nadie." },
     {
       icono: "agente",
-      titulo: "Agentes que cierran el caso",
-      texto: "El sistema detecta la situación, decide qué hacer, lo ejecuta y cierra el caso, con límites definidos contigo.",
+      titulo: "Agentes que resuelven dentro de tus reglas",
+      texto: "El agente detecta la situación y ejecuta la acción que definiste con nosotros; lo que sale de esas reglas pasa a una persona para que lo apruebe.",
     },
   ],
 };
@@ -236,13 +240,13 @@ const GESTION: PaginaFrente = {
       },
       { pregunta: "¿Cuántos indicadores necesito?", respuesta: "Pocos y comparables, no un catálogo: qué medir, con qué meta y con qué frecuencia." },
       {
-        pregunta: "¿En qué se diferencia de una consultoría?",
+        pregunta: "¿En qué se diferencia de una consultoría tradicional?",
         respuesta:
           "Una consultoría entrega el documento con los indicadores y se va. Nosotros también conseguimos el dato, armamos el tablero y sostenemos la rutina: ahí es donde el tablero suele morir.",
       },
       {
         pregunta: "¿Cómo se sostiene en el tiempo?",
-        respuesta: "Con una rutina de gestión en el nivel operativo (RPPA), para que el indicador se mire, se discuta y produzca una acción.",
+        respuesta: "Con una rutina de gestión en el nivel operativo, para que el indicador se mire, se discuta y produzca una acción.",
       },
       {
         pregunta: "¿Ustedes desarrollan el software o solo lo recomiendan?",
@@ -258,7 +262,7 @@ const GESTION: PaginaFrente = {
     {
       icono: "verificacion",
       titulo: "Gestión de decisiones y acciones de mejora",
-      texto: "La rutina de gestión (RPPA): el indicador se mira, se discute y produce una acción.",
+      texto: "Una rutina de gestión en la que el indicador se mira, se discute y produce una acción.",
     },
     { icono: "meta", titulo: "Diseño de indicadores", texto: "Qué medir, con qué meta y con qué frecuencia. Pocos y comparables." },
     { icono: "unidad", titulo: "Indicadores por unidad real", texto: "Por lote, parcela, productor, galpón o bloque, no promedios de finca." },

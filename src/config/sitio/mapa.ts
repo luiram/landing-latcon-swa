@@ -102,14 +102,14 @@ export const SECTORES: readonly EnlaceNav[] = [
     etiqueta: "Avicultura",
     ruta: RUTAS.avicultura,
     icono: "avicultura",
-    descripcion: "Indicadores de lote capturados donde ocurren",
+    descripcion: "Galpones automatizados para engorde y postura",
     imagen: "/verticals/avicultura_galpon_engorde.webp",
   },
   {
     etiqueta: "Agricultura protegida",
     ruta: RUTAS.agriculturaProtegida,
     icono: "cultivo",
-    descripcion: "Clima, riego y producción bajo cubierta, medidos y controlados",
+    descripcion: "Invernaderos automatizados: clima, riego y producción",
     imagen: "/verticals/agricultura_protegida_invernadero.webp",
   },
 ];
