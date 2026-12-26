@@ -242,7 +242,7 @@ Rejilla con los cuatro sectores, cada uno con lo que se hace ahí y en qué esca
 
 **Bajada:** Unimos la información de toda tu operación en una sola fuente confiable, con analítica que explica, predice y recomienda. El resultado: menos interrupciones imprevistas, activos que rinden más y decisiones que llegan antes que el problema.
 
-**Lo que solemos oír:** los datos están; integrarlos le quita tiempo al análisis. En energía, petróleo y gas la información abunda: sensores, sistemas de control, reportes de turno, órdenes de trabajo y hojas de cálculo. El reto no es generarla sino integrarla a tiempo: cuando cada fuente vive por separado, ingenieros y analistas dedican a consolidar las horas que podrían dedicar a decidir.
+**Lo que solemos oír:** tenemos los datos, pero la decisión sigue llegando tarde. En energía, petróleo y gas la información abunda: sensores, sistemas de control, reportes de turno, órdenes de trabajo y hojas de cálculo. El reto no es generarla sino integrarla a tiempo: cuando cada fuente vive por separado, ingenieros y analistas dedican a consolidar las horas que podrían dedicar a decidir.
 
 - *Fuentes que no se hablan:* cada área trabaja con su propio sistema, y conciliar sus cifras toma tiempo de personas clave
 - *Pérdidas difíciles de atribuir:* saber cuánto se dejó de producir es inmediato; atribuirlo a un evento, un equipo o una zona exige cruzar varias fuentes

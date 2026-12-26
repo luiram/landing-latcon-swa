@@ -59,7 +59,7 @@ const ENERGIA: PaginaSector = {
     },
   },
   dolor: {
-    titulo: "Los datos están; integrarlos le quita tiempo al análisis",
+    titulo: "Tenemos los datos, pero la decisión sigue llegando tarde",
     texto:
       "En energía, petróleo y gas la información abunda: sensores, sistemas de control, reportes de turno, órdenes de trabajo y hojas de cálculo. El reto no es generarla sino integrarla a tiempo: cuando cada fuente vive por separado, ingenieros y analistas dedican a consolidar las horas que podrían dedicar a decidir.",
     puntos: [
