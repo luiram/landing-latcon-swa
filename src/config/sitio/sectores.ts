@@ -369,10 +369,105 @@ const AGRICULTURA_PROTEGIDA: PaginaSector = {
   },
 };
 
-/** En el orden del menú. */
-export const SECTORES_PAGINAS: readonly PaginaSector[] = [ENERGIA, AGROINDUSTRIA, AVICULTURA, AGRICULTURA_PROTEGIDA];
+/**
+ * Salud (ADR 0009): consultorios médicos y odontológicos, clínicas pequeñas e IPS. Límites de redacción en
+ * docs/objetivos-paginas.md §4: orienta sin diagnosticar, el profesional fija los criterios, el paciente sabe que hay IA
+ * y autoriza cada fuente, los avisos llevan solo logística y WhatsApp es una opción. Sin detalles de ninguna negociación.
+ */
+const SALUD: PaginaSector = {
+  slug: "salud",
+  ruta: RUTAS.salud,
+  nombre: "Salud",
+  linea: "Seguimiento de pacientes dentro y fuera del consultorio",
+  metadatos: {
+    titulo: "Salud: seguimiento de pacientes en consultorios y clínicas",
+    descripcion:
+      "Recordatorios, orientación entre consultas e información del paciente en un solo lugar, para consultorios, clínicas e IPS, con los criterios del profesional y la autorización del paciente.",
+  },
+  hero: {
+    antetitulo: "Salud",
+    titulo: "De la consulta aislada al acompañamiento continuo, dentro y fuera del consultorio",
+    bajada:
+      "Entre una consulta y otra, el paciente decide solo: si vuelve a control, si sigue las indicaciones, a quién preguntar. Te ayudamos a acompañarlo con los criterios de tu equipo, y a reunir su información para que cada consulta empiece donde terminó la anterior.",
+    cta: CTA_PRINCIPAL,
+    // El menú usa solo la foto del odontólogo (SECTORES en mapa.ts); la página, el collage, como agricultura protegida.
+    imagen: {
+      src: "/verticals/salud_collage.webp",
+      alt: "Odontólogo conversando con una paciente en el consultorio, médica atendiendo a un paciente en su escritorio y reloj inteligente que mide el pulso",
+    },
+  },
+  dolor: {
+    titulo: "El paciente no vuelve a control, y no sabemos por qué",
+    texto:
+      "En un consultorio, una clínica o una IPS, la atención no termina cuando el paciente sale. Pero entre una cita y otra, el seguimiento depende de llamadas y mensajes sueltos, y la información del paciente queda repartida entre la historia clínica, la agenda, la facturación y las apps que usa en su día a día.",
+    puntos: [
+      {
+        titulo: "Citas que se pierden",
+        texto: "Pacientes que no llegan o no reprograman, y espacios de agenda que quedan vacíos.",
+      },
+      {
+        titulo: "Controles que no se cumplen",
+        texto: "Tratamientos que necesitan seguimiento, y pacientes que no vuelven cuando deben.",
+      },
+      {
+        titulo: "Información en varias partes",
+        texto: "La historia clínica, la agenda, la facturación y los datos que el paciente registra en sus apps no se hablan.",
+      },
+      {
+        titulo: "Tiempo administrativo",
+        texto: "Recordatorios, confirmaciones y reportes hechos a mano le quitan tiempo a la atención.",
+      },
+    ],
+  },
+  recorrido: {
+    titulo: "De la cita al acompañamiento, dentro y fuera del consultorio",
+    etapas: [
+      {
+        area: "Agenda",
+        icono: "alerta",
+        titulo: "Cada paciente llega a su cita",
+        texto:
+          "Recordatorios y confirmaciones automáticas por la app de tu consultorio, con tu marca, o por WhatsApp, según prefiera cada paciente. Los avisos llevan solo la fecha, la hora y el lugar.",
+        etiquetas: en("seguimiento"),
+      },
+      {
+        area: "Entre consultas",
+        icono: "conversacion",
+        titulo: "El paciente sabe qué hacer y cuándo consultar",
+        texto:
+          "Orientación con los criterios que define tu equipo: recordatorios de indicaciones y hábitos, señales de alerta y la recomendación de consultar cuando hace falta. El paciente sabe que lo orienta un asistente de IA, y el diagnóstico lo hace siempre el profesional.",
+        etiquetas: en("analitica", "seguimiento"),
+      },
+      {
+        area: "Historia y datos",
+        icono: "integracion",
+        titulo: "La consulta empieza donde terminó la anterior",
+        texto:
+          "La información del paciente en un solo lugar: lo que registra tu equipo y, con su autorización, los datos de las apps y dispositivos que ya usa.",
+        etiquetas: en("informacion"),
+      },
+      {
+        area: "Dirección",
+        icono: "gerencia",
+        titulo: "Sabes quién volvió y quién no",
+        texto:
+          "Asistencia, controles cumplidos y pacientes que necesitan seguimiento, con los reportes que te piden listos sin armarlos a mano.",
+        etiquetas: en("gestion", "informacion"),
+      },
+    ],
+  },
+  casos: [],
+  cierre: {
+    titulo: "Tus criterios, tus pacientes, su autorización.",
+    texto:
+      "Partimos de cómo atiende tu equipo hoy. La IA orienta y recuerda; el diagnóstico y el tratamiento los decide siempre el profesional, y cada paciente activa lo que quiere recibir.",
+  },
+};
 
-/** Textos comunes a las cuatro páginas de sector. */
+/** En el orden del menú. */
+export const SECTORES_PAGINAS: readonly PaginaSector[] = [ENERGIA, AGROINDUSTRIA, AVICULTURA, AGRICULTURA_PROTEGIDA, SALUD];
+
+/** Textos comunes a las cinco páginas de sector. */
 export const COMUN_SECTOR = {
   dolor: { antetitulo: "Lo que solemos oír" },
   recorrido: { antetitulo: "Cómo se ve en tu operación" },

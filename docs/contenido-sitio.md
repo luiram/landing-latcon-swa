@@ -375,6 +375,20 @@ Bajo cubierta, el clima explica buena parte de lo que después aparece en el cul
 
 ---
 
+## `/sectores/salud` — [NUEVO 2026-12-26]
+
+> Texto vigente en `src/config/sitio/sectores.ts`; objetivos y límites en [objetivos-paginas.md](objetivos-paginas.md) §4 (ADR 0009). Para consultorios médicos y odontológicos, clínicas pequeñas e IPS.
+
+**Hero:** De la consulta aislada al acompañamiento continuo, dentro y fuera del consultorio.
+
+**Lo que solemos oír:** el paciente no vuelve a control, y no sabemos por qué. Citas que se pierden, controles que no se cumplen, información en varias partes y tiempo administrativo.
+
+**Cómo se ve en tu operación:** agenda (recordatorios por la app del consultorio o por WhatsApp, solo con fecha, hora y lugar), entre consultas (orientación con los criterios del equipo; el diagnóstico siempre es del profesional), historia y datos (con la autorización del paciente) y dirección (quién volvió y quién no).
+
+**Cierre:** Tus criterios, tus pacientes, su autorización.
+
+---
+
 # 4. Páginas de solución
 
 > **Objetivos vigentes (2026-12-13):** el objetivo de cada sección, a quién le habla y los detonantes por sector están en [objetivos-paginas.md](objetivos-paginas.md) (ADR 0009). Lo de aquí sobre objetivos queda como historia.

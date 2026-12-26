@@ -14,6 +14,7 @@ export const RUTAS = {
   agroindustria: "/sectores/agroindustria",
   avicultura: "/sectores/avicultura",
   agriculturaProtegida: "/sectores/agricultura-protegida",
+  salud: "/sectores/salud",
   informacion: "/soluciones/informacion-y-visibilidad",
   seguimiento: "/soluciones/seguimiento-y-control",
   analitica: "/soluciones/analitica-e-inteligencia",
@@ -111,6 +112,14 @@ export const SECTORES: readonly EnlaceNav[] = [
     icono: "cultivo",
     descripcion: "Invernaderos automatizados: clima, riego y producción",
     imagen: "/verticals/agricultura_protegida_invernadero.webp",
+  },
+  /** Quinto sector (ADR 0009): consultorios médicos y odontológicos, clínicas pequeñas e IPS. */
+  {
+    etiqueta: "Salud",
+    ruta: RUTAS.salud,
+    icono: "salud",
+    descripcion: "Seguimiento de pacientes dentro y fuera del consultorio",
+    imagen: "/verticals/salud_consultorio.webp",
   },
 ];
 

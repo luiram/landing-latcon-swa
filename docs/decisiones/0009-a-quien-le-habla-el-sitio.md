@@ -32,6 +32,7 @@ La dirección planteó una hipótesis: decide la dirección o gerencia, que tien
 **Salud como quinto sector**
 - Se agrega `/sectores/salud`, para consultorios médicos y odontológicos. Titular: *De la consulta aislada al acompañamiento continuo, dentro y fuera del consultorio*.
 - La página se construye en un paso aparte, con su propia aprobación. LATCON está en capacidad de ofrecer la app nativa para el paciente.
+- **Construida el 2026-12-26.** El alcance se amplía a clínicas pequeñas e IPS, y la página entra al menú de sectores como el quinto. La app del paciente se nombra como "la app de tu consultorio, con tu marca": es una capacidad general de LATCON, sin detalles de ninguna negociación.
 - Límites de la página:
   - **Teleorientación, no diagnóstico.** Orienta al paciente dentro de lo que permite la Resolución 1644 de 2026: no diagnostica ni recomienda tratamientos.
   - **El profesional define los criterios** y el paciente sabe que hay IA.
