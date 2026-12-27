@@ -121,3 +121,14 @@ Se eliminó `/catalogo` (`src/app/catalogo/` y `src/config/sitio/catalogo.ts`) e
 - La referencia de qué existe pasa a ser el código: `src/components/sections/` y las 20 páginas que las usan. Antes de crear un componente se busca su uso (`grep -rn "<NombreSeccion" src/app`).
 - Las variantes que solo tenían muestra en el catálogo (`GridDeTarjetas` con densidad normal, `TextoConImagen` compact, `Timeline` full) se conservan: la regla 5 pide las dos variantes en cada sección.
 - `src/config/landing/` se conserva: el layout y el aviso de cookies lo leen, y sirve de referencia para la traducción.
+
+## Paso 8b · ilustraciones animadas · 2026-12-27
+El hero de los cuatro servicios y de drones pasa de composición de fotos a una ilustración animada (ADR 0008, modificación del 2026-12-27). Se suma una familia de componentes, `src/components/ilustraciones/`:
+
+- `Ilustracion` recibe `{ nombre, alt }` y busca la escena en un registro, con el mismo patrón que `Icono`: el contenido solo pasa el nombre. Cada escena (`Informacion`, `Seguimiento`, `Analitica`, `Gestion`, `Drones`) es un recurso visual sin texto ni cifras, como un ícono, así que no rompe la regla 4. Para sumar una, se crea su archivo y se registra en `Ilustracion.tsx`.
+- `escena.tsx` reúne lo común: `LineaDeTiempo` arma en el servidor los keyframes de un ciclo de 10 s y los entrega en un `<style>` propio con clases bajo `il-<nombre>`; `Escena` es el marco (panel de 480 × 360 sobre la tarjeta oscura); `senal()` dibuja las ondas del punto clave.
+- Solo CSS, sin JavaScript en el navegador ni Framer Motion. Colores solo de tokens (`currentColor` = `--color-on-dark`, `--color-accent`, `--color-bg-inverse`); `check:tokens -- --strict` sigue en 0.
+- Con "reducir movimiento" se ve el último cuadro, quieto. Como el hero del home, no lleva botón de pausa (WCAG 2.2.2 aceptado en el ADR 0008).
+- `Hero` full con `tarjeta` admite `ilustracion`, en la misma columna que la imagen y también visible en celular. Prioridad: imagen, ilustración, ícono.
+- Las escenas llaman a `LineaDeTiempo` mientras se arma su contenido, antes de pedir el CSS: por eso `senal()` es una función y no un componente.
+

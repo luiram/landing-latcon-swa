@@ -5,7 +5,7 @@
  */
 import type { DatosTarjeta } from "@/components/piezas/Tarjeta";
 import type { DatosPregunta } from "@/components/sections/PreguntasRespuestas";
-import type { DatosImagen } from "@/components/ui/Imagen";
+import type { DatosIlustracion } from "@/components/ilustraciones/Ilustracion";
 import type { NombreIcono } from "@/components/ui/Icono";
 import { CTA_PRINCIPAL, RUTAS, type IdFrente } from "./mapa";
 import { INICIO } from "./inicio";
@@ -15,11 +15,11 @@ export type PaginaFrente = {
   /** El título empieza por el nombre del frente y sigue con lo que se busca. */
   metadatos: { titulo: string; descripcion: string };
   /**
-   * Regla 8: el titular va como "de X a Y"; el nombre del frente, como antetítulo. La imagen es propia de la
-   * página (2026-12-13), distinta de la del home y el menú: una composición como la de drones (foto principal
-   * con paneles y tres celdas, una por pieza de "Qué incluye"). Fotos de Unsplash y paneles de maqueta, hasta tener material propio.
+   * Regla 8: el titular va como "de X a Y"; el nombre del frente, como antetítulo. A la derecha, una ilustración
+   * animada propia de cada frente, sin texto ni cifras (2026-12-27; reemplaza las composiciones de fotos del 2026-12-13).
+   * `alt` es la descripción para lectores de pantalla.
    */
-  hero: { titulo: string; bajada: string; imagen: DatosImagen };
+  hero: { titulo: string; bajada: string; ilustracion: DatosIlustracion };
   /**
    * "Las preguntas que nos hacen": dónde está el cliente y seis preguntas con respuesta. La quinta dice que el software
    * (apps, plataformas web, tableros) lo desarrolla LATCON y se transfiere (2026-12-13); las páginas web corporativas quedan fuera (ADR 0008, 2026-12-26). La sexta responde costo y cómo se empieza, sin cifras (ADR 0009, 2026-12-26).
@@ -42,7 +42,7 @@ const INFORMACION: PaginaFrente = {
     titulo: "Del dato disperso a la decisión oportuna",
     bajada:
       "Reunimos en una sola fuente la información de toda tu operación, para que decidas con datos completos y actuales, no con el reporte de la semana pasada.",
-    imagen: { src: "/solutions/informacion_composicion.webp", alt: "Vista aérea de una operación con sus puntos de datos y un tablero en vivo; fuentes integradas en una sola, una estación de clima en línea y captura móvil sin señal" },
+    ilustracion: { nombre: "informacion", alt: "Datos sueltos que se reúnen en sus fuentes y fluyen hacia un tablero, donde se resalta el indicador que pide una decisión" },
   },
   preguntas: {
     texto:
@@ -115,7 +115,7 @@ const SEGUIMIENTO: PaginaFrente = {
     titulo: "De la palabra a la evidencia",
     bajada:
       "Cada actividad queda registrada con su responsable, su hora y su evidencia. Tienes el control de la operación sin perseguir reportes ni depender de la memoria de nadie.",
-    imagen: { src: "/solutions/seguimiento_composicion.webp", alt: "Persona fotografiando el cultivo con su celular y el registro de la actividad con responsable, hora, ubicación y fotos; un agente que registra desde el chat, riego que se activa solo y una orden de trabajo con sus pasos" },
+    ilustracion: { nombre: "seguimiento", alt: "Un mensaje que se convierte en registros con responsable, hora, foto y ubicación, verificados uno a uno" },
   },
   preguntas: {
     texto: "Ya ves lo que pasa. El problema es que entre verlo y que algo cambie hay tres personas, dos correos y un archivo.",
@@ -180,7 +180,7 @@ const ANALITICA: PaginaFrente = {
     titulo: "Del informe de ayer a la alerta de mañana",
     bajada:
       "Modelos que anticipan fallas, pérdidas y desvíos con tiempo para corregirlos. Tu equipo decide antes de que el problema cueste, no después.",
-    imagen: { src: "/solutions/analitica_composicion.webp", alt: "Planta industrial de noche con un pronóstico y una anomalía detectada; conteo de frutos por visión por computador, una alerta anticipada de falla y una consulta en lenguaje natural" },
+    ilustracion: { nombre: "analitica", alt: "Un modelo aprende del histórico hasta hoy, proyecta el pronóstico con su margen y manda una señal antes de cruzar el umbral" },
   },
   preguntas: {
     texto: "Los tableros ya explican bien el mes anterior. Lo que falta es enterarse antes, no después.",
@@ -243,7 +243,7 @@ const GESTION: PaginaFrente = {
   hero: {
     titulo: "Del plan en el papel al plan en marcha",
     bajada: "Pocos indicadores, conectados a tu estrategia, que te muestran a tiempo dónde se desvía el resultado y quién debe actuar.",
-    imagen: { src: "/solutions/gestion_composicion.webp", alt: "Equipo directivo revisando los indicadores del mes frente a su meta; un objetivo desglosado en indicadores, el indicador por bloque y un plan de acción con responsables" },
+    ilustracion: { nombre: "gestion", alt: "Un objetivo desplegado en tres indicadores; uno se desvía de la meta y se le asigna un responsable" },
   },
   preguntas: {
     texto:
@@ -322,7 +322,7 @@ export const DRONES = {
     bajada:
       "Monitoreo multiespectral y mapeo que te muestran el estado de cada zona del cultivo, para concentrar los recursos donde rinden y actuar antes de que el problema avance.",
     cta: CTA_PRINCIPAL,
-    imagen: { src: "/verticals/agroindustria_gestion_campo.webp", alt: "Dron sobre un cultivo, mapa de parcelas en una tableta, conteo de frutos e índice de vegetación" },
+    ilustracion: { nombre: "drones" as const, alt: "Un dron recorre el lote completo, revela el mapa del cultivo y marca la zona que necesita atención" },
   },
   /** "Dónde estás", como en los frentes (2026-12-13). Aquí entra el posicionamiento del brief (§3). */
   preguntas: {

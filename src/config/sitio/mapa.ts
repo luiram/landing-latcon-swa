@@ -74,7 +74,7 @@ export const FRENTES: readonly Frente[] = [
     ruta: RUTAS.gestion,
     icono: "objetivo",
     frase: "Objetivos, desviaciones y acciones",
-    imagen: "/verticals/entornos_alta_carga_manual_informacion.webp",
+    imagen: "/solutions/gestion_revision_resultados.webp",
   },
 ];
 

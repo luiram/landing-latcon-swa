@@ -7,6 +7,7 @@ import { Enlace } from "@/components/ui/Enlace";
 import { Imagen, type DatosImagen } from "@/components/ui/Imagen";
 import { Texto } from "@/components/ui/Texto";
 import { Icono, type NombreIcono } from "@/components/ui/Icono";
+import { Ilustracion, type DatosIlustracion } from "@/components/ilustraciones/Ilustracion";
 import { TextoRico, type TextoEnriquecido } from "@/components/ui/TextoRico";
 import { Titulo } from "@/components/ui/Titulo";
 import type { EnlaceNav } from "@/lib/navegacion";
@@ -43,7 +44,9 @@ export type HeroProps =
       imagen?: DatosImagen;
       /** Soluciones y sectores (ADR 0008): el hero va en una tarjeta oscura redondeada. */
       tarjeta?: boolean;
-      /** Con `tarjeta` y sin imagen: un ícono grande a la derecha. */
+      /** Con `tarjeta` y sin imagen: una ilustración animada a la derecha (servicios, 2026-12-27). */
+      ilustracion?: DatosIlustracion;
+      /** Con `tarjeta`, sin imagen ni ilustración: un ícono grande a la derecha. */
       icono?: NombreIcono;
     });
 
@@ -147,13 +150,13 @@ function HeroFull(props: Extract<HeroProps, { variante: "full" }>) {
   );
 }
 
-/** Hero de interiores en tarjeta oscura (F2D, ADR 0008): texto a la izquierda; imagen o ícono a la derecha. */
-function HeroTarjeta({ antetitulo, titulo, bajada, cta, imagen, icono }: Extract<HeroProps, { variante: "full" }>) {
+/** Hero de interiores en tarjeta oscura (F2D, ADR 0008): texto a la izquierda; imagen, ilustración o ícono a la derecha. */
+function HeroTarjeta({ antetitulo, titulo, bajada, cta, imagen, ilustracion, icono }: Extract<HeroProps, { variante: "full" }>) {
   return (
     <section className="px-3 pb-section-sm sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[90rem] rounded-panel bg-bg-inverse py-12 sm:py-16 lg:py-20">
         <Contenedor>
-          <div className={cn("grid items-center gap-10", (imagen || icono) && "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14")}>
+          <div className={cn("grid items-center gap-10", (imagen || ilustracion || icono) && "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14")}>
             <Reveal>
               {antetitulo ? <p className="text-body-sm font-semibold text-accent">{antetitulo}</p> : null}
               <Titulo nivel={1} rol="display" tono="on-dark" className={antetitulo ? "mt-4" : undefined}>
@@ -173,6 +176,10 @@ function HeroTarjeta({ antetitulo, titulo, bajada, cta, imagen, icono }: Extract
             {imagen ? (
               <Reveal delay={0.08}>
                 <Imagen {...imagen} prioridad sizes="(max-width: 1024px) 100vw, 40vw" />
+              </Reveal>
+            ) : ilustracion ? (
+              <Reveal delay={0.08}>
+                <Ilustracion {...ilustracion} />
               </Reveal>
             ) : icono ? (
               <div className="hidden justify-center lg:flex" aria-hidden>

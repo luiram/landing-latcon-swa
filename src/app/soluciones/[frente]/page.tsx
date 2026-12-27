@@ -39,7 +39,7 @@ export default async function FrentePage({ params }: Parametros) {
 
   return (
     <LayoutPagina ruta={f.ruta} aRasDelFooter>
-      <Hero variante="full" tarjeta antetitulo={f.nombre} titulo={hero.titulo} bajada={hero.bajada} cta={CTA_PRINCIPAL} imagen={hero.imagen} />
+      <Hero variante="full" tarjeta antetitulo={f.nombre} titulo={hero.titulo} bajada={hero.bajada} cta={CTA_PRINCIPAL} ilustracion={hero.ilustracion} />
       <PreguntasRespuestas id="preguntas" encabezado={t.preguntas} texto={preguntas.texto} preguntas={preguntas.items} />
       <GridDeTarjetas id="que-incluye" variante="full" columnas={3} fondo="degradado" encabezado={{ antetitulo: t.incluye.antetitulo, titulo: incluye }} tarjetas={tarjetas} />
       <BandaCTA variante="full" {...t.cierre} />

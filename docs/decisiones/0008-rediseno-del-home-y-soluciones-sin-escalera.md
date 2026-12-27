@@ -101,3 +101,11 @@ Se quita lo que se leía como relleno; el sitio queda en 14 páginas:
 ## Modificación (2026-12-26)
 
 - **Páginas web corporativas:** no se ofrecen como servicio por ahora. El sitio se posiciona en operación, datos y automatización, y ofrecer sitios web diluye ese mensaje y compite en precio con agencias. Se revisa después del lanzamiento, con este sitio como caso propio.
+
+## Modificación (2026-12-27)
+
+- **Hero de los servicios:** las composiciones de fotos con paneles de maqueta (2026-12-13) se veían parcheadas y poco claras, y sus paneles mostraban cifras de maqueta (regla 6). Los cuatro frentes y drones llevan ahora una ilustración animada propia, aprobada por el usuario sobre prototipos: Información (datos sueltos que se reúnen y fluyen a un tablero), Seguimiento (un mensaje que se vuelve registros verificados), Analítica (una red de nodos que aprende del histórico y da paso al pronóstico con su banda), Gestión (un objetivo en tres indicadores, uno se desvía y se le asigna responsable) y Drones (vuelo por el lote que revela el mapa y marca la zona). Sin texto ni cifras; el naranja solo en el punto clave, que manda una señal. Cada una lleva una descripción corta para lectores de pantalla. Componentes en el ADR 0003.
+- Salen `public/solutions/*_composicion.webp`. La foto del dron (`agroindustria_gestion_campo.webp`) se queda: la usan el hero del home y el menú.
+- **Menú de Gestión y mejora:** la foto de una persona agobiada entre papeles sale; entra un equipo que revisa sus resultados en una pantalla y celebra (Unsplash `dz2ApK93Idc`, Fiqih Alfarish, licencia Unsplash), en `public/solutions/gestion_revision_resultados.webp`. La pantalla se suavizó para que no se lean sus textos ni cifras (un tablero ajeno al servicio). `entornos_alta_carga_manual_informacion.webp` se queda: la usa `src/config/content.ts`.
+- "Trabajamos con equipos DJI" se queda en la respuesta "¿Solo me venden el equipo?" (decisión del usuario, 2026-12-27).
+

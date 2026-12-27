@@ -101,7 +101,7 @@ Se dicen como mensaje general, sin cifras ni fechas. Sirven para "Lo que solemos
 
 | Sección | Objetivo | Le habla a | Qué debe concluir | Lleva a |
 |---|---|---|---|---|
-| **Hero** (antetítulo con el frente, "de X a Y", bajada con la ganancia, composición) | Nombrar el cambio y la ganancia para quien decide | Quien aprueba | "Esto es lo que gano" | "Contáctanos" |
+| **Hero** (antetítulo con el frente, "de X a Y", bajada con la ganancia, ilustración animada) | Nombrar el cambio y la ganancia para quien decide | Quien aprueba | "Esto es lo que gano" | "Contáctanos" |
 | **Dónde estás · Las preguntas que nos hacen** | Resolver las objeciones: sistemas existentes, conectividad, adopción, desarrollo propio, y más adelante costo y cómo se empieza | Quien evalúa y quien impulsa | "No tengo que cambiarlo todo, funciona en mi realidad y no quedo amarrado" | — |
 | **Qué incluye** (seis tarjetas) | Mostrar las capacidades del frente por categoría, sin arquitectura ni proveedores | Quien impulsa | "Cubren lo que necesito y sé qué pedir" | — |
 | **Cierre** | Llevar a la conversación | Quien aprueba | "Hablemos de mi operación" | `/agenda` |
