@@ -60,7 +60,7 @@ La dirección planteó una hipótesis: decide la dirección o gerencia, que tien
   - **Agroindustria:** el detonante pasa a la información que se consolida tarde, el plan de labores y el comprador que pregunta de dónde viene el lote.
   - **Avicultura:** se reenfoca en la automatización del galpón (ambiente, alimento, agua, pesaje y mortalidad) y cubre engorde y postura. La dirección confirmó qué automatizaciones hace LATCON.
   - **Agricultura protegida:** el detonante pasa a las variables que los sentidos no perciben, incluida la conductividad eléctrica y el pH del riego, y a la venta anticipada de la cosecha. Se dice "invernadero" en las frases generales.
-  - **Google:** los títulos de avicultura y agricultura protegida usan lo que la gente busca en Colombia ("galpones automatizados", "invernaderos automatizados en Colombia").
+  - **Google:** los títulos de avicultura y agricultura protegida usan lo que la gente busca en Colombia ("galpones automatizados", "invernaderos automatizados en Colombia"). *2026-12-26:* los títulos se acortan a 60 caracteres o menos, con " — Latcon" incluido, y las descripciones a 155 o menos, para que Google no los corte. Salen "en Colombia", "y gestión del lote", "con datos", "agentes de" y "y clínicas"; el término que se busca queda en cada título.
   - **Automatización:** queda en el frente Seguimiento y control, sin crear un frente nuevo.
   - **Lecciones, ya en el §2 y el §8 de objetivos-paginas.md:** solo se nombran actividades que LATCON hace; los detonantes se validan con alguien de la operación; cada sector con voz propia.
 

@@ -162,7 +162,7 @@ const SEGUIMIENTO: PaginaFrente = {
 const ANALITICA: PaginaFrente = {
   id: "analitica",
   metadatos: {
-    titulo: "Analítica e inteligencia: modelos predictivos y agentes de IA",
+    titulo: "Analítica e inteligencia: modelos predictivos e IA",
     descripcion:
       "Modelos predictivos, visión artificial y agentes de IA con límites definidos, para decidir con lo que viene y no con lo que pasó.",
   },

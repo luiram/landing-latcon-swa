@@ -42,7 +42,7 @@ const ENERGIA: PaginaSector = {
   nombre: "Energía, petróleo y gas",
   linea: "Información integrada y analítica para decidir a tiempo",
   metadatos: {
-    titulo: "Energía, petróleo y gas: producción y mantenimiento con datos",
+    titulo: "Energía, petróleo y gas: producción y mantenimiento",
     descripcion:
       "Gestión de información, control de producción y mantenimiento de equipos, con modelos descriptivos, predictivos y prescriptivos para decidir a tiempo.",
   },
@@ -131,7 +131,7 @@ const AGROINDUSTRIA: PaginaSector = {
   metadatos: {
     titulo: "Agroindustria: trazabilidad y captura en campo",
     descripcion:
-      "Captura en campo sin señal, trazabilidad para certificación, drones y riego automatizado para café, cacao, palma y frutas de exportación, con información de todo el lote.",
+      "Captura en campo sin señal, trazabilidad para certificación, drones y riego automatizado para café, cacao, palma y frutas de exportación.",
   },
   hero: {
     antetitulo: "Agroindustria",
@@ -212,7 +212,7 @@ const AVICULTURA: PaginaSector = {
   nombre: "Avicultura",
   linea: "Galpones automatizados para engorde y postura",
   metadatos: {
-    titulo: "Avicultura de precisión: galpones automatizados y gestión del lote",
+    titulo: "Avicultura de precisión: galpones automatizados",
     descripcion:
       "Galpones de engorde y postura con ambiente automatizado, consumo de alimento y agua medido y alertas a tiempo, para menos mortalidad y mejor conversión.",
   },
@@ -293,9 +293,9 @@ const AGRICULTURA_PROTEGIDA: PaginaSector = {
   nombre: "Agricultura protegida",
   linea: "Invernaderos automatizados: clima, riego y producción",
   metadatos: {
-    titulo: "Agricultura protegida: invernaderos automatizados en Colombia",
+    titulo: "Agricultura protegida: invernaderos automatizados",
     descripcion:
-      "Cultivos bajo invernadero con clima y riego automatizados: temperatura, humedad y CO₂ medidos y controlados para prevenir plagas y enfermedades y planear la cosecha.",
+      "Invernaderos con clima y riego automatizados: temperatura, humedad y CO₂ medidos y controlados para prevenir plagas y enfermedades y planear la cosecha.",
   },
   hero: {
     antetitulo: "Agricultura protegida",
@@ -382,9 +382,9 @@ const SALUD: PaginaSector = {
   nombre: "Salud",
   linea: "Seguimiento de pacientes dentro y fuera del consultorio",
   metadatos: {
-    titulo: "Salud: seguimiento de pacientes en consultorios y clínicas",
+    titulo: "Salud: seguimiento de pacientes en consultorios",
     descripcion:
-      "Recordatorios, orientación entre consultas e información del paciente en un solo lugar, para consultorios, clínicas e IPS, con los criterios del profesional y la autorización del paciente.",
+      "Recordatorios, orientación entre consultas e información del paciente en un solo lugar para consultorios, clínicas e IPS, con tus criterios.",
   },
   hero: {
     antetitulo: "Salud",
