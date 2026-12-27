@@ -49,7 +49,7 @@ Lo que se eligió con maquetas (referentes: Tryolabs, Xmartlabs, Datatonic):
 - **Pendientes de la dirección:**
   - "¿Tengo que cambiar los sistemas que ya uso?" queda solo con el texto aprobado ("Integramos ERP, apps…"), sin "No necesariamente".
   - Confirmar cómo funcionan los agentes de IA en WhatsApp, por el texto de la tarjeta.
-  - Los modelos de DJI que se operan. Los Agras son de aspersión y siguen fuera (ADR 0007).
+  - ~~Los modelos de DJI que se operan.~~ *Cerrado el 2026-12-26:* se nombra la marca, sin modelos, por la regla de reserva del ADR 0009 (proveedores y modelos de hardware); los modelos van en la propuesta comercial. La dirección confirma que "Trabajamos con equipos DJI" es cierto. Los Agras son de aspersión y siguen fuera (ADR 0007).
 
 ## Componentes
 Las piezas nuevas no conocen su contenido (regla 4):

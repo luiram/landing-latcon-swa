@@ -285,7 +285,7 @@ export const COMUN_FRENTE = {
 };
 
 /**
- * /soluciones/drones. Se nombra la marca DJI (ADR 0008); los modelos, solo cuando la dirección confirme cuáles usa.
+ * /soluciones/drones. Se nombra la marca DJI, sin modelos (ADR 0008, 2026-12-26: los modelos se reservan para la propuesta, ADR 0009).
  * Sin pulverización ni aspersión: exige explotador UAS certificado (RAC 100) y requisitos del ICA
  * que LATCON no tiene hoy (docs/consulta-legal.md tema 9, ADR 0007).
  */
