@@ -23,8 +23,8 @@ La dirección planteó una hipótesis: decide la dirección o gerencia, que tien
 - **Publicar o reservar:** se publica lo que ayuda al cliente a decidir si le conviene conversar y no le ahorra trabajo a un competidor. Se reservan la arquitectura, los proveedores y modelos de hardware, los precios, el plan con entregables, los umbrales y los casos con detalle.
 
 **Detonantes por sector** (como mensaje general; ver `objetivos-paginas.md` §4)
-- **Energía:** producción diferida por bloqueos, fallas de los equipos de extracción, mantenimiento correctivo y repuestos. La ganancia es ver cada pozo sin ir al campo.
-- **Agroindustria:** las exigencias de origen y trazabilidad de los compradores europeos, las certificaciones (Fairtrade, Rainforest Alliance, GlobalG.A.P.) y el registro ICA del Hass. Va **en una sola página**; el aguacate Hass no está en el EUDR.
+- **Energía:** ~~producción diferida por bloqueos; ver cada pozo sin ir al campo~~. *Corregido (2026-12-13 y 2026-12-26):* los campos tienen personal en turnos y telemetría, así que el problema no es ver la operación sino integrar lo que ya se mide. Mensaje: "Tenemos los datos, pero la decisión sigue llegando tarde". Detalle en `objetivos-paginas.md` §4.
+- **Agroindustria:** las exigencias de origen y trazabilidad de los compradores europeos, las certificaciones (Fairtrade, Rainforest Alliance, GlobalG.A.P.) y el registro ICA del Hass. Va **en una sola página**; el aguacate Hass no está en el EUDR. *Cultivos (2026-12-26):* la página nombra café, cacao y palma (los que cubre la norma europea de deforestación) y frutas de exportación como aguacate, banano o mango (registro de predio exportador ante el ICA y GlobalG.A.P.); la experiencia que se afirma sigue siendo solo cacao y aguacate.
 - **Avicultura:** calor, liquidación de la integradora, bioseguridad del ICA.
 - **Agricultura protegida:** costo de la mano de obra, clima y enfermedades.
 - **Salud:** pacientes que no vuelven e información dispersa.

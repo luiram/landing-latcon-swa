@@ -127,16 +127,17 @@ const AGROINDUSTRIA: PaginaSector = {
   slug: "agroindustria",
   ruta: RUTAS.agroindustria,
   nombre: "Agroindustria",
-  linea: "Cacao y aguacate: captura en campo, trazabilidad y automatización de riego",
+  linea: "Café, cacao, palma y frutas de exportación: captura en campo, trazabilidad y automatización de riego",
   metadatos: {
     titulo: "Agroindustria: trazabilidad y captura en campo",
-    descripcion: "Captura en campo sin señal, trazabilidad para certificación, drones y riego automatizado, para decidir con información de todo el lote.",
+    descripcion:
+      "Captura en campo sin señal, trazabilidad para certificación, drones y riego automatizado para café, cacao, palma y frutas de exportación, con información de todo el lote.",
   },
   hero: {
     antetitulo: "Agroindustria",
     titulo: "De consolidar después a decidir mientras ocurre",
     bajada:
-      "Tu operación avanza todos los días, pero la información suele consolidarse después, cuando ya es tarde para ajustar lo que estaba pendiente. Conectamos lo que ocurre en campo con quienes toman las decisiones, para que cada área trabaje con información al día y tenga la evidencia lista cuando la necesite.",
+      "En café, cacao, palma o frutas de exportación como aguacate, banano o mango, tu operación avanza todos los días, pero la información suele consolidarse después, cuando ya es tarde para ajustar lo que estaba pendiente. Conectamos lo que ocurre en campo con quienes toman las decisiones, para que cada área trabaje con información al día y tenga la evidencia lista cuando la necesite.",
     cta: CTA_PRINCIPAL,
     imagen: imagenDe(RUTAS.agroindustria, "Productor en un cultivo de cacao con mazorcas recién cosechadas en un canasto"),
   },
@@ -159,7 +160,8 @@ const AGROINDUSTRIA: PaginaSector = {
       },
       {
         titulo: "El comprador pregunta de dónde viene",
-        texto: "Compradores y certificaciones piden saber de qué parcela sale cada lote y quién hizo cada labor.",
+        texto:
+          "Compradores y certificaciones piden saber de qué parcela sale cada lote y quién hizo cada labor. Los compradores europeos, además, que el café, el cacao o la palma vengan de tierras libres de deforestación, y la fruta fresca necesita su predio registrado ante el ICA para exportar.",
       },
     ],
   },
@@ -200,7 +202,7 @@ const AGROINDUSTRIA: PaginaSector = {
   cierre: {
     titulo: "Una app que exige señal no se usa.",
     texto:
-      "El equipo viene de trabajar con productores de cacao, aguacate y flores. Sabemos que la conectividad falla y que el operario tiene las manos ocupadas.",
+      "El equipo viene de trabajar con productores de cacao y aguacate. Sabemos que la conectividad falla y que el operario tiene las manos ocupadas.",
   },
 };
 
