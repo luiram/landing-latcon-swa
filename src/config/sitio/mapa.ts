@@ -104,7 +104,7 @@ export const SECTORES: readonly EnlaceNav[] = [
     ruta: RUTAS.avicultura,
     icono: "avicultura",
     descripcion: "Galpones automatizados para engorde y postura",
-    imagen: "/verticals/avicultura_galpon_engorde.webp",
+    imagen: "/verticals/avicultura_pollitos.webp",
   },
   {
     etiqueta: "Agricultura protegida",

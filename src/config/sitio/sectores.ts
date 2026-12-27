@@ -222,7 +222,10 @@ const AVICULTURA: PaginaSector = {
     bajada:
       "El alimento, la mano de obra y la energía son los mayores costos de cada lote, y los tres dependen de que el galpón esté bien manejado a toda hora. Automatizamos el ambiente del galpón con los rangos que define tu equipo técnico y te avisamos cuando algo se sale de lo esperado, para que el lote convierta mejor con menos trabajo manual.",
     cta: CTA_PRINCIPAL,
-    imagen: imagenDe(RUTAS.avicultura, "Galpón abierto de pollos de engorde con líneas de comederos"),
+    imagen: {
+      src: "/verticals/avicultura_collage.webp",
+      alt: "Pollitos al inicio del lote bajo la lámpara de calor, con bebederos y comederos; gallinas de postura comiendo de una tolva y una bandeja de huevos",
+    },
   },
   dolor: {
     titulo: "Las condiciones del galpón cambian más rápido de lo que alcanzamos a corregir",
