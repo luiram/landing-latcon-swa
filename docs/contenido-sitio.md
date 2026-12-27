@@ -297,7 +297,7 @@ Rejilla con los cuatro sectores, cada uno con lo que se hace ahí y en qué esca
 
 - *Campo · Registras todo, aun sin señal:* captura en el sitio que sincroniza al volver la conexión, sensores en cultivo y riego que se activa según la condición medida
 - *Parcela · Ves el lote entero sin recorrerlo:* drones multiespectrales, parcelas georreferenciadas y conteo de frutos por visión por computador
-- *Certificación · Auditorías que se pasan con evidencia:* cada labor con su responsable, su fecha y su evidencia
+- *Certificación · La evidencia lista para cada auditoría:* cada labor con su responsable, su fecha y su evidencia
 - *Gerencia · Decides por lote, no por promedio:* indicadores por lote, parcela y productor, con anticipación de rendimiento y de riesgo por zona
 
 **Por qué nos entienden en este sector:** el equipo viene de trabajar con productores de cacao, aguacate y flores. Sabemos que la conectividad falla, que el operario tiene las manos ocupadas y que una app que exige señal no se usa.

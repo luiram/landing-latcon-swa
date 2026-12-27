@@ -185,7 +185,7 @@ const AGROINDUSTRIA: PaginaSector = {
       {
         area: "Certificación",
         icono: "evidencia",
-        titulo: "Auditorías que se pasan con evidencia",
+        titulo: "La evidencia lista para cada auditoría",
         texto: "Cada labor con su responsable, su fecha y su evidencia, lista para mostrar en certificación y cumplimiento.",
         etiquetas: en("seguimiento"),
       },

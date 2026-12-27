@@ -1,6 +1,6 @@
 # Lanzamiento del sitio (paso 8b)
 
-Guía para pasar de la landing `landing-v1` al sitio de 20 páginas de la rama `sitio-web`. Cada acción que publica algo se autoriza por separado, en el orden de esta guía. Ninguna se hace "de paso" junto con otra.
+Guía para pasar de la landing `landing-v1` al sitio de 15 páginas de la rama `sitio-web` (ADR 0008 y 0009). Cada acción que publica algo se autoriza por separado, en el orden de esta guía. Ninguna se hace "de paso" junto con otra.
 
 Referencias: [produccion.md](produccion.md) (operación diaria), [github-ci.md](github-ci.md), [azure-swa.md](azure-swa.md), [utm.md](utm.md), ADR [0005](decisiones/0005-rama-y-despliegue.md), [0006](decisiones/0006-legal-e-instrumentacion-en-paso-7.md) y [0007](decisiones/0007-legal-propio-contraste-y-drones.md).
 
@@ -12,9 +12,9 @@ Referencias: [produccion.md](produccion.md) (operación diaria), [github-ci.md](
 
 **Estado local de `sitio-web`:**
 
-- [ ] `npm run build` sin errores; `npm run check:tokens -- --strict` en 0; `npm run lint` solo con el error conocido de `global-error.tsx`.
-- [ ] `npm run build:api` sin errores.
-- [ ] Árbol de trabajo limpio y "Estado actual" de `CLAUDE.md` al día.
+- [x] `npm run build` sin errores; `npm run check:tokens -- --strict` en 0; `npm run lint` solo con el error conocido de `global-error.tsx` (2026-12-26).
+- [x] `npm run build:api` sin errores (2026-12-26).
+- [x] Árbol de trabajo limpio y "Estado actual" de `CLAUDE.md` al día (2026-12-26). Repetir las tres comprobaciones si hay cambios antes de publicar.
 
 **Por qué este orden.** La API nueva escribe columnas que crea la migración `002`, así que falla si la migración no está. El front nuevo envía la autorización y el origen de la visita, que solo la API nueva guarda. La API nueva acepta reservas sin autorización, así que el front publicado hoy sigue funcionando entre los pasos 2 y 3 (ADR 0006).
 
@@ -33,10 +33,12 @@ Referencias: [produccion.md](produccion.md) (operación diaria), [github-ci.md](
 1. ✅ **Subir la etiqueta `landing-v1`** (`git push origin landing-v1`). Es el punto de retorno del front. Hecho el 2026-11-12.
 2. ✅ **Subir `sitio-web`** (`git push origin sitio-web`). Hecho el 2026-11-12; se vuelve a subir al cerrar cada cambio.
 3. **Revisar en local con el build de producción:** `npm run build` y `npm run preview:out` (http://localhost:3000).
-   - [ ] Todas las páginas cargan y el menú lleva a todas; `/no-existe` muestra la página 404.
-   - [ ] Aviso de cookies: Rechazar, Aceptar y "Configurar cookies" en el footer.
-   - [ ] En móvil (o con el modo de dispositivo del navegador): menú, `/agenda` y una página de solución.
-   - [ ] `/agenda` carga horarios de la API de producción (`localhost:3000` está en `ALLOWED_ORIGINS`). No se completa una reserva: la API publicada aún no guarda la autorización.
+   - [x] Todas las páginas cargan y el menú lleva a todas; `/no-existe` muestra la página 404.
+   - [x] Aviso de cookies: Rechazar, Aceptar y "Configurar cookies" en el footer.
+   - [x] En móvil (o con el modo de dispositivo del navegador): menú, `/agenda` y una página de solución.
+   - [x] `/agenda` carga horarios de la API de producción (`localhost:3000` está en `ALLOWED_ORIGINS`). No se completa una reserva: la API publicada aún no guarda la autorización.
+
+   **Revisión del 2026-12-26** (Playwright, 1440 y 390 px): las 15 páginas responden 200, con un solo H1, sin errores de consola, sin imágenes rotas, sin desborde horizontal en móvil y sin enlaces internos rotos. El menú de escritorio y el móvil llevan a los cinco sectores, salud incluida. `/no-existe` responde 404 con la página propia. Cookies: el aviso aparece, Rechazar lo cierra y no vuelve al recargar, "Configurar cookies" abre las preferencias y guardar con analítica activa queda en `latcon-cookie-consent`. GA4 no carga en local porque el build no tiene `NEXT_PUBLIC_GA_MEASUREMENT_ID`: se prueba en el paso 4. `/agenda` recibe 200 de `/api/slots` de producción y muestra los días disponibles. El home mide 3.967 px a 1440 y tiene 432 palabras en `<main>`.
 
    La imagen al compartir (OG) solo se puede probar con la URL pública: queda para el paso 4.
 4. **Aprobación del sitio completo por la dirección.** Sin ella no se sigue al paso 2.
@@ -77,8 +79,8 @@ La API publicada hoy no lee estas columnas, así que la agenda sigue funcionando
 2. Esperar el workflow en verde.
 3. **Purgar la caché de Cloudflare** (Caching → Configuration → Purge Everything). El sitio pasa por el proxy de Cloudflare y podría servir HTML de la landing.
 4. **Comprobar en `https://latconservices.com`:**
-   - [ ] El home nuevo carga, y también con `www` (redirección 301).
-   - [ ] `/sitemap.xml` lista todas las páginas publicadas (19 tras la fase 1 del ADR 0008; 17 tras la fase 2; 14 tras el ajuste del 2026-11-14); `/robots.txt` apunta a él.
+   - [ ] El home nuevo carga, y también con `www` (redirección 301). `/sectores/salud` carga y está en el menú.
+   - [ ] `/sitemap.xml` lista todas las páginas publicadas (15 con salud, 2026-12-26); `/robots.txt` apunta a él.
    - [ ] `/no-existe` responde 404 con la página propia, no con el home.
    - [ ] Compartir una URL en WhatsApp o LinkedIn muestra la imagen OG.
    - [ ] Cabeceras `X-Content-Type-Options` y `Referrer-Policy` presentes (F12 → Red).
