@@ -97,3 +97,7 @@ Se quita lo que se leía como relleno; el sitio queda en 14 páginas:
 - Energía, petróleo y gas deja de girar sobre un caso (la falla registrada en tres formatos) y cubre gestión de información, control de producción, mantenimiento de equipos y modelos descriptivos, predictivos y prescriptivos con IA. Foto nueva: vista aérea de un campo con pozos, red eléctrica y subestación (Unsplash, licencia libre). El texto plantea el problema como de sistemas y de tiempo, nunca de capacidad de las personas: es un sector de profesionales muy preparados.
 - La franja de tecnologías del home pierde Microsoft Azure, Microsoft Fabric y LoRaWAN, y las demás quedan solo con el nombre, sin logo: usar logos de marca exige autorización o licencia de socio. Se borran los SVG de `public/logos/tecnologias/`. Azure sigue nombrado en los textos legales porque es encargado del tratamiento.
 - Se cierran tres decisiones abiertas: "¿Tengo que cambiar los sistemas que ya uso?" se responde "No" con salvedad; los agentes de IA en WhatsApp funcionan como dice la tarjeta; LATCON automatiza riego y ventilación bajo cubierta.
+
+## Modificación (2026-12-26)
+
+- **Páginas web corporativas:** no se ofrecen como servicio por ahora. El sitio se posiciona en operación, datos y automatización, y ofrecer sitios web diluye ese mensaje y compite en precio con agencias. Se revisa después del lanzamiento, con este sitio como caso propio.

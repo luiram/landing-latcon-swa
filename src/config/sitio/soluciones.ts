@@ -21,8 +21,8 @@ export type PaginaFrente = {
    */
   hero: { titulo: string; bajada: string; imagen: DatosImagen };
   /**
-   * "Las preguntas que nos hacen": dónde está el cliente y cinco preguntas con respuesta. La quinta dice que el software
-   * (apps, plataformas web, tableros) lo desarrolla LATCON y se transfiere (2026-12-13); las páginas web corporativas quedan fuera.
+   * "Las preguntas que nos hacen": dónde está el cliente y seis preguntas con respuesta. La quinta dice que el software
+   * (apps, plataformas web, tableros) lo desarrolla LATCON y se transfiere (2026-12-13); las páginas web corporativas quedan fuera (ADR 0008, 2026-12-26). La sexta responde costo y cómo se empieza, sin cifras (ADR 0009, 2026-12-26).
    */
   preguntas: { texto: string; items: readonly DatosPregunta[] };
   /** Título de "Qué incluye": la promesa del frente (opción 3B, aprobada el 2026-11-15). */
@@ -72,6 +72,11 @@ const INFORMACION: PaginaFrente = {
         pregunta: "¿Ustedes desarrollan el software o solo lo recomiendan?",
         respuesta:
           "Lo desarrollamos nosotros: apps móviles que capturan sin señal, plataformas web, tableros e integraciones con lo que ya usas. Lo que construimos se te transfiere, sin dependencia del proveedor.",
+      },
+      {
+        pregunta: "¿Cuánto cuesta y cómo empezamos?",
+        respuesta:
+          "Depende del alcance: cuántas fuentes de información, sedes y usuarios, y qué parte desarrollamos a la medida. Empezamos con el diagnóstico gratuito y, con lo que veamos, te proponemos una primera etapa con alcance, entregables y valor definidos, para que veas resultados antes de crecer.",
       },
     ],
   },
@@ -138,6 +143,11 @@ const SEGUIMIENTO: PaginaFrente = {
         respuesta:
           "Lo desarrollamos nosotros: apps de registro en campo, plataformas web de seguimiento, flujos automáticos e integraciones con tu ERP y tu mensajería. Lo que construimos se te transfiere, sin dependencia del proveedor.",
       },
+      {
+        pregunta: "¿Cuánto cuesta y cómo empezamos?",
+        respuesta:
+          "Depende del alcance: cuántas fuentes de información, sedes y usuarios, y qué parte desarrollamos a la medida. Empezamos con el diagnóstico gratuito y, con lo que veamos, te proponemos una primera etapa con alcance, entregables y valor definidos, para que veas resultados antes de crecer.",
+      },
     ],
   },
   incluye: "Cada actividad registrada, verificada y con responsable",
@@ -197,6 +207,11 @@ const ANALITICA: PaginaFrente = {
         respuesta:
           "Lo desarrollamos nosotros: los modelos, los agentes de IA y las plataformas web y apps donde tu equipo los consulta. Lo que construimos se te transfiere, sin dependencia del proveedor.",
       },
+      {
+        pregunta: "¿Cuánto cuesta y cómo empezamos?",
+        respuesta:
+          "Depende del alcance: cuántas fuentes de información, sedes y usuarios, y qué parte desarrollamos a la medida. Empezamos con el diagnóstico gratuito y, con lo que veamos, te proponemos una primera etapa con alcance, entregables y valor definidos, para que veas resultados antes de crecer.",
+      },
     ],
   },
   incluye: "Tendencias, alertas y respuestas antes de que las pidas",
@@ -236,7 +251,7 @@ const GESTION: PaginaFrente = {
     items: [
       {
         pregunta: "¿Por dónde empiezo si no sé qué medir?",
-        respuesta: "Por aquí. Para arrancar basta el diagnóstico: revisamos cómo fluye tu operación y te decimos por dónde empezar.",
+        respuesta: "Por las decisiones que más pesan hoy. Partimos de lo que tienes que decidir cada semana y de ahí sale qué medir, no al revés.",
       },
       { pregunta: "¿Cuántos indicadores necesito?", respuesta: "Pocos y comparables, no un catálogo: qué medir, con qué meta y con qué frecuencia." },
       {
@@ -252,6 +267,11 @@ const GESTION: PaginaFrente = {
         pregunta: "¿Ustedes desarrollan el software o solo lo recomiendan?",
         respuesta:
           "Lo desarrollamos nosotros: los tableros de indicadores, la plataforma web donde se siguen las acciones y las apps con que cada área reporta. Lo que construimos se te transfiere, sin dependencia del proveedor.",
+      },
+      {
+        pregunta: "¿Cuánto cuesta y cómo empezamos?",
+        respuesta:
+          "Depende del alcance: cuántas fuentes de información, sedes y usuarios, y qué parte desarrollamos a la medida. Empezamos con el diagnóstico gratuito y, con lo que veamos, te proponemos una primera etapa con alcance, entregables y valor definidos, para que veas resultados antes de crecer.",
       },
     ],
   },
@@ -328,6 +348,11 @@ export const DRONES = {
         pregunta: "¿Qué cambia para mi equipo?",
         respuesta:
           "Menos tiempo recorriendo sin saber a dónde ir y más tiempo actuando donde hace falta. Cada vuelo queda registrado y georreferenciado, listo para comparar con el anterior.",
+      },
+      {
+        pregunta: "¿Cuánto cuesta y cómo empezamos?",
+        respuesta:
+          "Depende del área, el cultivo, la frecuencia de vuelo y si incluye equipo, capacitación o análisis. Empezamos con el diagnóstico gratuito y, con lo que veamos, te proponemos una primera etapa con alcance, entregables y valor definidos, para que veas resultados antes de crecer.",
       },
     ],
   },

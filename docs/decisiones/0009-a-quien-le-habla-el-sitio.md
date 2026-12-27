@@ -50,7 +50,7 @@ La dirección planteó una hipótesis: decide la dirección o gerencia, que tien
 - **Documentos.** `contenido-sitio.md` y `recomendaciones-sitio.md` llevan una nota que remite a `objetivos-paginas.md`, y `product-marketing.md` registra quién decide.
 - **Revisión del texto.** Las páginas se revisan contra `objetivos-paginas.md` (§8) en un paso aparte. Este ADR no cambia el texto, salvo la franja de tecnologías.
 - **Lo que queda pendiente:**
-  - **Lógica de costos y piloto:** decisión abierta de la dirección.
+  - **Lógica de costos y piloto:** ~~decisión abierta de la dirección~~. *Cerrado el 2026-12-26:* sexta pregunta "¿Cuánto cuesta y cómo empezamos?" en los cuatro frentes y en drones. Dice de qué depende el valor (fuentes, sedes, usuarios y desarrollo a la medida; en drones, área, cultivo, frecuencia de vuelo y lo que incluye), sin cifras. No hay piloto con nombre: el diagnóstico es gratuito y la primera etapa tiene alcance, entregables y valor definidos.
   - **Blog:** fuera del sitio por ahora.
 
 ## Cambios posteriores

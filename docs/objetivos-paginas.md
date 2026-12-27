@@ -153,5 +153,5 @@ La ventaja frente a la competencia está en la primera fila: la mayoría de las 
 
 ## Decisiones abiertas que afectan los objetivos
 
-- **Lógica de costos y piloto:** una sexta pregunta en cada servicio ("¿Cuánto cuesta y cómo empezamos?"), explicando de qué depende el valor sin dar cifras. Si se ofrece un piloto con nombre y alcance fijos, y si se cobra, lo decide la dirección.
+- ~~**Lógica de costos y piloto**~~ *Cerrado el 2026-12-26 (ADR 0009):* sexta pregunta "¿Cuánto cuesta y cómo empezamos?" en cada servicio, sin cifras y sin piloto con nombre.
 - **Blog:** donde irían las cifras del sector citadas con su fuente. Hoy fuera del sitio, como `/recursos` (paso 6).

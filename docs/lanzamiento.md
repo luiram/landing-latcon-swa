@@ -41,7 +41,7 @@ Referencias: [produccion.md](produccion.md) (operación diaria), [github-ci.md](
    **Revisión del 2026-12-26** (Playwright, 1440 y 390 px): las 15 páginas responden 200, con un solo H1, sin errores de consola, sin imágenes rotas, sin desborde horizontal en móvil y sin enlaces internos rotos. El menú de escritorio y el móvil llevan a los cinco sectores, salud incluida. `/no-existe` responde 404 con la página propia. Cookies: el aviso aparece, Rechazar lo cierra y no vuelve al recargar, "Configurar cookies" abre las preferencias y guardar con analítica activa queda en `latcon-cookie-consent`. GA4 no carga en local porque el build no tiene `NEXT_PUBLIC_GA_MEASUREMENT_ID`: se prueba en el paso 4. `/agenda` recibe 200 de `/api/slots` de producción y muestra los días disponibles. El home mide 3.967 px a 1440 y tiene 432 palabras en `<main>`.
 
    La imagen al compartir (OG) solo se puede probar con la URL pública: queda para el paso 4.
-4. **Aprobación del sitio completo por la dirección.** Sin ella no se sigue al paso 2.
+4. **Aprobación del sitio completo por la dirección.** Sin ella no se sigue al paso 2. La da el usuario (2026-12-26); el resto del equipo revisa el sitio ya publicado y sus recomendaciones se aplican después como cambios normales.
 
 ## 2 · Migración `002` en la base
 

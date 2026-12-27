@@ -48,7 +48,7 @@ El inventario del paso 0 encontró:
 - Al migrar los componentes (paso 3), los valores arbitrarios pasan al paso más cercano de la escala. Habrá diferencias de 1 o 2 px en tamaños sueltos; se revisan en las capturas del paso 3.
 
 ## Pregunta abierta
-Los documentos comerciales (propuestas) usan `#152033` y `#16A34A`; la web usa otra paleta. Alinear ambas es decisión de marca pendiente. Si se decide cambiar, se cambia en los primitivos y baja a todo el sitio.
+Los documentos comerciales (propuestas) usan `#152033` y `#16A34A`; la web usa otra paleta. Alinear ambas es decisión de marca pendiente. Si se decide cambiar, se cambia en los primitivos y baja a todo el sitio. *Cerrado el 2026-12-26:* la web conserva su paleta (negro, blanco y el naranja del logo). Si se unifica, se ajustan las propuestas, no el sitio.
 
 ## Adiciones · 2026-09-27 (paso 2)
 - Tokens nuevos para el chasis, todos extraídos de valores que el navbar ya usaba:
