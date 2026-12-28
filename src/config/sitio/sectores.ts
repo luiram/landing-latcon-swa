@@ -8,7 +8,7 @@ import type { DatosImagen } from "@/components/ui/Imagen";
 import type { DatosPrueba } from "@/components/sections/FranjaPrueba";
 import type { DatosEtapa } from "@/components/sections/Recorrido";
 import type { EnlaceNav } from "@/lib/navegacion";
-import { CTA_PRINCIPAL, RUTAS, SECTORES, frente, type IdFrente } from "./mapa";
+import { CTA_PRINCIPAL, RUTAS, frente, type IdFrente } from "./mapa";
 
 /** Etiquetas de los frentes que intervienen en un área. */
 const en = (...ids: IdFrente[]) => ids.map((id) => ({ etiqueta: frente(id).nombre, ruta: frente(id).ruta }));
@@ -33,8 +33,6 @@ export type PaginaSector = {
   /** "Por qué nos entienden en este sector", como cierre. */
   cierre: { titulo: string; texto: string };
 };
-
-const imagenDe = (ruta: string, alt: string): DatosImagen => ({ src: SECTORES.find((s) => s.ruta === ruta)!.imagen!, alt });
 
 const ENERGIA: PaginaSector = {
   slug: "energia-petroleo-gas",
@@ -140,7 +138,12 @@ const AGROINDUSTRIA: PaginaSector = {
     bajada:
       "En café, cacao, palma o frutas de exportación como aguacate, banano o mango, tu operación avanza todos los días, pero la información suele consolidarse después, cuando ya es tarde para ajustar lo que estaba pendiente. Conectamos lo que ocurre en campo con quienes toman las decisiones, para que cada área trabaje con información al día y tenga la evidencia lista cuando la necesite.",
     cta: CTA_PRINCIPAL,
-    imagen: imagenDe(RUTAS.agroindustria, "Productor en un cultivo de cacao con mazorcas recién cosechadas en un canasto"),
+    // El menú conserva la cosecha de cacao (SECTORES en mapa.ts); la página, una imagen generada con IA
+    // (ADR 0008): dron, mapa de vigor y acercamientos del cultivo, y el productor revisando la tableta.
+    imagen: {
+      src: "/verticals/agroindustria_precision_cacao.webp",
+      alt: "Dron sobre un cultivo de cacao con un mapa de vigor proyectado, acercamientos a una hoja enferma, al mapa del lote, a las mazorcas en el tronco y al suelo, y un productor que revisa mapas y tendencias en una tableta",
+    },
   },
   dolor: {
     titulo: "Coordinamos todo por WhatsApp y nadie sabe quién hizo qué",
@@ -309,7 +312,7 @@ const AGRICULTURA_PROTEGIDA: PaginaSector = {
     cta: CTA_PRINCIPAL,
     imagen: {
       src: "/verticals/agricultura_protegida_collage.webp",
-      alt: "Invernadero de rosas, cuarto de cultivo de hongos, invernadero de tomate, sensor de clima e hidroponía vertical",
+      alt: "Invernadero de rosas con sensores, ventilación y una cama marcados por un sistema de visión, y un aviso temprano de humedad sobre un bloque; invernadero de tomate con riego por goteo y cuarto de cultivo de hongos en estanterías",
     },
   },
   dolor: {

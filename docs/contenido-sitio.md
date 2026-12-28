@@ -308,6 +308,8 @@ Rejilla con los cuatro sectores, cada uno con lo que se hace ahí y en qué esca
 
 **Por qué nos entienden en este sector:** el equipo viene de trabajar con productores de cacao, aguacate y flores. Sabemos que la conectividad falla, que el operario tiene las manos ocupadas y que una app que exige señal no se usa.
 
+**Imagen [AJUSTADO 2026-12-28]:** imagen generada con IA (Google Flow) desde texto, con las reglas del ADR 0008 (modificación del 2026-12-28). Muestra una finca de cacao con hileras bien espaciadas bajo árboles de sombra: un dron proyecta un mapa de vigor sobre el cultivo, y cuatro círculos de acercamiento muestran una hoja enferma, el mapa del lote, las mazorcas pegadas al tronco y el suelo con hojarasca. A un lado, un productor de espaldas revisa mapas y tendencias en una tableta. La capa de datos viene en la propia imagen, así que no lleva etiquetas propias (decisión del usuario). Sin texto, cifras ni logos. El dron se parece en la forma a un modelo comercial, aunque no lleva marca; si se regenera, se pide un dron agrícola de diseño genérico. En el menú se mantiene la foto de la cosecha de cacao.
+
 **Prueba disponible hoy:** capturas de captura georreferenciada de parcelas y de conteo por visión, sin cliente identificable.
 **Espacio de caso:** reservado (§2).
 **Enlace destacado:** Tecnología con drones → · **CTA:** Agenda tu diagnóstico
@@ -377,7 +379,7 @@ Bajo cubierta, el clima explica buena parte de lo que después aparece en el cul
 
 **Por qué nos entienden en este sector:** trabajamos con la unidad real del cultivo —nave, bloque, cama o estantería— no con promedios de finca.
 
-**Imagen:** collage de invernadero de rosas, cuarto de cultivo de hongos, invernadero de tomate, sensor de clima e hidroponía vertical (Pexels y Unsplash, licencias libres). En el menú, solo el invernadero de rosas.
+**Imagen [AJUSTADO 2026-12-28]:** collage de tres paneles generados con IA (Google Flow) desde texto, con las reglas del ADR 0008 (modificación del 2026-12-28): un invernadero de rosas de la Sabana, tomate con riego por goteo en bolsas de sustrato y un cuarto de hongos en estanterías. Rosas y tomate son los dos cultivos más extendidos bajo cubierta en Colombia, y los hongos representan la producción en estantería. Solo el panel de las rosas lleva la capa de visión de LATCON, con etiquetas en inglés (*Sensors*, *Ventilation*, *Crop bed*) y un aviso naranja, *Humidity · Early warning*, sobre un bloque, porque la humedad sin control es la que abre paso a los hongos. El tomate y los hongos van sin etiquetas (decisión del usuario). Sin cifras ni personas. En el menú se mantiene el invernadero de rosas.
 
 **Prueba disponible hoy:** capturas de monitoreo de invernadero, sin cliente identificable.
 
