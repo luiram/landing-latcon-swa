@@ -225,7 +225,7 @@ const AVICULTURA: PaginaSector = {
     cta: CTA_PRINCIPAL,
     imagen: {
       src: "/verticals/avicultura_collage.webp",
-      alt: "Pollitos al inicio del lote bajo la lámpara de calor, con bebederos y comederos; gallinas de postura comiendo de una tolva y una bandeja de huevos",
+      alt: "Galpón de engorde con ventiladores, sensores, línea de comederos y un pollo con su peso marcados por un sistema de visión, y un aviso temprano sobre los bebederos; pollitos bajo la criadora y gallinas de postura con la banda de huevos",
     },
   },
   dolor: {

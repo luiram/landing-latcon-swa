@@ -342,6 +342,8 @@ Rejilla con los cuatro sectores, cada uno con lo que se hace ahí y en qué esca
 
 **Por qué nos entienden en este sector:** partimos de los indicadores que el sector ya usa. No proponemos métricas nuevas antes de que las que existen estén bien medidas.
 
+**Imagen [AJUSTADO 2026-12-28]:** collage de tres paneles generados con IA (Google Flow) desde texto, con las reglas del ADR 0008 (modificación del 2026-12-28): un galpón de engorde, pollitos bajo la criadora y gallinas de postura con la banda de huevos. Encima va la capa de visión de LATCON, con etiquetas en inglés (*Ventilation*, *Sensors*, *Feeder line*, *Weight · On target*, *Brooder heater*, *Chicks*, *Laying hen*, *Egg belt*) y un aviso naranja, *Water intake · Early warning*, sobre los bebederos, porque el agua suele avisar primero de un problema de salud. Sin cifras ni personas. La caja del sensor se etiqueta *Sensors*, sin nombrar variables: la página nombra temperatura y humedad, y no ofrece medir amoníaco (decisión del usuario). En el menú se mantienen los pollitos.
+
 **Prueba disponible hoy:** ninguna específica del sector. Ver §9 sobre si esta página entra en el primer lanzamiento.
 
 ## `/sectores/agricultura-protegida` — [NUEVO]
