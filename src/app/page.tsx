@@ -1,30 +1,43 @@
 import type { Metadata } from "next";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { LayoutPagina } from "@/components/layout/LayoutPagina";
+import { BandaCTA } from "@/components/sections/BandaCTA";
+import { BandaImagen } from "@/components/sections/BandaImagen";
+import { FranjaLogos } from "@/components/sections/FranjaLogos";
+import { GridDeTarjetas } from "@/components/sections/GridDeTarjetas";
 import { Hero } from "@/components/sections/Hero";
-import { Audience } from "@/components/sections/Audience";
-import { FinalCta } from "@/components/sections/FinalCta";
-import { Solutions } from "@/components/sections/Solutions";
-import { Process } from "@/components/sections/Process";
-import { About } from "@/components/sections/About";
+import { Timeline } from "@/components/sections/Timeline";
+import { INICIO } from "@/config/sitio/inicio";
+import { PrefetchAgenda } from "@/features/booking/PrefetchAgenda";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/**
+ * Home (ADR 0008): hero con secuencia de imágenes, tecnologías, cuatro frentes de soluciones,
+ * una pausa visual, el método de trabajo y un cierre con los tres pasos de lo que pasa después.
+ * Fondos como Datatonic: oscuro → blanco → degradado → imagen → tinte → tarjeta naranja → footer oscuro.
+ */
 export default function Home() {
+  const { hero, tecnologias, soluciones, pausa, metodo, cierre } = INICIO;
+
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Audience />
-        <Solutions />
-        <Process />
-        <About />
-        <FinalCta />
-      </main>
-      <Footer />
-    </>
+    <LayoutPagina ruta="/">
+      <PrefetchAgenda />
+      <Hero variante="compact" {...hero} />
+      <FranjaLogos id="tecnologias" {...tecnologias} />
+      <GridDeTarjetas id="soluciones" variante="compact" disposicion="carrusel" fondo="degradado" {...soluciones} />
+      <BandaImagen {...pausa} />
+      <Timeline
+        id="metodo"
+        variante="full"
+        giro
+        fondo="acento"
+        encabezado={metodo.encabezado}
+        pasos={metodo.pasos}
+        etiquetaResultado={metodo.etiquetaResultado}
+      />
+      <BandaCTA {...cierre} />
+    </LayoutPagina>
   );
 }

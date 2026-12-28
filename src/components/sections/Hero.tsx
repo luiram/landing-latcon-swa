@@ -1,92 +1,219 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
-import { useEffect } from "react";
-import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
+import { cn } from "@/lib/cn";
 import { Reveal } from "@/components/motion/Reveal";
-import { useLandingContent } from "@/hooks/useLandingContent";
-import { prefetchSlots } from "@/features/booking/bookingApi";
+import { Boton } from "@/components/ui/Boton";
+import { Contenedor } from "@/components/ui/Contenedor";
+import { Enlace } from "@/components/ui/Enlace";
+import { Imagen, type DatosImagen } from "@/components/ui/Imagen";
+import { Texto } from "@/components/ui/Texto";
+import { Icono, type NombreIcono } from "@/components/ui/Icono";
+import { Ilustracion, type DatosIlustracion } from "@/components/ilustraciones/Ilustracion";
+import { TextoRico, type TextoEnriquecido } from "@/components/ui/TextoRico";
+import { Titulo } from "@/components/ui/Titulo";
+import type { EnlaceNav } from "@/lib/navegacion";
 
-export function Hero() {
-  const { content, site } = useLandingContent();
+type DatosHero = {
+  antetitulo?: string;
+  titulo: string;
+  bajada?: string;
+  cta?: EnlaceNav;
+  /** Micro-copy bajo el botón. */
+  nota?: string;
+  enlaceSecundario?: EnlaceNav;
+};
 
-  useEffect(() => {
-    prefetchSlots();
-  }, []);
-  const { chip, title, subtitle, ctaPrimary, ctaReassurance, secondaryCtaLabel, secondaryCtaHref } = content.hero;
+export type HeroProps =
+  | {
+      /**
+       * Home (ADR 0008): titular centrado sobre una secuencia de imágenes con corte y desenfoque,
+       * dos botones y, abajo, una franja de frases que se encienden al ritmo de las imágenes.
+       */
+      variante: "compact";
+      titulo: TextoEnriquecido;
+      bajada?: string;
+      cta: EnlaceNav;
+      ctaSecundario?: EnlaceNav;
+      /** Entre 1 y 4 imágenes; cada una dura 3 s en pantalla. */
+      imagenes: readonly DatosImagen[];
+      /** Franja inferior, una entrada por imagen. Cada una lleva a su frente (`#seguimiento-y-control`). */
+      pilares?: readonly EnlaceNav[];
+    }
+  | (DatosHero & {
+      /** Interiores: fondo claro, imagen opcional a la derecha. */
+      variante: "full";
+      imagen?: DatosImagen;
+      /** Soluciones y sectores (ADR 0008): el hero va en una tarjeta oscura redondeada. */
+      tarjeta?: boolean;
+      /** Con `tarjeta` y sin imagen: una ilustración animada a la derecha (servicios, 2026-12-27). */
+      ilustracion?: DatosIlustracion;
+      /** Con `tarjeta`, sin imagen ni ilustración: un ícono grande a la derecha. */
+      icono?: NombreIcono;
+    });
 
+export function Hero(props: HeroProps) {
+  return props.variante === "compact" ? <HeroCompact {...props} /> : <HeroFull {...props} />;
+}
+
+/** Duración de cada imagen en la secuencia; el ciclo de 12 s está en globals.css (hero-corte). */
+const PASO_S = 3;
+
+function HeroCompact({ titulo, bajada, cta, ctaSecundario, imagenes, pilares }: Extract<HeroProps, { variante: "compact" }>) {
   return (
-    <section className="relative scroll-mt-36 overflow-hidden border-b border-white/15 bg-[#101012] pb-20 pt-32 sm:pb-28 sm:pt-36 lg:pb-32 lg:pt-40">
-      {/* Imagen de fondo + velos neutros (negro / charcoal / humo); calidez solo al final derecho */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <Image
-          src="/hero-background.webp"
-          alt=""
-          fill
-          priority
-          className="object-cover object-[68%_center] brightness-[0.894] contrast-[0.848] saturate-[0.708] sm:object-[70%_center] lg:object-[84%_center]"
-          sizes="100vw"
-        />
-        {/* Velo base muy sutil, neutro */}
-        <div className="absolute inset-0 bg-black/[0.107]" />
-        {/* Ligera bruma neutra: unifica izquierda/derecha sin aplanar la foto */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_125%_85%_at_22%_48%,rgba(10,10,12,0.028)_0%,rgba(10,10,11,0.018)_45%,rgba(10,10,11,0.032)_100%)]" />
-        {/* Gradiente principal: izquierda intacta; más lectura hacia la derecha sin corte duro */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,8,10,0.87)_0%,rgba(10,10,12,0.79)_14%,rgba(12,12,15,0.66)_28%,rgba(14,14,18,0.46)_44%,rgba(12,12,14,0.26)_58%,rgba(11,11,13,0.21)_64%,rgba(9,9,11,0.168)_70%,rgba(8,8,10,0.138)_74%,rgba(7,7,9,0.114)_80%,rgba(6,6,8,0.09)_86%,rgba(5,5,7,0.068)_92%,rgba(6,6,7,0.056)_100%)]" />
-        {/* Refuerzo en zona de texto */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,7,9,0.405)_0%,rgba(10,10,12,0.235)_26%,rgba(14,14,16,0.11)_48%,rgba(10,10,12,0.034)_68%,transparent_87%)]" />
-        {/* Velo local del bloque de texto */}
-        <div className="absolute left-0 top-[10%] h-[66%] w-[min(62rem,72vw)] bg-[radial-gradient(ellipse_at_left,rgba(8,8,10,0.505)_0%,rgba(10,10,12,0.248)_46%,rgba(10,10,12,0.058)_74%,transparent_90%)] blur-[3px]" />
-        {/* Sin aclarado central: el copy manda; imagen como atmósfera */}
-        {/* Velo ancho al tercio derecho: transición suave, tono neutro (sin manchas duras) */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_54%,rgba(12,12,14,0.042)_71%,rgba(11,11,12,0.064)_86%,rgba(10,10,11,0.078)_100%)]" />
-        {/* Ventana / flare */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_118%_92%_at_97%_5%,rgba(17,15,14,0.14)_0%,rgba(12,11,11,0.056)_40%,transparent_64%)]" />
-        {/* Figura derecha + mapa / detalle del borde */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_64%_74%_at_84%_36%,rgba(11,10,10,0.1)_0%,rgba(10,9,9,0.038)_48%,transparent_78%)]" />
-        {/* Borde derecho */}
-        <div className="absolute inset-0 bg-[linear-gradient(270deg,rgba(10,10,11,0.07)_0%,rgba(9,9,10,0.028)_28%,transparent_54%)]" />
-        {/* Móvil / tablet */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/54 via-black/[0.22] to-black/46 lg:hidden" />
-        {/* Anclaje inferior: smoke suave */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[rgba(12,12,14,0.36)] via-transparent to-transparent to-42%" />
+    // data-header-claro: mientras se vea el hero, el menú va transparente con letra blanca (Header).
+    <section data-header-claro className="relative flex min-h-[40rem] flex-col overflow-hidden bg-bg-inverse pt-28 sm:min-h-[44rem] lg:h-[min(100svh,58rem)]">
+      <div className="pointer-events-none absolute -inset-[4%]" aria-hidden>
+        {imagenes.slice(0, 4).map((img, i) => (
+          <Image
+            key={img.src}
+            src={img.src}
+            alt=""
+            fill
+            priority={i === 0}
+            sizes="100vw"
+            className={cn("hero-corte object-cover", i === 0 && "motion-reduce:opacity-100")}
+            style={{ animationDelay: `${i * PASO_S}s` }}
+          />
+        ))}
       </div>
+      <div className="velo-centro pointer-events-none absolute inset-0" aria-hidden />
 
-      <Container className="relative z-10">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-14">
-          <Reveal className="lg:col-span-8 xl:col-span-9">
-            <div className="max-w-[34rem] sm:max-w-[38rem] lg:max-w-[46rem] xl:max-w-[52rem]">
-              <p
-                className="inline-flex max-w-full rounded-full border border-white/12 bg-white/[0.045] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white/90 backdrop-blur-[2px] sm:px-4 sm:text-xs sm:tracking-[0.11em]"
-                style={{ textShadow: "0 0 7px rgba(255,255,255,0.55), 0 0 20px rgba(255,255,255,0.22)" }}
+      <Contenedor className="relative z-10 flex flex-1 flex-col items-center justify-center pb-16 text-center sm:pb-20">
+        <Reveal className="flex flex-col items-center">
+          <Titulo nivel={1} rol="display-xl" tono="on-dark" className="max-w-[16ch] text-shadow-display">
+            <TextoRico texto={titulo} tono="on-dark" />
+          </Titulo>
+          {bajada ? (
+            <Texto rol="lead" tono="on-dark-muted" className="mt-6 max-w-[36rem] text-shadow-lead sm:mt-7">
+              {bajada}
+            </Texto>
+          ) : null}
+          <div className="mt-10 flex flex-wrap justify-center gap-3 sm:mt-11">
+            {ctaSecundario ? (
+              <Boton href={ctaSecundario.ruta} variante="inverso">
+                {ctaSecundario.etiqueta}
+              </Boton>
+            ) : null}
+            <Boton href={cta.ruta}>{cta.etiqueta}</Boton>
+          </div>
+        </Reveal>
+      </Contenedor>
+
+      {pilares && pilares.length > 0 ? (
+        <ul className="relative z-10 grid grid-cols-2 border-t border-on-dark/18 lg:grid-cols-4">
+          {pilares.map((pilar, i) => (
+            <li key={pilar.ruta} className="border-on-dark/12 odd:border-r lg:border-r lg:last:border-r-0">
+              <a
+                href={pilar.ruta}
+                className="hero-pilar block px-5 pb-5 pt-4 text-body-sm font-semibold text-text-on-dark transition-colors hover:bg-on-dark/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent sm:px-8"
+                style={{ animationDelay: `${i * PASO_S}s` }}
               >
-                {chip}
-              </p>
-              <h1 className="mt-8 max-w-[min(100%,28.5rem)] text-balance text-[2.62rem] font-semibold leading-[1.16] tracking-normal text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.38)] sm:mt-9 sm:max-w-[32.5rem] sm:text-[2.4rem] sm:leading-[1.14] lg:mt-10 lg:max-w-[44rem] lg:text-[2.9rem] lg:leading-[1.1] xl:max-w-[48rem] xl:text-[3.08rem] xl:leading-[1.08]">
-                {title}
-              </h1>
-              <p className="mt-10 max-w-[min(100%,31rem)] text-pretty text-[1.045rem] font-normal leading-[1.92] tracking-[0.009em] text-white/88 [text-shadow:0_1px_14px_rgba(0,0,0,0.24)] sm:mt-11 sm:max-w-[33.5rem] sm:text-[1.105rem] sm:leading-[1.93] lg:mt-12 lg:max-w-[40.5rem] lg:text-[1.12rem] lg:leading-[1.94] xl:max-w-[42.5rem]">
-                {subtitle}
-              </p>
-              <div className="mt-[3.35rem] sm:mt-[3.85rem]">
-                <Button href={site.bookingPath} variant="primary">
-                  {ctaPrimary}
-                </Button>
-                <p className="mt-3 max-w-md text-xs leading-relaxed text-white/72 sm:text-sm">{ctaReassurance}</p>
-                <Link
-                  href={secondaryCtaHref}
-                  className="mt-4 inline-flex text-sm font-semibold text-white/88 underline-offset-4 transition-colors hover:text-white hover:underline"
-                >
-                  {secondaryCtaLabel}
-                </Link>
-              </div>
+                <span className="hero-barra mb-3 block h-0.5 bg-accent" style={{ animationDelay: `${i * PASO_S}s` }} aria-hidden />
+                {pilar.etiqueta}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </section>
+  );
+}
+
+function HeroFull(props: Extract<HeroProps, { variante: "full" }>) {
+  if (props.tarjeta) return <HeroTarjeta {...props} />;
+  const { antetitulo, titulo, bajada, cta, nota, enlaceSecundario, imagen } = props;
+  return (
+    <section className="pb-section-sm sm:pb-section-md">
+      <Contenedor>
+        <div className={cn("grid items-center gap-10", imagen && "lg:grid-cols-2 lg:gap-14")}>
+          <Reveal>
+            <div className="max-w-prose-wide">
+              {antetitulo ? <Texto rol="eyebrow">{antetitulo}</Texto> : null}
+              <Titulo nivel={1} rol="display" className={antetitulo ? "mt-4" : undefined}>
+                {titulo}
+              </Titulo>
+              {bajada ? (
+                <Texto rol="lead" className="mt-6 max-w-prose">
+                  {bajada}
+                </Texto>
+              ) : null}
+              <Acciones cta={cta} nota={nota} enlaceSecundario={enlaceSecundario} className="mt-10" />
             </div>
           </Reveal>
-          <div className="hidden min-h-[min(52vh,400px)] lg:col-span-4 lg:block xl:col-span-3" aria-hidden />
+          {imagen ? (
+            <Reveal delay={0.08}>
+              <Imagen {...imagen} prioridad sizes="(max-width: 1024px) 100vw, 50vw" />
+            </Reveal>
+          ) : null}
         </div>
-      </Container>
+      </Contenedor>
     </section>
+  );
+}
+
+/** Hero de interiores en tarjeta oscura (F2D, ADR 0008): texto a la izquierda; imagen, ilustración o ícono a la derecha. */
+function HeroTarjeta({ antetitulo, titulo, bajada, cta, imagen, ilustracion, icono }: Extract<HeroProps, { variante: "full" }>) {
+  return (
+    <section className="px-3 pb-section-sm sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[90rem] rounded-panel bg-bg-inverse py-12 sm:py-16 lg:py-20">
+        <Contenedor>
+          <div className={cn("grid items-center gap-10", (imagen || ilustracion || icono) && "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14")}>
+            <Reveal>
+              {antetitulo ? <p className="text-body-sm font-semibold text-accent">{antetitulo}</p> : null}
+              <Titulo nivel={1} rol="display" tono="on-dark" className={antetitulo ? "mt-4" : undefined}>
+                {titulo}
+              </Titulo>
+              {bajada ? (
+                <Texto rol="lead" tono="on-dark-muted" className="mt-6 max-w-prose">
+                  {bajada}
+                </Texto>
+              ) : null}
+              {cta ? (
+                <Boton href={cta.ruta} className="mt-9">
+                  {cta.etiqueta}
+                </Boton>
+              ) : null}
+            </Reveal>
+            {imagen ? (
+              <Reveal delay={0.08}>
+                <Imagen {...imagen} prioridad sizes="(max-width: 1024px) 100vw, 40vw" />
+              </Reveal>
+            ) : ilustracion ? (
+              <Reveal delay={0.08}>
+                <Ilustracion {...ilustracion} />
+              </Reveal>
+            ) : icono ? (
+              <div className="hidden justify-center lg:flex" aria-hidden>
+                <span className="flex size-40 items-center justify-center rounded-panel border border-on-dark/18 bg-on-dark/8 ring-[1.75rem] ring-on-dark/3">
+                  <Icono nombre={icono} tono="oscuro" className="size-20 rounded-card [&>svg]:size-10" />
+                </span>
+              </div>
+            ) : null}
+          </div>
+        </Contenedor>
+      </div>
+    </section>
+  );
+}
+
+type AccionesProps = Pick<DatosHero, "cta" | "nota" | "enlaceSecundario"> & { oscuro?: boolean; className?: string };
+
+function Acciones({ cta, nota, enlaceSecundario, oscuro, className }: AccionesProps) {
+  if (!cta && !enlaceSecundario) return null;
+  return (
+    <div className={className}>
+      {cta ? <Boton href={cta.ruta}>{cta.etiqueta}</Boton> : null}
+      {nota ? (
+        <Texto rol="caption" tono={oscuro ? "on-dark" : "muted"} className={cn("mt-3 max-w-md", oscuro && "text-text-on-dark/72")}>
+          {nota}
+        </Texto>
+      ) : null}
+      {enlaceSecundario ? (
+        <div className="mt-4">
+          <Enlace href={enlaceSecundario.ruta} tono={oscuro ? "on-dark" : "accent"}>
+            {enlaceSecundario.etiqueta}
+          </Enlace>
+        </div>
+      ) : null}
+    </div>
   );
 }

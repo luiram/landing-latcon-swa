@@ -1,30 +1,18 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { Container } from "@/components/ui/Container";
-import { PrivacyPolicy } from "@/features/privacy/PrivacyPolicy";
+import { LayoutPagina } from "@/components/layout/LayoutPagina";
+import { Hero } from "@/components/sections/Hero";
+import { TextoConImagen } from "@/components/sections/TextoConImagen";
+import { PRIVACIDAD } from "@/config/sitio/legal";
+import { metadatosPagina } from "@/lib/metadatos";
 
-export const metadata = {
-  title: "Política de Privacidad — Latcon",
-  description: "Cómo Latcon recopila, usa y protege tus datos personales.",
-  alternates: { canonical: "/privacidad" },
-  openGraph: {
-    title: "Política de Privacidad — Latcon",
-    description: "Cómo Latcon recopila, usa y protege tus datos personales.",
-    url: "https://latconservices.com/privacidad",
-    type: "website",
-  },
-};
+export const metadata = metadatosPagina({ ...PRIVACIDAD.metadatos, ruta: PRIVACIDAD.ruta });
 
+/** /privacidad: aviso de privacidad y cookies; remite a /tratamiento-de-datos. */
 export default function PrivacidadPage() {
+  const { hero, bloques } = PRIVACIDAD;
   return (
-    <>
-      <Navbar />
-      <main className="min-h-screen scroll-mt-36 bg-[color-mix(in_srgb,var(--color-blue-mid-1)_12%,var(--color-bg-page))] pb-24 pt-28 sm:pt-32">
-        <Container>
-          <PrivacyPolicy />
-        </Container>
-      </main>
-      <Footer />
-    </>
+    <LayoutPagina ruta={PRIVACIDAD.ruta}>
+      <Hero variante="full" {...hero} />
+      <TextoConImagen variante="full" bloques={bloques} />
+    </LayoutPagina>
   );
 }

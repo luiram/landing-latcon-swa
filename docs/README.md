@@ -32,12 +32,25 @@
 
 ---
 
+## Sitio web (en construcción, rama `sitio-web`)
+
+| Documento | Contenido |
+|-----------|-----------|
+| [**recomendaciones-sitio.md**](./recomendaciones-sitio.md) | Arquitectura: mapa de 21 páginas, 3 familias, sistema de diseño en 3 capas |
+| [**contenido-sitio.md**](./contenido-sitio.md) | Copy de cada página y reglas de redacción de la escalera |
+| [**brief-drones.md**](./brief-drones.md) | Línea de drones |
+| [**buenas-practicas-desarrollo.md**](./buenas-practicas-desarrollo.md) | Procedimiento de desarrollo LATCON |
+| [**decisiones/**](./decisiones/) | ADR: por qué se decidió cada cosa |
+
+---
+
 ## Guías por tema
 
 ### Despliegue e infraestructura
 
 | Documento | Contenido |
 |-----------|-----------|
+| [**lanzamiento.md**](./lanzamiento.md) | Lanzamiento del sitio (paso 8b): orden migración → API → front, comprobaciones y vuelta atrás |
 | [**produccion.md**](./produccion.md) | Runbook: qué está en prod, checklist, logs, reinicios, pruebas E2E |
 | [**azure-swa.md**](./azure-swa.md) | Arquitectura Azure, variables de entorno, CORS, SQL, reglas de negocio |
 | [**cloudflare-latconservices.md**](./cloudflare-latconservices.md) | DNS, dominio propio, SSL, pendientes Cloudflare |

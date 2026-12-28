@@ -161,6 +161,37 @@ https://func-latcon-booking-prd-euemhuf7drh3emac.centralus-01.azurewebsites.net/
 
 ---
 
+## Retiro de comunicaciones comerciales
+
+Quien autorizó novedades, invitaciones y ofertas puede retirar esa autorización en cualquier momento, respondiendo un mensaje o escribiendo a contacto@latconservices.com (política de tratamiento de datos, `/tratamiento-de-datos`). Retirarla no afecta el seguimiento de su reunión ni su propuesta.
+
+1. **Al recibir la solicitud:** dejar de enviarle mensajes comerciales de inmediato y registrar el retiro en la base dentro de los 15 días hábiles que fija la política. Responderle confirmando el retiro.
+2. **Registrar el retiro** (Editor de consultas de `sqldb-latcon-booking`; cambiar el correo):
+
+   ```sql
+   UPDATE m SET m.marketing_revoked_at_utc = SYSUTCDATETIME()
+   FROM dbo.meeting_requests m
+   JOIN dbo.contacts c ON c.id = m.contact_id
+   WHERE c.email = N'correo@ejemplo.com'
+     AND m.marketing_consent_at_utc IS NOT NULL
+     AND m.marketing_revoked_at_utc IS NULL;
+   ```
+
+   Se conserva la fecha de la autorización: junto con la del retiro, es la constancia que pide la política.
+3. **Antes de cada envío comercial**, sacar la lista de quienes pueden recibirlo:
+
+   ```sql
+   SELECT DISTINCT c.full_name, c.email, c.phone_whatsapp
+   FROM dbo.contacts c
+   JOIN dbo.meeting_requests m ON m.contact_id = c.id
+   WHERE m.marketing_consent_at_utc IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM dbo.meeting_requests m2
+                     JOIN dbo.contacts c2 ON c2.id = m2.contact_id
+                     WHERE c2.email = c.email AND m2.marketing_revoked_at_utc IS NOT NULL);
+   ```
+
+4. Cada correo o mensaje comercial cierra con: "Si no quieres recibir más mensajes de LATCON, responde BAJA."
+
 ## Contactos y enlaces
 
 - Índice docs: [README.md](./README.md)

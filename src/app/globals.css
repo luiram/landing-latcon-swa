@@ -1,29 +1,203 @@
 @import "tailwindcss";
 
+/*
+ * Sistema de diseño LATCON · tokens
+ * Decisión: docs/decisiones/0002-tokens-extraidos-del-css.md
+ *
+ * Tres niveles, en este orden de dependencia:
+ *   1. Primitivos (:root, prefijo --c-*)  → los valores crudos extraídos del sitio publicado.
+ *      Ningún componente los usa directo. No generan utilidades de Tailwind.
+ *   2. Semánticos (@theme, --color-*)      → el rol del color. Es lo que usan los componentes.
+ *   3. Escalas (@theme)                    → tipografía, interlineado, tracking, anchos,
+ *      espaciado de sección, radios, sombras y movimiento.
+ *
+ * Regla: ningún hex, rgb() ni rgba() fuera de este archivo. Verificación: npm run check:tokens
+ */
+
+/* ── 1 · Primitivos ─────────────────────────────────────────────────────── */
+:root {
+  /* Neutros */
+  --c-white: #ffffff;
+  --c-sand-50: #fffdfa; /* blanco cálido de superficies translúcidas (navbar, banner) */
+  --c-sand-100: #f7f4f2; /* fondo cálido de página */
+  --c-gray-600: #65666c; /* texto secundario */
+  --c-gray-700: #4a4b50; /* texto principal */
+  --c-gray-900: #262626; /* texto del menú (el navbar usaba neutral-800 de Tailwind) */
+  --c-gray-shadow: #595a5d; /* solo sombras de reposo */
+  --c-ink-950: #101012; /* casi negro del hero */
+  --c-black: #000000; /* solo sombras y velos */
+
+  /* Azules grisáceos */
+  --c-blue-500: #567ba5;
+  --c-blue-600: #4b688c;
+
+  /* Naranjas: UI y marca son valores distintos a propósito (ADR 0002) */
+  --c-orange-500: #f58220; /* acento de interfaz: fondo de botones, bordes, foco (naranja corporativo, ADR 0002) */
+  --c-orange-700: #b05508; /* texto naranja sobre fondo claro: 5,1:1 con blanco, 4,6:1 con arena (ADR 0002) */
+  --c-orange-logo: #ff6a00; /* solo el logo; no usar en interfaz */
+  --c-charcoal-logo: #2b2f33; /* solo el logo; no usar en interfaz */
+
+  /* Movimiento (sin espacio de nombres en Tailwind) */
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-reveal: 520ms;
+}
+
+/* ── 2 y 3 · Semánticos y escalas ───────────────────────────────────────── */
 @theme {
-  --color-bg-page: #ffffff;
-  --color-bg-warm: #f7f4f2;
-  --color-bg-panel: #ffffff;
-  --color-bg-elevated: #f7f4f2;
-  --color-bg-deep: #f7f4f2;
+  /* Sin la paleta por defecto de Tailwind: solo existen los colores de este archivo (ADR 0002, punto 7) */
+  --color-*: initial;
 
-  --color-blue-mid-1: #567ba5;
-  --color-blue-mid-2: #4b688c;
-  --color-accent-deep: #4b688c;
+  /* Superficies */
+  --color-bg-page: var(--c-white);
+  --color-bg-warm: var(--c-sand-100);
+  --color-bg-panel: var(--c-white);
+  --color-bg-elevated: var(--c-sand-100);
+  --color-bg-inverse: var(--c-ink-950);
+  --color-bg-glass: var(--c-sand-50); /* se usa con opacidad: bg-bg-glass/70 */
+  --color-bg-tinted: color-mix(in srgb, var(--c-blue-500) 12%, var(--c-white)); /* páginas legales */
+  --color-bg-accent-soft: color-mix(in srgb, var(--c-orange-500) 9%, var(--c-white)); /* bandas del home (ADR 0008) */
 
-  --color-accent: #f58220;
+  /* Azules */
+  --color-blue-mid-1: var(--c-blue-500);
+  --color-blue-mid-2: var(--c-blue-600);
 
-  /* Un poco más oscuros para mejor legibilidad sobre fondos claros (AA en cuerpo pequeño). */
-  --color-text-primary: #4a4b50;
-  --color-text-muted: #65666c;
+  /* Acento */
+  --color-accent: var(--c-orange-500);
+  --color-on-accent: var(--c-white);
+  --color-accent-text: var(--c-orange-700); /* texto naranja: etiquetas, numerales, enlaces, errores */
 
-  --color-text-on-dark: #ffffff;
-  --color-text-on-dark-muted: rgba(255, 255, 255, 0.88);
+  /* Texto */
+  --color-text-primary: var(--c-gray-700);
+  --color-text-muted: var(--c-gray-600);
+  --color-text-strong: var(--c-gray-900); /* navegación */
+  --color-text-on-dark: var(--c-white);
+  --color-text-on-dark-muted: rgba(255, 255, 255, 0.88); /* --c-white al 88 % */
 
-  --color-border-subtle: rgba(74, 75, 80, 0.16);
-  /* Misma familia que apple.com: San Francisco vía sistema en Apple; Segoe UI en Windows. */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    "Noto Sans", sans-serif;
+  /* Bordes y velos */
+  --color-border-subtle: rgba(74, 75, 80, 0.16); /* --c-gray-700 al 16 % */
+  --color-overlay: var(--c-black); /* velos sobre imagen; se usa con opacidad */
+  --color-glass-edge: var(--c-white); /* borde luminoso del vidrio; se usa con opacidad */
+  --color-on-dark: var(--c-white); /* bordes y rellenos sobre fondo oscuro; se usa con opacidad */
+
+  /* Marca: solo para el logo */
+  --color-brand-orange: var(--c-orange-logo);
+  --color-brand-charcoal: var(--c-charcoal-logo);
+
+  /* Tipografía (ADR 0002, modificación 2026-11-13): Instrument Sans y, para una palabra del titular,
+     Libre Baskerville en cursiva. Las cargan layout.tsx con next/font y las sirve el propio sitio. */
+  --font-sans: var(--font-instrument), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-libre), Georgia, "Times New Roman", serif;
+
+  /* Escala tipográfica por rol. Consolida los ~40 tamaños en uso. */
+  --text-label: 0.6875rem; /* 11px · antetítulos en mayúscula, rótulos */
+  --text-caption: 0.75rem; /* 12px · micro-copy, notas */
+  --text-small: 0.8125rem; /* 13px · cuerpo de tarjeta compacta */
+  --text-body-sm: 0.875rem; /* 14px · cuerpo secundario */
+  --text-body: 0.9375rem; /* 15px · cuerpo de sección */
+  --text-body-lg: 1.125rem; /* 18px · bajada del hero, intro destacada */
+  --text-title-sm: 1.125rem; /* 18px · título de tarjeta */
+  --text-title: 1.5rem; /* 24px · título de bloque */
+  --text-heading-sm: 1.75rem; /* 28px · título de sección, móvil */
+  --text-heading: 2rem; /* 32px · título de sección */
+  --text-heading-lg: 2.25rem; /* 36px · título de sección destacado */
+  --text-display-sm: 2.625rem; /* 42px · titular del hero, móvil */
+  --text-display: 3rem; /* 48px · titular de páginas interiores */
+  --text-display-xl: 3.75rem; /* 60px · titular del home */
+
+  /* Interlineado por rol */
+  --leading-display: 1.1;
+  --leading-heading: 1.2;
+  --leading-title: 1.375;
+  --leading-body: 1.7;
+  --leading-body-loose: 1.92;
+
+  /* Tracking por rol */
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.02em;
+  --tracking-title: -0.015em;
+  --tracking-label: 0.12em;
+  --tracking-eyebrow: 0.14em;
+
+  /* Anchos de lectura y de página */
+  --container-prose-narrow: 34rem;
+  --container-prose: 38rem;
+  --container-prose-wide: 42rem;
+  --container-page: 75rem; /* 1200px, el Contenedor */
+
+  /* Espaciado vertical de sección: compacto (home) · normal · amplio (interiores) */
+  --spacing-section-sm: 5rem;
+  --spacing-section-md: 6rem;
+  --spacing-section-lg: 7rem;
+
+  /* Radios por rol */
+  --radius-control: 0.5rem; /* botones, campos */
+  --radius-card-sm: 0.75rem; /* tarjetas pequeñas */
+  --radius-card: 1rem; /* tarjetas y bloques con imagen */
+  --radius-panel: 1.75rem; /* bloques oscuros a casi todo el ancho: hero en tarjeta, bandas (ADR 0008) */
+  --radius-pill: 9999px; /* etiquetas, chips, navbar */
+
+  /* Elevación: consolida las 23 sombras sueltas.
+     Los colores con transparencia van como rgba literal, no como color-mix() ni rgb(from …):
+     Chrome los redondea distinto y la paridad visual se pierde (ADR 0002). Cada rgba
+     corresponde a un primitivo de arriba, indicado en el comentario del bloque. */
+  --shadow-card: 0 1px 3px rgba(89, 90, 93, 0.06);
+  --shadow-card-hover:
+    0 14px 44px -22px rgba(75, 104, 140, 0.2),
+    0 0 0 1px rgba(86, 123, 165, 0.08);
+  --shadow-card-accent: 0 1px 3px rgba(245, 130, 32, 0.07);
+  --shadow-card-accent-hover: 0 14px 44px -22px rgba(245, 130, 32, 0.12);
+  --shadow-control-inset: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --shadow-control-hover: 0 12px 36px -14px rgba(245, 130, 32, 0.42);
+  --shadow-control-outline: 0 0 0 1px rgba(86, 123, 165, 0.1);
+  --shadow-dialog:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    0 1px 2px rgba(255, 255, 255, 0.22),
+    0 20px 50px -16px rgba(0, 0, 0, 0.35);
+  --shadow-popover:
+    0 20px 50px -16px rgba(75, 104, 140, 0.22),
+    0 8px 24px -8px rgba(0, 0, 0, 0.08);
+  --shadow-glass:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    0 1px 2px rgba(255, 255, 255, 0.22),
+    0 4px 32px -6px rgba(0, 0, 0, 0.13),
+    0 1px 4px rgba(0, 0, 0, 0.05);
+  --shadow-glass-scrolled:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    0 1px 2px rgba(255, 255, 255, 0.24),
+    0 4px 30px -8px rgba(0, 0, 0, 0.08),
+    0 1px 5px rgba(0, 0, 0, 0.04);
+  --shadow-glass-sm:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.78),
+    0 1px 2px rgba(255, 255, 255, 0.16),
+    0 2px 14px -4px rgba(0, 0, 0, 0.065);
+
+  /* Sombras de texto sobre imagen oscura (hero) */
+  --text-shadow-glow: 0 0 7px rgba(255, 255, 255, 0.55), 0 0 20px rgba(255, 255, 255, 0.22);
+  --text-shadow-display: 0 2px 18px rgba(0, 0, 0, 0.38);
+  --text-shadow-lead: 0 1px 14px rgba(0, 0, 0, 0.24);
+
+  /* Carrusel 3D de tarjetas (home, servicios): la del centro apoyada sobre el piso; las laterales, atrás.
+     rgba(16, 16, 18, …) es --c-ink-950. */
+  --shadow-carrusel:
+    0 1px 2px rgba(16, 16, 18, 0.06),
+    0 12px 28px -14px rgba(16, 16, 18, 0.16),
+    0 40px 80px -40px rgba(16, 16, 18, 0.32);
+  --shadow-carrusel-lado: 0 18px 40px -24px rgba(16, 16, 18, 0.22);
+
+  /* Movimiento */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * Velo del hero del home (ADR 0008): oscurece la secuencia de imágenes hacia los bordes y abajo,
+ * para que el titular centrado y la franja inferior se lean sobre cualquier imagen.
+ */
+@utility velo-centro {
+  background-image:
+    linear-gradient(to top, rgba(10, 10, 14, 0.85) 0%, transparent 28%),
+    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(10, 10, 14, 0.5) 0%, rgba(10, 10, 14, 0.78) 100%);
 }
 
 html {
@@ -45,43 +219,435 @@ body {
   color: var(--color-text-primary);
 }
 
-@keyframes hero-line-dash {
+/*
+ * Hero del home (ADR 0008): secuencia de imágenes con corte, zoom y desenfoque de movimiento.
+ * Cuatro imágenes en un ciclo de 12 s; cada una entra a los 0, 3, 6 y 9 s (animation-delay en línea).
+ * Con "reducir movimiento" queda fija la primera imagen.
+ */
+@keyframes hero-corte {
   0% {
-    stroke-dashoffset: 140;
-    opacity: 0.35;
+    opacity: 0;
+    transform: scale(1.12) translateX(3%);
+    filter: blur(14px);
   }
-  50% {
-    opacity: 0.65;
+  6% {
+    opacity: 1;
+    transform: scale(1.08) translateX(1%);
+    filter: blur(0);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.02) translateX(-1%);
+    filter: blur(0);
+  }
+  31% {
+    opacity: 0;
+    transform: scale(1) translateX(-3%);
+    filter: blur(12px);
   }
   100% {
-    stroke-dashoffset: 0;
-    opacity: 0.5;
+    opacity: 0;
   }
 }
 
-.hero-line-path {
-  stroke-dasharray: 6 14;
-  stroke-dashoffset: 140;
-  animation: hero-line-dash 14s ease-in-out infinite alternate;
+@keyframes hero-pilar {
+  0%,
+  25% {
+    opacity: 1;
+  }
+  26%,
+  100% {
+    opacity: 0.6;
+  }
 }
 
-@keyframes hero-glow-pulse {
+@keyframes hero-barra {
+  0% {
+    transform: scaleX(0);
+  }
+  25% {
+    transform: scaleX(1);
+  }
+  26%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@utility hero-corte {
+  opacity: 0;
+  animation: hero-corte 12s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility hero-pilar {
+  animation: hero-pilar 12s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@utility hero-barra {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: hero-barra 12s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Logos de tecnologías: el SVG es la máscara y el color sale del token (bg-*). */
+@utility logo-mascara {
+  mask-image: var(--logo);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+/* Carrusel de logos (FranjaLogos, ADR 0008): la pista lleva la lista dos veces y se desplaza media pista. */
+@keyframes carrusel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility carrusel {
+  animation: carrusel 40s linear infinite;
+  &:hover {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Desvanece los bordes del carrusel para que los logos entren y salgan suavemente. */
+@utility borde-difuso {
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+
+/*
+ * Carrusel 3D de tarjetas (pieza Carrusel3D, ADR 0003 · 2026-12-27): la tarjeta activa al centro,
+ * sus vecinas giradas a los lados y el resto detrás. Las posiciones las marca data-pos en cada ítem.
+ * Con "reducir movimiento" no gira: las tarjetas quedan en grilla.
+ */
+.carrusel-3d {
+  --carrusel-ancho: min(20rem, 80vw);
+  --carrusel-dx: 62%;
+  --carrusel-giro: 42deg;
+  --carrusel-fondo: -150px;
+  --carrusel-curva: cubic-bezier(0.3, 0.8, 0.25, 1);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
+  touch-action: pan-y;
+}
+
+@media (min-width: 40rem) {
+  .carrusel-3d {
+    --carrusel-ancho: 30rem;
+    --carrusel-dx: 60%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .carrusel-3d {
+    --carrusel-ancho: 40rem;
+    --carrusel-dx: 64%;
+    --carrusel-giro: 40deg;
+    --carrusel-fondo: -220px;
+  }
+}
+
+/* Sombra en el piso bajo la tarjeta del centro. rgba(16, 16, 18, …) es --c-ink-950. */
+.carrusel-3d::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2.25rem;
+  width: calc(var(--carrusel-ancho) * 0.9);
+  height: 2.5rem;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(16, 16, 18, 0.16), transparent);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.carrusel-3d__item {
+  position: relative;
+  grid-area: 1 / 1;
+  width: var(--carrusel-ancho);
+  cursor: pointer;
+  backface-visibility: hidden;
+  transition:
+    transform 1.2s var(--carrusel-curva),
+    opacity 1.2s ease;
+}
+
+.carrusel-3d__item > * {
+  height: 100%;
+  transition: box-shadow 1.2s ease;
+}
+
+.carrusel-3d__item > * > * {
+  transition: opacity 1s ease;
+}
+
+/* Velo que oscurece apenas las laterales, hacia el lado que se aleja */
+.carrusel-3d__item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  background: linear-gradient(90deg, rgba(16, 16, 18, 0.1), rgba(16, 16, 18, 0.02));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+.carrusel-3d__item[data-pos="centro"] {
+  z-index: 3;
+  cursor: auto;
+}
+
+.carrusel-3d__item[data-pos="centro"] > * {
+  box-shadow: var(--shadow-carrusel);
+}
+
+.carrusel-3d__item[data-pos="derecha"] {
+  z-index: 2;
+  transform: translateX(var(--carrusel-dx)) translateZ(var(--carrusel-fondo)) rotateY(calc(var(--carrusel-giro) * -1));
+}
+
+.carrusel-3d__item[data-pos="izquierda"] {
+  z-index: 2;
+  transform: translateX(calc(var(--carrusel-dx) * -1)) translateZ(var(--carrusel-fondo)) rotateY(var(--carrusel-giro));
+}
+
+.carrusel-3d__item[data-pos="derecha"] > *,
+.carrusel-3d__item[data-pos="izquierda"] > * {
+  box-shadow: var(--shadow-carrusel-lado);
+}
+
+.carrusel-3d__item[data-pos="derecha"]::after {
+  opacity: 1;
+  background: linear-gradient(90deg, rgba(16, 16, 18, 0.03), rgba(16, 16, 18, 0.12));
+}
+
+.carrusel-3d__item[data-pos="izquierda"]::after {
+  opacity: 1;
+}
+
+.carrusel-3d__item[data-pos="fondo"] {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(calc(var(--carrusel-fondo) * 2.2));
+}
+
+.carrusel-3d__item:not([data-pos="centro"]) > * > * {
+  opacity: 0.55;
+}
+
+/* El enlace de una lateral no navega: el clic trae la tarjeta al centro */
+.carrusel-3d__item:not([data-pos="centro"]) a {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrusel-3d {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 1.5rem;
+    justify-items: stretch;
+    perspective: none;
+  }
+
+  .carrusel-3d::after {
+    display: none;
+  }
+
+  .carrusel-3d__item,
+  .carrusel-3d__item[data-pos] {
+    grid-area: auto;
+    width: auto;
+    cursor: auto;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .carrusel-3d__item[data-pos] > * {
+    box-shadow: var(--shadow-card);
+  }
+
+  .carrusel-3d__item[data-pos] > * > * {
+    opacity: 1;
+  }
+
+  .carrusel-3d__item[data-pos]::after {
+    opacity: 0;
+  }
+
+  .carrusel-3d__item a {
+    pointer-events: auto;
+  }
+}
+
+/*
+ * Gestos de los íconos de los servicios (IconoAnimado): cada uno se repite cuando su tarjeta llega
+ * al centro del carrusel y sigue con un vaivén leve. Fuera del carrusel el ícono queda quieto.
+ * El estado base es el dibujo completo, que es lo que se ve con "reducir movimiento".
+ */
+.icono-gesto * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gesto-tablero .dato {
+  fill: currentColor;
+  fill-opacity: 0;
+  stroke: none;
+}
+
+.gesto-verificacion .check,
+.gesto-tendencia .linea {
+  stroke-dasharray: 1;
+}
+
+.gesto-objetivo .centro {
+  fill: currentColor;
+}
+
+[data-pos="centro"] .gesto-tablero .cuadro {
+  animation: gesto-cuadro 0.5s var(--ease-out-soft) both;
+}
+
+[data-pos="centro"] .gesto-tablero .dato {
+  animation: gesto-dato 3.2s ease-in-out 0.7s infinite;
+}
+
+[data-pos="centro"] .gesto-verificacion .cuerpo {
+  animation: gesto-salta 0.5s var(--ease-out-soft);
+}
+
+[data-pos="centro"] .gesto-verificacion .check {
+  animation:
+    gesto-dibuja 0.45s ease-out 0.3s both,
+    gesto-redibuja 4s ease-in-out 1.5s infinite;
+}
+
+[data-pos="centro"] .gesto-tendencia .linea {
+  animation: gesto-dibuja 0.7s ease-out both;
+}
+
+[data-pos="centro"] .gesto-tendencia .flecha {
+  animation:
+    gesto-flecha 0.4s var(--ease-out-soft) 0.55s both,
+    gesto-empuja 2.6s ease-in-out 1.4s infinite;
+}
+
+[data-pos="centro"] .gesto-objetivo .anillo {
+  animation: gesto-anillo 0.55s var(--ease-out-soft) both;
+}
+
+[data-pos="centro"] .gesto-objetivo .centro {
+  animation:
+    gesto-anillo 0.55s var(--ease-out-soft) 0.28s both,
+    gesto-late 2.4s ease-in-out 1.2s infinite;
+}
+
+@keyframes gesto-cuadro {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes gesto-dato {
   0%,
   100% {
-    opacity: 0.45;
-    transform: scale(1);
+    fill-opacity: 0;
+  }
+  25%,
+  60% {
+    fill-opacity: 0.35;
+  }
+}
+
+@keyframes gesto-salta {
+  40% {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+}
+
+@keyframes gesto-dibuja {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes gesto-redibuja {
+  0%,
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+  78% {
+    stroke-dashoffset: 1;
+  }
+  92% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes gesto-flecha {
+  from {
+    opacity: 0;
+    transform: translate(-3px, 3px);
+  }
+}
+
+@keyframes gesto-empuja {
+  0%,
+  100% {
+    transform: none;
   }
   50% {
-    opacity: 0.72;
-    transform: scale(1.04);
+    transform: translate(1.2px, -1.2px);
   }
 }
 
-.hero-glow-orb {
-  animation: hero-glow-pulse 5.5s ease-in-out infinite;
+@keyframes gesto-anillo {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
 }
 
-.hero-glow-orb-delayed {
-  animation: hero-glow-pulse 6.5s ease-in-out infinite;
-  animation-delay: 1.2s;
+@keyframes gesto-late {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icono-gesto * {
+    animation: none !important;
+  }
 }

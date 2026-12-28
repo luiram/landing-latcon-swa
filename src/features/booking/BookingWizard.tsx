@@ -4,13 +4,15 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "@/context/LocaleProvider";
 import type { LocaleCode } from "@/lib/locales";
-import { Button } from "@/components/ui/Button";
+import { Boton } from "@/components/ui/Boton";
 import { BookingCalendar } from "@/features/booking/BookingCalendar";
 import { createAppointment, fetchSlots, type SlotsResponse } from "@/features/booking/bookingApi";
 import { formatDayCard, formatSlotFull, formatSlotLabel, formatSlotsLoadError, getBookingCopy } from "@/features/booking/bookingCopy";
 import { bogotaTodayIso, nextBookingDayIsos } from "@/features/booking/bookingCalendarUtils";
 import { getVisibleSlotsForSelectedDay } from "@/features/booking/bookingSlotDisplay";
 import { isPersonalEmailDomain } from "@/features/booking/emailDomains";
+import { AUTORIZACION_AGENDA } from "@/config/sitio/legal";
+import { evento, leerOrigen } from "@/lib/analitica";
 
 type FormState = {
   fullName: string;
@@ -79,19 +81,19 @@ function StepFooter({
       <div className="grid grid-cols-3 items-center gap-3">
         <div className="justify-self-start">
           {onBack ? (
-            <Button type="button" variant="secondary" disabled={backDisabled} onClick={onBack}>
+            <Boton type="button" variante="secundario" disabled={backDisabled} onClick={onBack}>
               {backLabel}
-            </Button>
+            </Boton>
           ) : null}
         </div>
-        <p className="justify-self-center text-center text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">
+        <p className="justify-self-center text-center text-xs font-semibold uppercase tracking-eyebrow text-text-muted">
           {stepLabel}
         </p>
         <div className="justify-self-end">
-          <Button type="button" variant="primary" disabled={nextDisabled} onClick={onNext}>
+          <Boton type="button" variante="primario" disabled={nextDisabled} onClick={onNext}>
             {nextLoading ? <Spinner className="h-4 w-4" /> : null}
             {nextLabel}
-          </Button>
+          </Boton>
         </div>
       </div>
       {hint ? <ContinueHint text={hint} /> : null}
@@ -101,7 +103,7 @@ function StepFooter({
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p className="mt-1.5 text-xs text-accent">{message}</p>;
+  return <p className="mt-1.5 text-xs text-accent-text">{message}</p>;
 }
 
 export function BookingWizard() {
@@ -120,6 +122,18 @@ export function BookingWizard() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successMeta, setSuccessMeta] = useState<{ emailUser: string; emailInternal: string } | null>(null);
   const idempotencyRef = useRef<string | null>(null);
+  const [consent, setConsent] = useState(false);
+  const [consentError, setConsentError] = useState(false);
+  const [marketing, setMarketing] = useState(false);
+
+  // Embudo de /agenda (paso 7b): cada paso alcanzado es un evento; el abandono es la caída entre pasos.
+  useEffect(() => {
+    if (step === 5) {
+      evento("generate_lead", { formulario: "agenda" });
+    } else {
+      evento("agenda_paso", { paso: step });
+    }
+  }, [step]);
 
   const allowedBookingDates = useMemo(
     () => new Set(nextBookingDayIsos(bogotaTodayIso(), 5)),
@@ -190,6 +204,7 @@ export function BookingWizard() {
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) {
       setFormError(t.errorValidation);
+      evento("form_error", { paso: 2, tipo: "validacion", campos: Object.keys(errors).join(",") });
       return false;
     }
     setFormError(null);
@@ -203,6 +218,7 @@ export function BookingWizard() {
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) {
       setFormError(t.errorValidation);
+      evento("form_error", { paso: 3, tipo: "validacion", campos: Object.keys(errors).join(",") });
       return false;
     }
     setFormError(null);
@@ -230,6 +246,11 @@ export function BookingWizard() {
 
   const confirmBooking = async () => {
     if (!selectedSlotStart || !idempotencyRef.current) return;
+    if (!consent) {
+      setConsentError(true);
+      evento("form_error", { paso: 4, tipo: "autorizacion" });
+      return;
+    }
     setSubmitting(true);
     setSubmitError(null);
     const body = {
@@ -251,6 +272,8 @@ export function BookingWizard() {
         comment: form.comment.trim() || null,
       },
       slotStartUtc: selectedSlotStart,
+      consent: { dataProcessing: true as const, policyVersion: AUTORIZACION_AGENDA.version, marketing },
+      origin: leerOrigen(),
     };
     const res = await createAppointment(body);
     setSubmitting(false);
@@ -259,6 +282,7 @@ export function BookingWizard() {
         typeof res.body === "object" && res.body !== null && "code" in res.body
           ? String((res.body as { code?: string }).code)
           : "";
+      evento("form_error", { paso: 4, tipo: code || `http_${res.status}` });
       if (res.status === 409 || code === "SLOT_TAKEN") {
         setSubmitError(t.errorSlotTaken);
         setStep(1);
@@ -300,7 +324,7 @@ export function BookingWizard() {
           <p className="text-sm text-text-muted">{t.step1Intro}</p>
           {slotsLoading ? (
             <div className="flex flex-col items-center gap-2 py-2 text-sm text-text-muted">
-              <Spinner className="h-6 w-6 text-accent" />
+              <Spinner className="h-6 w-6 text-accent-text" />
               <span>{t.loadingSlots}</span>
             </div>
           ) : null}
@@ -311,7 +335,7 @@ export function BookingWizard() {
                 type="button"
                 onClick={() => void loadSlots()}
                 disabled={slotsLoading}
-                className="rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-[transform,filter] hover:scale-[1.02] hover:brightness-95 disabled:opacity-60"
+                className="rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent shadow-sm transition-[transform,filter] hover:scale-[1.02] hover:brightness-95 disabled:opacity-60"
               >
                 {t.retrySlots}
               </button>
@@ -338,7 +362,7 @@ export function BookingWizard() {
                   <p className="mt-3 text-sm text-text-muted">{t.selectDayFirst}</p>
                 ) : (
                   <>
-                    <p className="mt-1 text-xs capitalize text-text-muted">
+                    <p className="mt-1 text-xs text-text-muted first-letter:uppercase">
                       {formatDayCard(selectedDate, locale as LocaleCode)}
                     </p>
                     <p className="mt-3 text-xs text-text-muted">{t.selectSlot}</p>
@@ -349,10 +373,13 @@ export function BookingWizard() {
                           <button
                             key={s.startUtc}
                             type="button"
-                            onClick={() => setSelectedSlotStart(s.startUtc)}
+                            onClick={() => {
+                              setSelectedSlotStart(s.startUtc);
+                              evento("slot_selected", { dia: selectedDate ?? undefined });
+                            }}
                             className={`rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
                               sel
-                                ? "border-accent bg-accent text-white shadow-sm"
+                                ? "border-accent bg-accent text-on-accent shadow-sm"
                                 : "border-border-subtle bg-bg-warm text-text-primary hover:border-accent/35"
                             }`}
                           >
@@ -441,7 +468,7 @@ export function BookingWizard() {
               />
             </label>
           </div>
-          {formError ? <p className="text-sm text-accent">{formError}</p> : null}
+          {formError ? <p className="text-sm text-accent-text">{formError}</p> : null}
           <StepFooter
             stepLabel={stepLabelText}
             hint={t.continueHint}
@@ -475,6 +502,7 @@ export function BookingWizard() {
             </label>
             <label className="block">
               <span className="text-sm font-medium text-text-primary">{t.fields.need} *</span>
+              <span className="mt-0.5 block text-xs text-text-muted">{t.fields.needHint}</span>
               <textarea
                 className={`${inputClass} min-h-[5rem] resize-y${fieldErrors.primaryNeed ? " border-accent focus:border-accent focus:ring-accent/20" : ""}`}
                 value={form.primaryNeed}
@@ -491,7 +519,7 @@ export function BookingWizard() {
               />
             </label>
           </div>
-          {formError ? <p className="text-sm text-accent">{formError}</p> : null}
+          {formError ? <p className="text-sm text-accent-text">{formError}</p> : null}
           <StepFooter
             stepLabel={stepLabelText}
             hint={t.continueHint}
@@ -528,7 +556,47 @@ export function BookingWizard() {
               {form.comment.trim() ? <li>{form.comment.trim()}</li> : null}
             </ul>
           </div>
-          {submitError ? <p className="text-sm text-accent">{submitError}</p> : null}
+          <div>
+            <label className="flex items-start gap-3 text-sm leading-relaxed text-text-muted">
+              <input
+                type="checkbox"
+                className="mt-1 h-4 w-4 shrink-0 accent-accent"
+                checked={consent}
+                onChange={(e) => {
+                  setConsent(e.target.checked);
+                  if (e.target.checked) setConsentError(false);
+                }}
+                aria-invalid={consentError}
+                aria-describedby={consentError ? "error-autorizacion" : undefined}
+              />
+              <span>
+                {t.consentBefore}
+                <Link
+                  href={AUTORIZACION_AGENDA.rutaPolitica}
+                  target="_blank"
+                  className="font-semibold text-blue-mid-2 underline-offset-4 hover:underline"
+                >
+                  {t.consentLink}
+                </Link>
+                {t.consentAfter} *
+              </span>
+            </label>
+            {consentError ? (
+              <p id="error-autorizacion" className="mt-2 text-sm text-accent-text">
+                {t.errorConsent}
+              </p>
+            ) : null}
+            <label className="mt-3 flex items-start gap-3 text-sm leading-relaxed text-text-muted">
+              <input
+                type="checkbox"
+                className="mt-1 h-4 w-4 shrink-0 accent-accent"
+                checked={marketing}
+                onChange={(e) => setMarketing(e.target.checked)}
+              />
+              <span>{t.marketingConsent}</span>
+            </label>
+          </div>
+          {submitError ? <p className="text-sm text-accent-text">{submitError}</p> : null}
           <StepFooter
             stepLabel={stepLabelText}
             onBack={() => setStep(3)}
@@ -536,7 +604,8 @@ export function BookingWizard() {
             backDisabled={submitting}
             onNext={() => void confirmBooking()}
             nextLabel={submitting ? t.submitting : t.confirm}
-            nextDisabled={submitting}
+            nextDisabled={submitting || !consent}
+            hint={consent ? undefined : t.errorConsent}
             nextLoading={submitting}
           />
         </div>
@@ -548,7 +617,7 @@ export function BookingWizard() {
           <p className="text-base font-medium text-text-primary">{t.successTitle}</p>
           <p className="text-sm leading-relaxed text-text-muted">{t.successBody}</p>
           {successMeta && (successMeta.emailUser !== "sent" || successMeta.emailInternal !== "sent") ? (
-            <p className="text-sm text-accent">{t.emailPartialWarning}</p>
+            <p className="text-sm text-accent-text">{t.emailPartialWarning}</p>
           ) : null}
           <Link href="/" className="inline-flex text-sm font-semibold text-blue-mid-2 underline-offset-4 hover:underline">
             {t.homeLink}

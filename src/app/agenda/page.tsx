@@ -1,30 +1,22 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { LayoutPagina } from "@/components/layout/LayoutPagina";
 import { BookingWizard } from "@/features/booking/BookingWizard";
-import { Container } from "@/components/ui/Container";
+import { Contenedor } from "@/components/ui/Contenedor";
+import { metadatosPagina } from "@/lib/metadatos";
+import { RUTAS } from "@/config/sitio/mapa";
 
-export const metadata = {
-  title: "Agendar conversación — Latcon",
-  description: "Reserva una reunión con Latcon.",
-  alternates: { canonical: "/agenda" },
-  openGraph: {
-    title: "Agendar conversación — Latcon",
-    description: "Reserva una reunión con Latcon.",
-    url: "https://latconservices.com/agenda",
-    type: "website",
-  },
-};
+export const metadata = metadatosPagina({
+  titulo: "Agenda tu diagnóstico gratuito",
+  descripcion:
+    "Elige fecha y hora para un diagnóstico de 30 minutos, sin compromiso: revisamos cómo fluye tu operación y te damos una recomendación concreta.",
+  ruta: RUTAS.agenda,
+});
 
 export default function AgendaPage() {
   return (
-    <>
-      <Navbar />
-      <main className="min-h-screen scroll-mt-36 bg-bg-page pb-24 pt-28 sm:pt-32">
-        <Container>
-          <BookingWizard />
-        </Container>
-      </main>
-      <Footer />
-    </>
+    <LayoutPagina ruta={RUTAS.agenda}>
+      <Contenedor>
+        <BookingWizard />
+      </Contenedor>
+    </LayoutPagina>
   );
 }

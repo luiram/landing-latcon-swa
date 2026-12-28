@@ -24,6 +24,8 @@ export type BookingCopy = {
     cityCountry: string;
     cityCountryOptional: string;
     need: string;
+    /** Aviso bajo los campos libres: no incluir datos sensibles (docs/consulta-legal.md). */
+    needHint: string;
     comment: string;
   };
   next: string;
@@ -44,6 +46,13 @@ export type BookingCopy = {
   personalEmailWarning: string;
   errorSlotTaken: string;
   errorRateLimited: string;
+  /** Casilla de autorización de tratamiento de datos: texto antes del enlace, enlace y texto después. */
+  consentBefore: string;
+  consentLink: string;
+  consentAfter: string;
+  errorConsent: string;
+  /** Casilla opcional de comunicaciones comerciales (sin marcar). */
+  marketingConsent: string;
   errorGeneric: string;
   errorApiNotConfigured: string;
   /** Navegador bloqueó la petición (CORS, red, API caída). */
@@ -91,6 +100,7 @@ const copy: Record<LocaleCode, BookingCopy> = {
       cityCountry: "Ciudad / país",
       cityCountryOptional: "Ciudad / país (opcional)",
       need: "Necesidad principal",
+      needHint: "No incluyas datos sensibles (salud, creencias, datos de menores) ni datos de otras personas.",
       comment: "Comentario (opcional)",
     },
     next: "Continuar",
@@ -114,12 +124,17 @@ const copy: Record<LocaleCode, BookingCopy> = {
       "Detectamos un correo personal. Si tienes uno corporativo, te recomendamos usarlo para un mejor seguimiento.",
     errorSlotTaken: "Ese horario acaba de ser tomado. Elige otro.",
     errorRateLimited: "Demasiados intentos en poco tiempo. Espera unos minutos e inténtalo de nuevo.",
+    consentBefore: "Autorizo a LATIN CONSULTING SERVICES SAS a tratar mis datos personales para coordinar esta reunión, hacer su seguimiento, preparar una propuesta y saber por qué canal llegué, incluida su transmisión a proveedores en Brasil y Estados Unidos, según la ",
+    consentLink: "Política de tratamiento de datos",
+    consentAfter: ".",
+    errorConsent: "Para agendar necesitamos tu autorización de tratamiento de datos.",
+    marketingConsent: "Opcional: también quiero recibir novedades, invitaciones a eventos y ofertas de LATCON por correo o WhatsApp. Puedo retirar esta autorización cuando quiera.",
     errorGeneric:
-      "Algo no salió como esperábamos, pero no te preocupes: tu solicitud es importante para nosotros. Intenta de nuevo en unos segundos; si el problema continúa, escríbenos por WhatsApp al +57 318 397 1073 y te ayudamos a agendar.",
+      "Algo no salió como esperábamos, pero no te preocupes: tu solicitud es importante para nosotros. Intenta de nuevo en unos segundos; si el problema continúa, escríbenos a contacto@latconservices.com o llámanos al +57 318 397 1073 y te ayudamos a agendar.",
     errorApiNotConfigured:
-      "Estamos preparando el calendario. En unos momentos debería estar disponible; si prefieres, escríbenos por WhatsApp al +57 318 397 1073 y te agendamos con gusto.",
+      "Estamos preparando el calendario. En unos momentos debería estar disponible; si prefieres, escríbenos a contacto@latconservices.com y te agendamos con gusto.",
     errorFetchFailed:
-      "En este momento no pudimos cargar los horarios disponibles. No te preocupes: no perdiste nada. Intenta de nuevo en un momento o escríbenos por WhatsApp al +57 318 397 1073 y te acompañamos para agendar tu diagnóstico.",
+      "En este momento no pudimos cargar los horarios disponibles. No te preocupes: no perdiste nada. Intenta de nuevo en un momento o escríbenos a contacto@latconservices.com y te acompañamos para agendar tu diagnóstico.",
     retrySlots: "Reintentar carga de horarios",
     homeLink: "Volver al inicio",
   },
@@ -161,6 +176,7 @@ const copy: Record<LocaleCode, BookingCopy> = {
       cityCountry: "City / country",
       cityCountryOptional: "City / country (optional)",
       need: "Main need",
+      needHint: "Please don’t include sensitive data (health, beliefs, data about minors) or other people’s data.",
       comment: "Comments (optional)",
     },
     next: "Continue",
@@ -183,6 +199,11 @@ const copy: Record<LocaleCode, BookingCopy> = {
       "We noticed a personal email address. If you have a company email, we recommend using it for better follow-up.",
     errorSlotTaken: "That time was just taken. Please pick another.",
     errorRateLimited: "Too many attempts in a short time. Please wait a few minutes and try again.",
+    consentBefore: "I authorize LATIN CONSULTING SERVICES SAS to process my personal data to schedule and follow up on this meeting, under the ",
+    consentLink: "Personal Data Processing Policy",
+    consentAfter: " (in Spanish).",
+    errorConsent: "We need your authorization to process your data before booking.",
+    marketingConsent: "Optional: I also want to receive news, event invitations and offers from LATCON by email or WhatsApp. I can withdraw this authorization at any time.",
     errorGeneric:
       "Something didn’t go as expected, but don’t worry — your request matters to us. Please try again in a few seconds; if it continues, WhatsApp us at +57 318 397 1073 and we’ll help you book.",
     errorApiNotConfigured:
@@ -230,6 +251,7 @@ const copy: Record<LocaleCode, BookingCopy> = {
       cityCountry: "Cidade / país",
       cityCountryOptional: "Cidade / país (opcional)",
       need: "Necessidade principal",
+      needHint: "Não inclua dados sensíveis (saúde, crenças, dados de menores) nem dados de outras pessoas.",
       comment: "Comentário (opcional)",
     },
     next: "Continuar",
@@ -252,6 +274,11 @@ const copy: Record<LocaleCode, BookingCopy> = {
       "Detectamos um e-mail pessoal. Se você tiver um e-mail corporativo, recomendamos usá-lo para um melhor acompanhamento.",
     errorSlotTaken: "Esse horário acabou de ser reservado. Escolha outro.",
     errorRateLimited: "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.",
+    consentBefore: "Autorizo a LATIN CONSULTING SERVICES SAS a tratar meus dados pessoais para agendar esta reunião e fazer seu acompanhamento, conforme a ",
+    consentLink: "Política de tratamento de dados",
+    consentAfter: " (em espanhol).",
+    errorConsent: "Para agendar, precisamos da sua autorização para o tratamento de dados.",
+    marketingConsent: "Opcional: também quero receber novidades, convites para eventos e ofertas da LATCON por e-mail ou WhatsApp. Posso retirar esta autorização quando quiser.",
     errorGeneric:
       "Algo não saiu como esperávamos, mas não se preocupe: sua solicitação é importante para nós. Tente de novo em alguns segundos; se continuar, fale conosco no WhatsApp +57 318 397 1073 e ajudamos a agendar.",
     errorApiNotConfigured:
@@ -299,6 +326,7 @@ const copy: Record<LocaleCode, BookingCopy> = {
       cityCountry: "Ville / pays",
       cityCountryOptional: "Ville / pays (facultatif)",
       need: "Besoin principal",
+      needHint: "N’incluez pas de données sensibles (santé, croyances, données de mineurs) ni de données d’autres personnes.",
       comment: "Commentaire (facultatif)",
     },
     next: "Continuer",
@@ -321,6 +349,11 @@ const copy: Record<LocaleCode, BookingCopy> = {
       "Nous avons détecté une adresse e-mail personnelle. Si vous avez une adresse professionnelle, nous vous recommandons de l'utiliser pour un meilleur suivi.",
     errorSlotTaken: "Ce créneau vient d’être pris. Choisissez-en un autre.",
     errorRateLimited: "Trop de tentatives en peu de temps. Patientez quelques minutes puis réessayez.",
+    consentBefore: "J'autorise LATIN CONSULTING SERVICES SAS à traiter mes données personnelles pour organiser cette réunion et en assurer le suivi, conformément à la ",
+    consentLink: "Politique de traitement des données",
+    consentAfter: " (en espagnol).",
+    errorConsent: "Nous avons besoin de votre autorisation de traitement des données pour réserver.",
+    marketingConsent: "Facultatif : je souhaite aussi recevoir des nouveautés, des invitations à des événements et des offres de LATCON par e-mail ou WhatsApp. Je peux retirer cette autorisation à tout moment.",
     errorGeneric:
       "Quelque chose n’a pas fonctionné comme prévu, mais ne vous inquiétez pas : votre demande compte pour nous. Réessayez dans quelques secondes ; si le problème continue, écrivez-nous sur WhatsApp au +57 318 397 1073 et nous vous aiderons à réserver.",
     errorApiNotConfigured:
