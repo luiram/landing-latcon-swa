@@ -24,3 +24,11 @@ El público sigue viendo la landing hasta el lanzamiento. El 2026-08-07 un despl
 
 ## Modificación · 2026-11-12 (paso 8b)
 Decisión de la dirección: `sitio-web` hace las veces de `main` hasta que el sitio completo esté aprobado. No se abre el pull request de vista previa: la revisión se hace en local con el build de producción (`npm run build` y `npm run preview:out`). El pull request se abre y se fusiona en un solo momento, después de esa aprobación y de publicar la migración `002` y la API (`docs/lanzamiento.md`).
+
+## Modificación · 2026-12-27 (después del lanzamiento)
+El sitio quedó publicado (pull request #1, merge `8b5f88a`) y la regla anterior se cumplió. Desde ahora:
+
+- Se sigue trabajando en `sitio-web`. Cada cambio aprobado se publica con un pull request `sitio-web` → `main`.
+- Antes de fusionar, se espera en verde la copia de prueba que el workflow publica para el pull request: es la única comprobación que valida `staticwebapp.config.json` contra Azure (el build local no la hace). El 2026-12-27 detectó un `globalHeaders` mal formado antes de llegar a producción.
+- La revisión local con `npm run build` y `npm run preview:out` sigue antes de abrir el pull request.
+- Los arreglos urgentes también pasan por un pull request desde `sitio-web`; ya no se hacen directo en `main`.

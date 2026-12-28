@@ -79,28 +79,31 @@ La API publicada hoy no lee estas columnas, así que la agenda sigue funcionando
 
 ## 4 · Front
 
-1. Abrir el pull request `sitio-web` → `main` y fusionarlo. GitHub Actions compila y publica `out/`.
+1. Abrir el pull request `sitio-web` → `main` y fusionarlo. GitHub Actions compila y publica `out/`. La copia de prueba que el workflow publica para el PR valida `staticwebapp.config.json`: esperarla en verde antes de fusionar.
 2. Esperar el workflow en verde.
 3. **Purgar la caché de Cloudflare** (Caching → Configuration → Purge Everything). El sitio pasa por el proxy de Cloudflare y podría servir HTML de la landing.
 4. **Comprobar en `https://latconservices.com`:**
-   - [ ] El home nuevo carga, y también con `www` (redirección 301). `/sectores/salud` carga y está en el menú.
-   - [ ] `/sitemap.xml` lista todas las páginas publicadas (15 con salud, 2026-12-26); `/robots.txt` apunta a él.
-   - [ ] `/no-existe` responde 404 con la página propia, no con el home.
-   - [ ] Compartir una URL en WhatsApp o LinkedIn muestra la imagen OG.
-   - [ ] Cabeceras `X-Content-Type-Options` y `Referrer-Policy` presentes (F12 → Red).
-   - [ ] `/agenda`: los horarios cargan, sin error de CORS en la consola.
-   - [ ] Reserva de prueba **con** la casilla de comunicaciones y una URL con UTM (`/?utm_source=prueba&utm_medium=manual&utm_campaign=lanzamiento`). En la base: `data_consent_at_utc`, `data_policy_version = 2026-11-10`, `marketing_consent_at_utc`, `utm_*` y `landing_path` con valor.
-   - [ ] Segunda reserva **sin** la casilla de comunicaciones: `marketing_consent_at_utc` en NULL.
-   - [ ] El correo interno dice si se autorizaron las comunicaciones.
-   - [ ] GA4 → Tiempo real: tras aceptar cookies aparecen `page_view`, `cta_click` y `generate_lead`; tras rechazarlas no aparece nada.
-5. Borrar o anotar las reservas de prueba.
+   - [x] El home nuevo carga, y también con `www` (redirección 301). `/sectores/salud` carga y está en el menú.
+   - [x] `/sitemap.xml` lista las 15 páginas publicadas; `/robots.txt` responde.
+   - [x] `/no-existe` responde 404 con la página propia, no con el home.
+   - [x] La imagen OG (`/og-image.jpg`) responde 200. Falta verla al compartir un enlace en WhatsApp o LinkedIn.
+   - [x] Cabeceras `X-Content-Type-Options` y `Referrer-Policy` presentes.
+   - [x] `/agenda`: los horarios cargan; la API responde con `Access-Control-Allow-Origin: https://latconservices.com`.
+   - [x] Reservas de prueba con la casilla de comunicaciones y la URL con UTM: `data_consent_at_utc`, `marketing_consent_at_utc`, `utm_source = prueba`, `utm_campaign = lanzamiento` y `landing_path` con valor. El origen se conserva durante toda la visita, así que una segunda reserva en la misma pestaña repite la UTM.
+   - [x] Reserva **sin** la casilla: `marketing_consent_at_utc` en NULL (la del paso 3).
+   - [x] El correo interno dice "Autorizó" o "No autorizó".
+   - [x] GA4 → Tiempo real: `page_view`, `generate_lead`, `agenda_paso` y `slot_selected` tras aceptar cookies.
+5. ✅ Las reservas de prueba quedaron marcadas (`prueba` / `cancelled`) y sus horarios, libres.
+
+✅ **Publicado el 2026-12-27:** PR #1 fusionado (`8b5f88a`). La primera copia de prueba falló porque `globalHeaders` iba agrupado bajo `"/*"` y Azure no lo acepta; se corrigió en `e8363c3`. Caché de Cloudflare purgada.
 
 **Para volver atrás:** revertir el merge en `main` (`git revert -m 1 <merge>`) y dejar que CI publique. La API nueva sirve al front de la landing sin cambios. No usar `swa deploy` ni `publish-swa` (ADR 0005).
 
 ## 5 · Después del lanzamiento
 
-- [ ] **Search Console:** volver a enviar `https://latconservices.com/sitemap.xml` y pedir la indexación del home y de las páginas de frente y de sector.
-- [ ] **GA4** ([utm.md](utm.md)): retención de datos a 14 meses; dimensiones personalizadas `pagina`, `ubicacion`, `paso`, `tipo` y `porcentaje`; `generate_lead` como evento clave.
+- [x] **Search Console** (2026-12-27): sitemap enviado y leído (15 páginas); indexación pedida para el home, los cuatro servicios, drones y los cinco sectores.
+- [x] **GA4** ([utm.md](utm.md)) (2026-12-27): conservación de datos de eventos y de usuario en 14 meses; dimensiones personalizadas `pagina`, `ubicacion`, `paso`, `tipo` y `porcentaje` (ámbito evento).
+- [ ] **GA4:** marcar `generate_lead` como evento clave (estrella en *Administrar → Eventos*). GA4 tarda hasta 24 horas en listar un evento nuevo.
 - [ ] Mirar Application Insights → Fallas durante la primera semana (la alerta `alert-latcon-failed-requests` ya avisa al correo).
 - [ ] Actualizar "Estado actual" de `CLAUDE.md` y cerrar el paso 8b.
 
