@@ -3,8 +3,9 @@
   1. Prueba de la autorización de tratamiento de datos (Ley 1581 de 2012; Decreto 1377 de 2013, art. 7):
      fecha y hora del servidor en que se recibió la autorización y versión de la política aceptada.
   1b. Autorización opcional de comunicaciones comerciales (casilla aparte, sin marcar; paso 8a, ADR 0007):
-     fecha y hora del servidor en que se recibió. NULL = no autorizó. Si la persona la retira, se deja en NULL
-     y se anota la fecha del retiro en marketing_revoked_at_utc.
+     fecha y hora del servidor en que se recibió. NULL = no autorizó. Si la persona la retira, se conserva esa fecha
+     y se anota la del retiro en marketing_revoked_at_utc: juntas son la constancia que pide la política
+     (procedimiento en docs/produccion.md, "Retiro de comunicaciones comerciales").
   2. Origen de la reserva (UTM, página de entrada y referente). Se llena desde el paso 7b.
   Columnas nulas: las reservas anteriores y las del formulario publicado hoy (sin casilla) quedan en NULL.
   Idempotente: se puede ejecutar más de una vez. No borra datos.

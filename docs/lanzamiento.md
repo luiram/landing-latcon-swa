@@ -61,15 +61,19 @@ Referencias: [produccion.md](produccion.md) (operación diaria), [github-ci.md](
 
 La API publicada hoy no lee estas columnas, así que la agenda sigue funcionando igual.
 
+✅ **Hecho el 2026-12-27:** migración ejecutada desde el Editor de consultas del portal; la comprobación devuelve las 11 columnas. Para conectarse se agregó al firewall del servidor la IP del equipo de trabajo.
+
 ## 3 · API
 
 1. `az login` con la cuenta que tiene acceso a `rg-latcon-prd`.
 2. `.\scripts\deploy\publish-functions.ps1 -FunctionAppName func-latcon-booking-prd`
 3. **Comprobar**, todavía con el front de `landing-v1`:
-   - [ ] `GET …/api/slots?locale=es` devuelve JSON con `days`.
-   - [ ] Una reserva de prueba desde `latconservices.com/agenda` se guarda; las columnas nuevas quedan en NULL, porque ese formulario no las envía.
-   - [ ] Llegan los dos correos (usuario e interno).
-4. Borrar la reserva de prueba o anotarla para que no cuente como prospecto.
+   - [x] `GET …/api/slots?locale=es` devuelve JSON con `days`.
+   - [x] Una reserva de prueba se guarda. Se hizo desde el `/agenda` nuevo (`localhost:3000`) contra la API de producción, así que prueba juntos el formulario y la API nuevos: `data_consent_at_utc` y `data_policy_version` con valor, `marketing_consent_at_utc` en NULL (sin la casilla opcional).
+   - [x] Llegan los dos correos (usuario e interno); el interno dice "No autorizó" en comunicaciones comerciales.
+4. ✅ La reserva de prueba quedó marcada: la cita en `cancelled` (el horario vuelve a estar libre) y la solicitud en `prueba`.
+
+✅ **Hecho el 2026-12-27** con `publish-functions.ps1` sobre la misma Function App (sin recursos nuevos). Core Tools está instalado con Node 20 (`nvm`); con Node 24 activo, se antepone su carpeta `bin` al `PATH` antes de correr el script.
 
 **Para volver atrás:** redesplegar la versión anterior de `api/` desde la etiqueta `landing-v1` (`git worktree add ../api-v1 landing-v1` y publicar desde esa carpeta). Las columnas nuevas no estorban a la API anterior.
 
@@ -103,5 +107,8 @@ La API publicada hoy no lee estas columnas, así que la agenda sigue funcionando
 **Quedan para después del lanzamiento:**
 
 - Volver obligatoria la autorización en la API, cuando ya no quede en circulación el formulario sin casilla (ADR 0006).
-- Traducción a EN, PT y FR (ADR 0004).
+- Traducción a EN, PT y FR (ADR 0004). El sitio sale en español y sin selector de idioma (decisión confirmada por el usuario el 2026-12-27); el selector vuelve cuando las 15 páginas estén traducidas.
+- Pasar la API de Node 22 a Node 24 (`WEBSITE_NODE_DEFAULT_VERSION`) antes del 30-04-2027, cuando Azure deja de dar soporte a Node 22; volver a publicar y probar una reserva.
+- Revisar la advertencia "problemas de escalabilidad horizontal" de la Function App (apareció al publicar el 2026-12-27). Con el tráfico de la agenda basta una instancia; no se toca en medio del lanzamiento.
+- Quitar del firewall de `sql-latcon-prd-2026` la regla de la IP del equipo de trabajo si ya no se usa el Editor de consultas.
 - Material propio: capturas de sectores, fotos de drones.
