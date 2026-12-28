@@ -1,6 +1,7 @@
 import { cn } from "@/lib/cn";
 import { Reveal } from "@/components/motion/Reveal";
 import { Encabezado, type DatosEncabezado } from "@/components/piezas/Encabezado";
+import { Carrusel3D } from "@/components/piezas/Carrusel3D";
 import { Tarjeta, type DatosTarjeta, type DensidadTarjeta } from "@/components/piezas/Tarjeta";
 import { Boton } from "@/components/ui/Boton";
 import { Enlace } from "@/components/ui/Enlace";
@@ -17,6 +18,11 @@ type GridDeTarjetasProps = {
   cta?: EnlaceNav;
   /** Enlace de texto bajo la grilla, alineado a la izquierda. */
   enlace?: EnlaceNav;
+  /**
+   * `grilla` (por defecto) o `carrusel`: carrusel 3D que gira solo, con tarjetas `lateral`
+   * numeradas por orden (home, ADR 0003 · 2026-12-27). En `carrusel` no aplican `columnas` ni `densidad`.
+   */
+  disposicion?: "grilla" | "carrusel";
   variante?: Variante;
   fondo?: Fondo;
   id?: string;
@@ -37,6 +43,7 @@ export function GridDeTarjetas({
   densidad,
   cta,
   enlace,
+  disposicion = "grilla",
   variante = "compact",
   fondo,
   id,
@@ -45,20 +52,36 @@ export function GridDeTarjetas({
   const densidadFinal = densidad ?? (variante === "compact" ? "compacta" : "normal");
 
   return (
-    <Seccion id={id} variante={variante} fondo={fondo}>
+    <Seccion id={id} variante={variante} fondo={fondo} className={disposicion === "carrusel" ? "overflow-x-clip" : undefined}>
       {encabezado ? (
         <Reveal>
           <Encabezado {...encabezado} rol={variante === "compact" ? "heading" : "heading-lg"} />
         </Reveal>
       ) : null}
 
-      <div className={cn("grid gap-5 sm:gap-6", COLUMNAS[columnas], encabezado && "mt-14 sm:mt-16")}>
-        {tarjetas.map((tarjeta, i) => (
-          <Reveal key={tarjeta.titulo} delay={0.08 + i * 0.05} y={14}>
-            <Tarjeta {...tarjeta} densidad={densidadFinal} nivel={encabezado ? 3 : 2} />
-          </Reveal>
-        ))}
-      </div>
+      {disposicion === "carrusel" ? (
+        <Reveal delay={0.08} y={14} className={cn("pb-10", encabezado && "mt-12 sm:mt-14")}>
+          <Carrusel3D>
+            {tarjetas.map((tarjeta, i) => (
+              <Tarjeta
+                key={tarjeta.titulo}
+                {...tarjeta}
+                disposicion="lateral"
+                numeral={String(i + 1).padStart(2, "0")}
+                nivel={encabezado ? 3 : 2}
+              />
+            ))}
+          </Carrusel3D>
+        </Reveal>
+      ) : (
+        <div className={cn("grid gap-5 sm:gap-6", COLUMNAS[columnas], encabezado && "mt-14 sm:mt-16")}>
+          {tarjetas.map((tarjeta, i) => (
+            <Reveal key={tarjeta.titulo} delay={0.08 + i * 0.05} y={14}>
+              <Tarjeta {...tarjeta} densidad={densidadFinal} nivel={encabezado ? 3 : 2} />
+            </Reveal>
+          ))}
+        </div>
+      )}
 
       {enlace ? (
         <Reveal delay={0.1} className="mt-10">

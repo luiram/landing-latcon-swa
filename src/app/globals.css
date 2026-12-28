@@ -178,6 +178,14 @@
   --text-shadow-display: 0 2px 18px rgba(0, 0, 0, 0.38);
   --text-shadow-lead: 0 1px 14px rgba(0, 0, 0, 0.24);
 
+  /* Carrusel 3D de tarjetas (home, servicios): la del centro apoyada sobre el piso; las laterales, atrás.
+     rgba(16, 16, 18, …) es --c-ink-950. */
+  --shadow-carrusel:
+    0 1px 2px rgba(16, 16, 18, 0.06),
+    0 12px 28px -14px rgba(16, 16, 18, 0.16),
+    0 40px 80px -40px rgba(16, 16, 18, 0.32);
+  --shadow-carrusel-lado: 0 18px 40px -24px rgba(16, 16, 18, 0.22);
+
   /* Movimiento */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -319,4 +327,327 @@ body {
 /* Desvanece los bordes del carrusel para que los logos entren y salgan suavemente. */
 @utility borde-difuso {
   mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+
+/*
+ * Carrusel 3D de tarjetas (pieza Carrusel3D, ADR 0003 · 2026-12-27): la tarjeta activa al centro,
+ * sus vecinas giradas a los lados y el resto detrás. Las posiciones las marca data-pos en cada ítem.
+ * Con "reducir movimiento" no gira: las tarjetas quedan en grilla.
+ */
+.carrusel-3d {
+  --carrusel-ancho: min(20rem, 80vw);
+  --carrusel-dx: 62%;
+  --carrusel-giro: 42deg;
+  --carrusel-fondo: -150px;
+  --carrusel-curva: cubic-bezier(0.3, 0.8, 0.25, 1);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
+  touch-action: pan-y;
+}
+
+@media (min-width: 40rem) {
+  .carrusel-3d {
+    --carrusel-ancho: 30rem;
+    --carrusel-dx: 60%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .carrusel-3d {
+    --carrusel-ancho: 40rem;
+    --carrusel-dx: 64%;
+    --carrusel-giro: 40deg;
+    --carrusel-fondo: -220px;
+  }
+}
+
+/* Sombra en el piso bajo la tarjeta del centro. rgba(16, 16, 18, …) es --c-ink-950. */
+.carrusel-3d::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2.25rem;
+  width: calc(var(--carrusel-ancho) * 0.9);
+  height: 2.5rem;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(16, 16, 18, 0.16), transparent);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.carrusel-3d__item {
+  position: relative;
+  grid-area: 1 / 1;
+  width: var(--carrusel-ancho);
+  cursor: pointer;
+  backface-visibility: hidden;
+  transition:
+    transform 1.2s var(--carrusel-curva),
+    opacity 1.2s ease;
+}
+
+.carrusel-3d__item > * {
+  height: 100%;
+  transition: box-shadow 1.2s ease;
+}
+
+.carrusel-3d__item > * > * {
+  transition: opacity 1s ease;
+}
+
+/* Velo que oscurece apenas las laterales, hacia el lado que se aleja */
+.carrusel-3d__item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  background: linear-gradient(90deg, rgba(16, 16, 18, 0.1), rgba(16, 16, 18, 0.02));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+.carrusel-3d__item[data-pos="centro"] {
+  z-index: 3;
+  cursor: auto;
+}
+
+.carrusel-3d__item[data-pos="centro"] > * {
+  box-shadow: var(--shadow-carrusel);
+}
+
+.carrusel-3d__item[data-pos="derecha"] {
+  z-index: 2;
+  transform: translateX(var(--carrusel-dx)) translateZ(var(--carrusel-fondo)) rotateY(calc(var(--carrusel-giro) * -1));
+}
+
+.carrusel-3d__item[data-pos="izquierda"] {
+  z-index: 2;
+  transform: translateX(calc(var(--carrusel-dx) * -1)) translateZ(var(--carrusel-fondo)) rotateY(var(--carrusel-giro));
+}
+
+.carrusel-3d__item[data-pos="derecha"] > *,
+.carrusel-3d__item[data-pos="izquierda"] > * {
+  box-shadow: var(--shadow-carrusel-lado);
+}
+
+.carrusel-3d__item[data-pos="derecha"]::after {
+  opacity: 1;
+  background: linear-gradient(90deg, rgba(16, 16, 18, 0.03), rgba(16, 16, 18, 0.12));
+}
+
+.carrusel-3d__item[data-pos="izquierda"]::after {
+  opacity: 1;
+}
+
+.carrusel-3d__item[data-pos="fondo"] {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(calc(var(--carrusel-fondo) * 2.2));
+}
+
+.carrusel-3d__item:not([data-pos="centro"]) > * > * {
+  opacity: 0.55;
+}
+
+/* El enlace de una lateral no navega: el clic trae la tarjeta al centro */
+.carrusel-3d__item:not([data-pos="centro"]) a {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrusel-3d {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 1.5rem;
+    justify-items: stretch;
+    perspective: none;
+  }
+
+  .carrusel-3d::after {
+    display: none;
+  }
+
+  .carrusel-3d__item,
+  .carrusel-3d__item[data-pos] {
+    grid-area: auto;
+    width: auto;
+    cursor: auto;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .carrusel-3d__item[data-pos] > * {
+    box-shadow: var(--shadow-card);
+  }
+
+  .carrusel-3d__item[data-pos] > * > * {
+    opacity: 1;
+  }
+
+  .carrusel-3d__item[data-pos]::after {
+    opacity: 0;
+  }
+
+  .carrusel-3d__item a {
+    pointer-events: auto;
+  }
+}
+
+/*
+ * Gestos de los íconos de los servicios (IconoAnimado): cada uno se repite cuando su tarjeta llega
+ * al centro del carrusel y sigue con un vaivén leve. Fuera del carrusel el ícono queda quieto.
+ * El estado base es el dibujo completo, que es lo que se ve con "reducir movimiento".
+ */
+.icono-gesto * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gesto-tablero .dato {
+  fill: currentColor;
+  fill-opacity: 0;
+  stroke: none;
+}
+
+.gesto-verificacion .check,
+.gesto-tendencia .linea {
+  stroke-dasharray: 1;
+}
+
+.gesto-objetivo .centro {
+  fill: currentColor;
+}
+
+[data-pos="centro"] .gesto-tablero .cuadro {
+  animation: gesto-cuadro 0.5s var(--ease-out-soft) both;
+}
+
+[data-pos="centro"] .gesto-tablero .dato {
+  animation: gesto-dato 3.2s ease-in-out 0.7s infinite;
+}
+
+[data-pos="centro"] .gesto-verificacion .cuerpo {
+  animation: gesto-salta 0.5s var(--ease-out-soft);
+}
+
+[data-pos="centro"] .gesto-verificacion .check {
+  animation:
+    gesto-dibuja 0.45s ease-out 0.3s both,
+    gesto-redibuja 4s ease-in-out 1.5s infinite;
+}
+
+[data-pos="centro"] .gesto-tendencia .linea {
+  animation: gesto-dibuja 0.7s ease-out both;
+}
+
+[data-pos="centro"] .gesto-tendencia .flecha {
+  animation:
+    gesto-flecha 0.4s var(--ease-out-soft) 0.55s both,
+    gesto-empuja 2.6s ease-in-out 1.4s infinite;
+}
+
+[data-pos="centro"] .gesto-objetivo .anillo {
+  animation: gesto-anillo 0.55s var(--ease-out-soft) both;
+}
+
+[data-pos="centro"] .gesto-objetivo .centro {
+  animation:
+    gesto-anillo 0.55s var(--ease-out-soft) 0.28s both,
+    gesto-late 2.4s ease-in-out 1.2s infinite;
+}
+
+@keyframes gesto-cuadro {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes gesto-dato {
+  0%,
+  100% {
+    fill-opacity: 0;
+  }
+  25%,
+  60% {
+    fill-opacity: 0.35;
+  }
+}
+
+@keyframes gesto-salta {
+  40% {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+}
+
+@keyframes gesto-dibuja {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes gesto-redibuja {
+  0%,
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+  78% {
+    stroke-dashoffset: 1;
+  }
+  92% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes gesto-flecha {
+  from {
+    opacity: 0;
+    transform: translate(-3px, 3px);
+  }
+}
+
+@keyframes gesto-empuja {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translate(1.2px, -1.2px);
+  }
+}
+
+@keyframes gesto-anillo {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes gesto-late {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icono-gesto * {
+    animation: none !important;
+  }
 }

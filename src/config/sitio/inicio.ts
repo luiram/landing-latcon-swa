@@ -6,46 +6,58 @@
  */
 import { CTA_PRINCIPAL, RUTAS } from "./mapa";
 
+/**
+ * Tarjetas del carrusel de servicios (2026-12-27): el nombre del servicio como antetítulo, su promesa
+ * "de X a Y" como título (el mismo titular de su página, ya aprobado) y el enlace a su página.
+ */
 const SOLUCIONES = [
   {
     id: "informacion-y-visibilidad",
     icono: "tablero",
-    titulo: "Información y visibilidad",
+    antetitulo: "Información y visibilidad",
+    titulo: "Del dato disperso a la decisión oportuna",
     lista: [
       "Integración de fuentes de información",
       "Consolidación y organización de datos",
       "Visualización de información para una visión más completa y oportuna",
     ],
+    enlace: { etiqueta: "Conoce el servicio →", ruta: RUTAS.informacion },
   },
   {
     id: "seguimiento-y-control",
     icono: "verificacion",
-    titulo: "Seguimiento y control",
+    antetitulo: "Seguimiento y control",
+    titulo: "De la palabra a la evidencia",
     lista: [
       "Automatización y seguimiento de procesos",
       "Registro y trazabilidad de actividades",
       "Verificación de información y evidencias",
     ],
+    enlace: { etiqueta: "Conoce el servicio →", ruta: RUTAS.seguimiento },
   },
   {
     id: "analitica-e-inteligencia",
     icono: "tendencia",
-    titulo: "Analítica e inteligencia",
+    antetitulo: "Analítica e inteligencia",
+    titulo: "Del informe de ayer a la alerta de mañana",
     lista: [
       "Análisis de información y tendencias",
       "Identificación de comportamientos y oportunidades",
       "Detección de alertas y apoyo a la anticipación de riesgos",
     ],
+    enlace: { etiqueta: "Conoce el servicio →", ruta: RUTAS.analitica },
   },
   {
     id: "gestion-y-mejora",
     icono: "objetivo",
-    titulo: "Gestión y mejora",
+    antetitulo: "Gestión y mejora",
+    titulo: "Del plan en el papel al plan en marcha",
     lista: [
       "Conexión entre objetivos e indicadores",
       "Análisis de resultados y desviaciones",
       "Gestión de decisiones y acciones de mejora",
     ],
+    enlace: { etiqueta: "Conoce el servicio →", ruta: RUTAS.gestion },
   },
 ] as const;
 
@@ -63,7 +75,7 @@ export const INICIO = {
       { src: "/solutions/analitica_avanzada_machine_learning.webp", alt: "" },
     ],
     /** Cada pilar lleva a su frente en el home; en la fase 2 del ADR 0008, a su página. */
-    pilares: SOLUCIONES.map((s) => ({ etiqueta: s.titulo, ruta: `#${s.id}` })),
+    pilares: SOLUCIONES.map((s) => ({ etiqueta: s.antetitulo, ruta: `#${s.id}` })),
   },
 
   /**
@@ -87,9 +99,12 @@ export const INICIO = {
     encabezado: {
       antetitulo: "Servicios",
       titulo: "Cuatro frentes para fortalecer la gestión",
-      /** Dice que el software lo desarrolla LATCON (2026-12-13), sin ofrecer páginas web corporativas. */
+      /**
+       * Dice que el software lo desarrolla LATCON (2026-12-13), sin ofrecer páginas web corporativas.
+       * 2026-12-27: la pregunta invita a buscarse en las tarjetas y deja claro que se empieza por un frente.
+       */
       bajada:
-        "Cada uno resuelve una parte de la gestión, y las apps, plataformas web y tableros los desarrollamos nosotros. Empezamos por el que más pesa hoy en tu operación.",
+        "¿Dónde se te complica más la gestión? Empieza por ese frente. Las apps, plataformas web y tableros que necesite los desarrollamos nosotros.",
     },
     tarjetas: SOLUCIONES,
   },

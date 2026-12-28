@@ -42,6 +42,8 @@ const twMerge = extendTailwindMerge({
         "glass",
         "glass-scrolled",
         "glass-sm",
+        "carrusel",
+        "carrusel-lado",
       ],
       "text-shadow": ["glow", "display", "lead"],
       ease: ["out-soft"],

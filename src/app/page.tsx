@@ -26,7 +26,7 @@ export default function Home() {
       <PrefetchAgenda />
       <Hero variante="compact" {...hero} />
       <FranjaLogos id="tecnologias" {...tecnologias} />
-      <GridDeTarjetas id="soluciones" variante="compact" columnas={2} densidad="normal" fondo="degradado" {...soluciones} />
+      <GridDeTarjetas id="soluciones" variante="compact" disposicion="carrusel" fondo="degradado" {...soluciones} />
       <BandaImagen {...pausa} />
       <Timeline
         id="metodo"

@@ -132,3 +132,11 @@ El hero de los cuatro servicios y de drones pasa de composición de fotos a una 
 - `Hero` full con `tarjeta` admite `ilustracion`, en la misma columna que la imagen y también visible en celular. Prioridad: imagen, ilustración, ícono.
 - Las escenas llaman a `LineaDeTiempo` mientras se arma su contenido, antes de pedir el CSS: por eso `senal()` es una función y no un componente.
 
+## Paso 8b · carrusel de servicios en el home · 2026-12-27
+La sección "Servicios" del home pasa de grilla de 2 × 2 a un carrusel 3D que gira solo (aprobado por el usuario sobre prototipos; se descartaron un mazo apilado y una grilla con foco). Sin componentes que conozcan su contenido:
+
+- `GridDeTarjetas` suma `disposicion="carrusel"` (por defecto `grilla`). En carrusel numera las tarjetas por orden (01–04) y les pide la disposición `lateral`; `columnas` y `densidad` no aplican.
+- `Carrusel3D` (`src/components/piezas/`) es la cuarta pieza que corre en el navegador, con `NavAnclas`, `Reveal` y `PasoGiratorio`. Recibe las tarjetas como hijos y no sabe qué contienen. Gira cada 5 s; se detiene con el cursor encima o con el foco dentro y no corre fuera de pantalla; un clic o el foco del teclado en una lateral la trae al centro; en táctil se desliza. Las cuatro tarjetas quedan en el documento y en el árbol de accesibilidad. Sin botón de pausa, a pedido del usuario: en táctil el giro no se puede detener (WCAG 2.2.2 aceptado, como en el hero del home). Con "reducir movimiento" no gira y el CSS las pone en grilla.
+- Posiciones, giro, velo de las laterales y sombra en el piso están en `globals.css` (`.carrusel-3d`), con las sombras como tokens (`--shadow-carrusel`, `--shadow-carrusel-lado`).
+- `Tarjeta` suma `disposicion="lateral"`: rótulo con numeral, título, lista con check (`ItemLista marca="check"`) y enlace a la izquierda; ícono grande a la derecha, centrado (160 px en escritorio, 72 px en celular).
+- `IconoAnimado` (`src/components/ilustraciones/`) dibuja los cuatro íconos de los servicios con los trazos de `lucide-react` y un gesto propio, que corre cuando la tarjeta está al centro del carrusel. Para los demás íconos, la tarjeta lateral usa `Icono`.
