@@ -171,10 +171,12 @@ Los cuatro dolores se conservan con título y frase del cliente. La descripción
 
 ## Footer — [NUEVO]
 
-LATIN CONSULTING SERVICES SAS · NIT 901.229.904-6 · Responsable de IVA
-Cra 7 Este 7-100, Cajicá, Cundinamarca, Colombia
-+57 318 397 1073 · contacto@latconservices.com
+~~LATIN CONSULTING SERVICES SAS · NIT 901.229.904-6 · Responsable de IVA~~
+~~Cra 7 Este 7-100, Cajicá, Cundinamarca, Colombia~~
+~~+57 318 397 1073 · contacto@latconservices.com~~
 Privacidad · Política de tratamiento de datos
+
+> **Sin datos legales ni de contacto (2026-12-27, decisión del usuario):** el footer ya no muestra razón social, NIT, régimen de IVA, dirección, teléfono ni correo, y el JSON-LD `Organization` queda con la marca, el logo y la URL. Esos datos siguen en la política de tratamiento (`/tratamiento-de-datos`), donde los exige la Ley 1581 (Decreto 1377, art. 13). El contacto es "Contáctanos" (`/agenda`).
 
 ---
 

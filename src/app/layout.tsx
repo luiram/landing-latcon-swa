@@ -40,21 +40,11 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  // Sin datos legales ni de contacto (decisión del usuario, 2026-12-27): solo marca, logo y URL.
   name: EMPRESA.marca,
-  legalName: EMPRESA.razonSocial,
-  taxID: EMPRESA.nit.replace(/^NIT\s*/, ""),
   url: SITIO,
   logo: `${SITIO}${EMPRESA.logo}`,
   description: defaultSite.metadataDescription,
-  email: EMPRESA.correo,
-  telephone: EMPRESA.telefono,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: EMPRESA.direccionPostal.calle,
-    addressLocality: EMPRESA.direccionPostal.ciudad,
-    addressRegion: EMPRESA.direccionPostal.region,
-    addressCountry: EMPRESA.direccionPostal.pais,
-  },
   areaServed: "CO",
 };
 
