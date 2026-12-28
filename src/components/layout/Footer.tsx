@@ -9,13 +9,6 @@ type FooterProps = {
   legales: readonly EnlaceNav[];
   empresa: {
     marca: string;
-    razonSocial: string;
-    nit: string;
-    regimen: string;
-    direccion: string;
-    telefono: string;
-    telefonoHref: string;
-    correo: string;
     descriptor: string;
     logo: string;
     logoAlt: string;
@@ -29,6 +22,8 @@ const enlace =
 
 export function Footer({ columnas, legales, empresa, textos, anio }: FooterProps) {
   // Footer oscuro (ADR 0008). El logo pasa a blanco con un filtro: no hay versión clara del SVG.
+  // Sin razón social, NIT, dirección, teléfono ni correo (decisión del usuario, 2026-12-27): los datos
+  // del responsable quedan en la política de tratamiento, donde los exige la Ley 1581.
   return (
     <footer className="border-t border-on-dark/15 bg-bg-inverse pb-8 pt-12 sm:pt-14">
       <Contenedor>
@@ -59,24 +54,7 @@ export function Footer({ columnas, legales, empresa, textos, anio }: FooterProps
         </div>
 
         <div className="mt-10 border-t border-on-dark/15 pt-6 sm:mt-12">
-          <address className="text-caption not-italic leading-body text-text-on-dark-muted">
-            <p>
-              <span className="font-semibold text-text-on-dark">{empresa.razonSocial}</span> · {empresa.nit} ·{" "}
-              {empresa.regimen}
-            </p>
-            <p>{empresa.direccion}</p>
-            <p>
-              <a href={empresa.telefonoHref} className={cn(enlace, "text-caption")}>
-                {empresa.telefono}
-              </a>{" "}
-              ·{" "}
-              <a href={`mailto:${empresa.correo}`} className={cn(enlace, "text-caption")}>
-                {empresa.correo}
-              </a>
-            </p>
-          </address>
-
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <nav aria-label={textos.legal} className="flex flex-wrap gap-x-5 gap-y-2">
               {legales.map((e) => (
                 <Link key={e.ruta} href={e.ruta} className={cn(enlace, "text-caption font-medium")}>

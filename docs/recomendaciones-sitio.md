@@ -40,6 +40,7 @@ Todo lo demás se ejecuta con el sitio. Estos dos no, y por razones distintas:
 - Cra 7 Este 7-100, Cajicá, Cundinamarca
 - +57 318 397 1073 · contacto@latconservices.com
 - Enlaces: Privacidad · Política de tratamiento de datos
+- *Modificado el 2026-12-27 (decisión del usuario): los datos legales y de contacto salen del footer y del JSON-LD; quedan en la política de tratamiento.*
 - En el formulario: casilla explícita de autorización, no premarcada, con enlace a la política
 
 **b. Instrumentación.** La señal de origen no se reconstruye hacia atrás: cada semana sin medir es una semana de datos perdida para siempre, y el CRM la va a necesitar desde su primer día.
