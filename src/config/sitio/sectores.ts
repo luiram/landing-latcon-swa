@@ -52,10 +52,11 @@ const ENERGIA: PaginaSector = {
     bajada:
       "Unimos la información de toda tu operación en una sola fuente confiable, con analítica que explica, predice y recomienda. El resultado: menos interrupciones imprevistas, activos que rinden más y decisiones que llegan antes que el problema.",
     cta: CTA_PRINCIPAL,
-    // El menú usa la vista aérea (SECTORES en mapa.ts); la página, el campo rodeado de naturaleza.
+    // El menú usa la vista aérea (SECTORES en mapa.ts); la página, un collage de planta, boca de pozo y
+    // sala de control, imágenes generadas con IA y capa de visión hecha por LATCON (etiquetas en inglés).
     imagen: {
-      src: "/verticals/energia_campo_valle.webp",
-      alt: "Unidad de bombeo en un campo petrolero rodeado de pastizales, bosque y el valle de un río",
+      src: "/verticals/energia_collage.webp",
+      alt: "Planta de producción en los Llanos con tanques, tratamiento de agua, estación de bombeo y una torre eléctrica marcados por un sistema de visión; un operario en una boca de pozo y una sala de control con un aviso temprano sobre el mapa del campo",
     },
   },
   dolor: {
