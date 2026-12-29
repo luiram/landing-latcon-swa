@@ -109,3 +109,13 @@ Se quita lo que se leía como relleno; el sitio queda en 14 páginas:
 - **Menú de Gestión y mejora:** la foto de una persona agobiada entre papeles sale; entra un equipo que revisa sus resultados en una pantalla y celebra (Unsplash `dz2ApK93Idc`, Fiqih Alfarish, licencia Unsplash), en `public/solutions/gestion_revision_resultados.webp`. La pantalla se suavizó para que no se lean sus textos ni cifras (un tablero ajeno al servicio). `entornos_alta_carga_manual_informacion.webp` se queda: la usa `src/config/content.ts`.
 - "Trabajamos con equipos DJI" se queda en la respuesta "¿Solo me venden el equipo?" (decisión del usuario, 2026-12-27).
 
+## Modificación (2026-12-28)
+
+- **Imágenes generadas con IA:** se permiten en los heroes de sector, con estas reglas:
+  - se generan solo desde texto, sin subir fotos ajenas como referencia;
+  - no llevan texto, cifras, logos ni marcas;
+  - no muestran personas reconocibles: van de espaldas, en silueta o sin rostro;
+  - no se presentan como un proyecto real de LATCON;
+  - si una imagen trae la marca visible del generador, no se recorta ni se borra: se genera otra.
+- **La capa de visión computacional** (recuadros, etiquetas y avisos) la hace LATCON aparte, con la letra y el naranja del sitio y sin cifras.
+- **Energía, petróleo y gas es el primer sector con esta imagen:** un collage de planta, boca de pozo y sala de control (`contenido-sitio.md`). Los demás sectores pueden seguir el mismo camino.

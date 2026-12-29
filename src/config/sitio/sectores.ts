@@ -8,7 +8,7 @@ import type { DatosImagen } from "@/components/ui/Imagen";
 import type { DatosPrueba } from "@/components/sections/FranjaPrueba";
 import type { DatosEtapa } from "@/components/sections/Recorrido";
 import type { EnlaceNav } from "@/lib/navegacion";
-import { CTA_PRINCIPAL, RUTAS, SECTORES, frente, type IdFrente } from "./mapa";
+import { CTA_PRINCIPAL, RUTAS, frente, type IdFrente } from "./mapa";
 
 /** Etiquetas de los frentes que intervienen en un área. */
 const en = (...ids: IdFrente[]) => ids.map((id) => ({ etiqueta: frente(id).nombre, ruta: frente(id).ruta }));
@@ -34,8 +34,6 @@ export type PaginaSector = {
   cierre: { titulo: string; texto: string };
 };
 
-const imagenDe = (ruta: string, alt: string): DatosImagen => ({ src: SECTORES.find((s) => s.ruta === ruta)!.imagen!, alt });
-
 const ENERGIA: PaginaSector = {
   slug: "energia-petroleo-gas",
   ruta: RUTAS.energia,
@@ -52,10 +50,11 @@ const ENERGIA: PaginaSector = {
     bajada:
       "Unimos la información de toda tu operación en una sola fuente confiable, con analítica que explica, predice y recomienda. El resultado: menos interrupciones imprevistas, activos que rinden más y decisiones que llegan antes que el problema.",
     cta: CTA_PRINCIPAL,
-    // El menú usa la vista aérea (SECTORES en mapa.ts); la página, el campo rodeado de naturaleza.
+    // El menú usa la vista aérea (SECTORES en mapa.ts); la página, un collage de planta, boca de pozo y
+    // sala de control, imágenes generadas con IA y capa de visión hecha por LATCON (etiquetas en inglés).
     imagen: {
-      src: "/verticals/energia_campo_valle.webp",
-      alt: "Unidad de bombeo en un campo petrolero rodeado de pastizales, bosque y el valle de un río",
+      src: "/verticals/energia_collage.webp",
+      alt: "Planta de producción en los Llanos con tanques, tratamiento de agua, estación de bombeo y una torre eléctrica marcados por un sistema de visión; un operario en una boca de pozo y una sala de control con un aviso temprano sobre el mapa del campo",
     },
   },
   dolor: {
@@ -139,7 +138,12 @@ const AGROINDUSTRIA: PaginaSector = {
     bajada:
       "En café, cacao, palma o frutas de exportación como aguacate, banano o mango, tu operación avanza todos los días, pero la información suele consolidarse después, cuando ya es tarde para ajustar lo que estaba pendiente. Conectamos lo que ocurre en campo con quienes toman las decisiones, para que cada área trabaje con información al día y tenga la evidencia lista cuando la necesite.",
     cta: CTA_PRINCIPAL,
-    imagen: imagenDe(RUTAS.agroindustria, "Productor en un cultivo de cacao con mazorcas recién cosechadas en un canasto"),
+    // El menú conserva la cosecha de cacao (SECTORES en mapa.ts); la página, una imagen generada con IA
+    // (ADR 0008): dron, mapa de vigor y acercamientos del cultivo, y el productor revisando la tableta.
+    imagen: {
+      src: "/verticals/agroindustria_precision_cacao.webp",
+      alt: "Dron sobre un cultivo de cacao con un mapa de vigor proyectado, acercamientos a una hoja enferma, al mapa del lote, a las mazorcas en el tronco y al suelo, y un productor que revisa mapas y tendencias en una tableta",
+    },
   },
   dolor: {
     titulo: "Coordinamos todo por WhatsApp y nadie sabe quién hizo qué",
@@ -224,7 +228,7 @@ const AVICULTURA: PaginaSector = {
     cta: CTA_PRINCIPAL,
     imagen: {
       src: "/verticals/avicultura_collage.webp",
-      alt: "Pollitos al inicio del lote bajo la lámpara de calor, con bebederos y comederos; gallinas de postura comiendo de una tolva y una bandeja de huevos",
+      alt: "Galpón de engorde con ventiladores, sensores, línea de comederos y un pollo con su peso marcados por un sistema de visión, y un aviso temprano sobre los bebederos; pollitos bajo la criadora y gallinas de postura con la banda de huevos",
     },
   },
   dolor: {
@@ -308,7 +312,7 @@ const AGRICULTURA_PROTEGIDA: PaginaSector = {
     cta: CTA_PRINCIPAL,
     imagen: {
       src: "/verticals/agricultura_protegida_collage.webp",
-      alt: "Invernadero de rosas, cuarto de cultivo de hongos, invernadero de tomate, sensor de clima e hidroponía vertical",
+      alt: "Invernadero de rosas con sensores, ventilación y una cama marcados por un sistema de visión, y un aviso temprano de humedad sobre un bloque; invernadero de tomate con riego por goteo y cuarto de cultivo de hongos en estanterías",
     },
   },
   dolor: {
@@ -395,10 +399,11 @@ const SALUD: PaginaSector = {
     bajada:
       "Entre una consulta y otra, el paciente decide solo: si vuelve a control, si sigue las indicaciones, a quién preguntar. Te ayudamos a acompañarlo con los criterios de tu equipo, y a reunir su información para que cada consulta empiece donde terminó la anterior.",
     cta: CTA_PRINCIPAL,
-    // El menú usa solo la foto del odontólogo (SECTORES en mapa.ts); la página, el collage, como agricultura protegida.
+    // El menú usa solo la foto del odontólogo (SECTORES en mapa.ts); la página, un collage generado con IA (ADR 0008)
+    // con pantallas y capa de visión hechas por LATCON (etiquetas en inglés, sin cifras).
     imagen: {
       src: "/verticals/salud_collage.webp",
-      alt: "Odontólogo conversando con una paciente en el consultorio, médica atendiendo a un paciente en su escritorio y reloj inteligente que mide el pulso",
+      alt: "Odontólogo que le explica a una paciente su plan de cuidado y la próxima cita en un monitor, médica que revisa la historia unificada del paciente y, en casa, un reloj inteligente sincronizado y un celular con el aviso de control pendiente",
     },
   },
   dolor: {

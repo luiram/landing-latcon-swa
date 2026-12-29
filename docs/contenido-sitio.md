@@ -79,7 +79,7 @@ Treinta minutos de trabajo, no una decisión.
 
 > **Servicios en carrusel (2026-12-27, aprobado):** la bajada pasa a "¿Dónde se te complica más la gestión? Empieza por ese frente. Las apps, plataformas web y tableros que necesite los desarrollamos nosotros." Cada tarjeta lleva el nombre del servicio como antetítulo, su titular "de X a Y" (el mismo de su página) como título, los tres puntos de siempre y el enlace "Conoce el servicio →" a su página.
 
-> **Titulares de los servicios (2026-12-13):** más cortos y elegantes, siempre "de X a Y": Información · *Del dato disperso a la decisión oportuna* · Seguimiento · *De la palabra a la evidencia* · Analítica · *Del informe de ayer a la alerta de mañana* · Gestión · *Del plan en el papel al plan en marcha* · Drones · *Del recorrido a pie a la vista completa del lote*. Las bajadas se reescriben para quien decide y lo que gana: decidir con datos completos y actuales (información), control sin perseguir reportes (seguimiento), decidir antes de que el problema cueste (analítica), ver a tiempo dónde se desvía el resultado y quién actúa (gestión) y concentrar recursos donde rinden (drones). El texto vigente está en `src/config/sitio/soluciones.ts`. Agroindustria deja de compartir la foto del dron con drones: en el menú y en su página lleva un productor de cacao con su cosecha (`public/verticals/agroindustria_cosecha_cacao.webp`, Unsplash); la del dron queda para drones y el carrusel del home. El carrusel del home y las fotos del menú no cambian.
+> **Titulares de los servicios (2026-12-13):** más cortos y elegantes, siempre "de X a Y": Información · *Del dato disperso a la decisión oportuna* · Seguimiento · *De la palabra a la evidencia* · Analítica · *Del informe de ayer a la alerta de mañana* · Gestión · *Del plan en el papel al plan en marcha* · Drones · *Del recorrido a pie a la vista completa del lote*. Las bajadas se reescriben para quien decide y lo que gana: decidir con datos completos y actuales (información), control sin perseguir reportes (seguimiento), decidir antes de que el problema cueste (analítica), ver a tiempo dónde se desvía el resultado y quién actúa (gestión) y concentrar recursos donde rinden (drones). El texto vigente está en `src/config/sitio/soluciones.ts`. Agroindustria deja de compartir la foto del dron con drones: en el menú y en su página lleva un productor de cacao con su cosecha (`public/verticals/agroindustria_cosecha_cacao.webp`, Unsplash); la del dron queda para drones y el carrusel del home. El carrusel del home y las fotos del menú no cambian. (2026-12-28: la página y el menú de agroindustria ya usan imágenes generadas con IA; ver `/sectores/agroindustria`.)
 
 # 1. Home
 
@@ -264,7 +264,7 @@ Rejilla con los cuatro sectores, cada uno con lo que se hace ahí y en qué esca
 
 **Cierre:** Empezamos por la decisión que necesitas tomar, no por la tecnología. Trabajamos con los equipos técnicos de cada área y partimos de su conocimiento: la tecnología llega cuando ya sabemos qué tiene que resolver.
 
-**Imagen:** unidad de bombeo en un campo rodeado de pastizales, bosque y el valle de un río (Unsplash R5Ob28wpWzo, licencia libre; Alberta, Canadá). Se borró por retoque el rótulo del fabricante del balancín. Muestra que la operación convive con un entorno que también se protege. No hay foto libre de un campo colombiano: se reemplaza por una toma propia con dron cuando exista. En el menú de Sectores se mantiene la vista aérea del campo con pozos, red eléctrica y subestación (Unsplash 3Ww8PTyD8po).
+**Imagen [AJUSTADO 2026-12-28]:** collage de tres paneles generados con IA (Google Flow) a partir de prompts propios, sin subir fotos ajenas como referencia. Los paneles son una planta de producción en los Llanos vista con dron (tanques, tratamiento de agua, estación de bombeo y torre eléctrica), un operario a contraluz en una boca de pozo y una sala de control con pantallas sin texto ni cifras. Encima va una capa de visión computacional hecha por LATCON: recuadros blancos con etiquetas en inglés (*Storage tank*, *Power line*, *Water treatment*, *Pump station*, *Wellhead*) y un aviso naranja, *Early warning*, sobre el mapa de la sala de control. Las etiquetas van en inglés porque imitan la pantalla de un sistema de detección y quedan dibujadas en la imagen, así que sirven para los cuatro idiomas (decisión del usuario). La imagen no lleva logos ni personas reconocibles. En el menú de Sectores se mantiene la vista aérea del campo (Unsplash 3Ww8PTyD8po). La foto anterior (Unsplash R5Ob28wpWzo) queda en `public/verticals/energia_campo_valle.webp`, sin uso, por si se quiere volver a ella.
 
 **Prueba disponible hoy:** capturas propias del formulario de captura y del tablero, sin cliente identificable.
 **Espacio de caso:** reservado, se llena cuando el proyecto cierre (§2).
@@ -308,6 +308,8 @@ Rejilla con los cuatro sectores, cada uno con lo que se hace ahí y en qué esca
 
 **Por qué nos entienden en este sector:** el equipo viene de trabajar con productores de cacao, aguacate y flores. Sabemos que la conectividad falla, que el operario tiene las manos ocupadas y que una app que exige señal no se usa.
 
+**Imagen [AJUSTADO 2026-12-28]:** imagen generada con IA (Google Flow) desde texto, con las reglas del ADR 0008 (modificación del 2026-12-28). Muestra una finca de cacao con hileras bien espaciadas bajo árboles de sombra: un dron proyecta un mapa de vigor sobre el cultivo, y cuatro círculos de acercamiento muestran una hoja enferma, el mapa del lote, las mazorcas pegadas al tronco y el suelo con hojarasca. A un lado, un productor de espaldas revisa mapas y tendencias en una tableta. La capa de datos viene en la propia imagen, así que no lleva etiquetas propias (decisión del usuario). Sin texto, cifras ni logos. El dron se parece en la forma a un modelo comercial, aunque no lleva marca; si se regenera, se pide un dron agrícola de diseño genérico. En el menú va otra imagen generada con IA (2026-12-28): un árbol de cacao con las mazorcas en el tronco y, al pie, una canasta con la cosecha y una mazorca abierta, sin personas ni dron (`public/verticals/agroindustria_cacao_canasta.webp`). Se descartaron un productor de espaldas, porque no se entendía qué hacía, y unas manos con tijeras, porque la herramienta se llevaba la atención (decisión del usuario). La foto anterior (`agroindustria_cosecha_cacao.webp`) queda sin uso.
+
 **Prueba disponible hoy:** capturas de captura georreferenciada de parcelas y de conteo por visión, sin cliente identificable.
 **Espacio de caso:** reservado (§2).
 **Enlace destacado:** Tecnología con drones → · **CTA:** Agenda tu diagnóstico
@@ -342,6 +344,8 @@ Rejilla con los cuatro sectores, cada uno con lo que se hace ahí y en qué esca
 
 **Por qué nos entienden en este sector:** partimos de los indicadores que el sector ya usa. No proponemos métricas nuevas antes de que las que existen estén bien medidas.
 
+**Imagen [AJUSTADO 2026-12-28]:** collage de tres paneles generados con IA (Google Flow) desde texto, con las reglas del ADR 0008 (modificación del 2026-12-28): un galpón de engorde, pollitos bajo la criadora y gallinas de postura con la banda de huevos. Encima va la capa de visión de LATCON, con etiquetas en inglés (*Ventilation*, *Sensors*, *Feeder line*, *Weight · On target*, *Brooder heater*, *Chicks*, *Laying hen*, *Egg belt*) y un aviso naranja, *Water intake · Early warning*, sobre los bebederos, porque el agua suele avisar primero de un problema de salud. Sin cifras ni personas. La caja del sensor se etiqueta *Sensors*, sin nombrar variables: la página nombra temperatura y humedad, y no ofrece medir amoníaco (decisión del usuario). En el menú va el mismo galpón de engorde, sin la capa (`public/verticals/avicultura_galpon_engorde.webp`, 2026-12-28); la foto de los pollitos (`avicultura_pollitos.webp`) queda sin uso.
+
 **Prueba disponible hoy:** ninguna específica del sector. Ver §9 sobre si esta página entra en el primer lanzamiento.
 
 ## `/sectores/agricultura-protegida` — [NUEVO]
@@ -375,7 +379,7 @@ Bajo cubierta, el clima explica buena parte de lo que después aparece en el cul
 
 **Por qué nos entienden en este sector:** trabajamos con la unidad real del cultivo —nave, bloque, cama o estantería— no con promedios de finca.
 
-**Imagen:** collage de invernadero de rosas, cuarto de cultivo de hongos, invernadero de tomate, sensor de clima e hidroponía vertical (Pexels y Unsplash, licencias libres). En el menú, solo el invernadero de rosas.
+**Imagen [AJUSTADO 2026-12-28]:** collage de tres paneles generados con IA (Google Flow) desde texto, con las reglas del ADR 0008 (modificación del 2026-12-28): un invernadero de rosas de la Sabana, tomate con riego por goteo en bolsas de sustrato y un cuarto de hongos en estanterías. Rosas y tomate son los dos cultivos más extendidos bajo cubierta en Colombia, y los hongos representan la producción en estantería. Solo el panel de las rosas lleva la capa de visión de LATCON, con etiquetas en inglés (*Sensors*, *Ventilation*, *Crop bed*) y un aviso naranja, *Humidity · Early warning*, sobre un bloque, porque la humedad sin control es la que abre paso a los hongos. El tomate y los hongos van sin etiquetas (decisión del usuario). Sin cifras ni personas. En el menú se mantiene el invernadero de rosas.
 
 **Prueba disponible hoy:** capturas de monitoreo de invernadero, sin cliente identificable.
 
@@ -390,6 +394,14 @@ Bajo cubierta, el clima explica buena parte de lo que después aparece en el cul
 **Lo que solemos oír:** el paciente no vuelve a control, y no sabemos por qué. Citas que se pierden, controles que no se cumplen, información en varias partes y tiempo administrativo.
 
 **Cómo se ve en tu operación:** agenda (recordatorios por la app del consultorio o por WhatsApp, solo con fecha, hora y lugar), entre consultas (orientación con los criterios del equipo; el diagnóstico siempre es del profesional), historia y datos (con la autorización del paciente) y dirección (quién volvió y quién no).
+
+**Imagen [AJUSTADO 2026-12-28]:** collage de tres paneles generados con IA (Google Flow) desde texto, con las reglas del ADR 0008 (modificación del 2026-12-28). Muestra un odontólogo que le explica a una paciente su plan de cuidado en el monitor junto a la silla, una médica que revisa en su escritorio la historia del paciente, y en casa un reloj inteligente junto a un celular. Las pantallas las diseñó LATCON y se montaron sobre las imágenes, con la letra y el naranja del sitio, palabras en inglés y sin cifras ni datos clínicos:
+
+- un plan por etapas, con la próxima cita y los recordatorios;
+- la historia unificada, con el pulso que llega del reloj;
+- el aviso *Check-up due* con *Confirm* y *Reschedule*.
+
+Encima va la capa de visión, con etiquetas en inglés (*Care plan · Shared*, *Patient record · Unified*, *Wearable · Synced*) y un aviso naranja, *Check-up due · Reminder sent*, sobre el celular, porque el dolor de la página es el paciente que no vuelve a control. Nadie aparece de frente. Del odontólogo se ve parte del perfil y de la paciente apenas la nariz de lado, y ninguno es reconocible al tamaño del hero (aceptado por el usuario). En el menú va la escena del odontólogo con su pantalla, sin la capa (`public/verticals/salud_odontologo_plan.webp`, 2026-12-28), porque en la foto anterior del consultorio las caras se veían de frente; esa foto (`salud_consultorio.webp`) queda sin uso.
 
 **Cierre:** Tus criterios, tus pacientes, su autorización.
 
