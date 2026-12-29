@@ -121,7 +121,8 @@ export const SECTORES: readonly EnlaceNav[] = [
     ruta: RUTAS.salud,
     icono: "salud",
     descripcion: "Seguimiento de pacientes dentro y fuera del consultorio",
-    imagen: "/verticals/salud_consultorio.webp",
+    /** El odontólogo del hero con su pantalla, sin la capa (generado con IA, ADR 0008; 2026-12-28). */
+    imagen: "/verticals/salud_odontologo_plan.webp",
   },
 ];
 

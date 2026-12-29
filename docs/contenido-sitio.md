@@ -401,7 +401,7 @@ Bajo cubierta, el clima explica buena parte de lo que después aparece en el cul
 - la historia unificada, con el pulso que llega del reloj;
 - el aviso *Check-up due* con *Confirm* y *Reschedule*.
 
-Encima va la capa de visión, con etiquetas en inglés (*Care plan · Shared*, *Patient record · Unified*, *Wearable · Synced*) y un aviso naranja, *Check-up due · Reminder sent*, sobre el celular, porque el dolor de la página es el paciente que no vuelve a control. Nadie aparece de frente. Del odontólogo se ve parte del perfil y de la paciente apenas la nariz de lado, y ninguno es reconocible al tamaño del hero (aceptado por el usuario). En el menú se mantiene la foto del consultorio.
+Encima va la capa de visión, con etiquetas en inglés (*Care plan · Shared*, *Patient record · Unified*, *Wearable · Synced*) y un aviso naranja, *Check-up due · Reminder sent*, sobre el celular, porque el dolor de la página es el paciente que no vuelve a control. Nadie aparece de frente. Del odontólogo se ve parte del perfil y de la paciente apenas la nariz de lado, y ninguno es reconocible al tamaño del hero (aceptado por el usuario). En el menú va la escena del odontólogo con su pantalla, sin la capa (`public/verticals/salud_odontologo_plan.webp`, 2026-12-28), porque en la foto anterior del consultorio las caras se veían de frente; esa foto (`salud_consultorio.webp`) queda sin uso.
 
 **Cierre:** Tus criterios, tus pacientes, su autorización.
 
