@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description: defaultSite.metadataDescription,
     url: "https://latconservices.com",
     siteName: defaultSite.brand,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/og-image-2.jpg", width: 1200, height: 630 }],
     locale: "es_CO",
     type: "website",
   },

@@ -4,8 +4,8 @@ import type { Miga } from "@/lib/navegacion";
 export const SITIO = "https://latconservices.com";
 const MARCA = "Latcon";
 
-/** Imagen al compartir: la misma del home, 1200 × 630. */
-const IMAGEN_OG = { url: "/og-image.jpg", width: 1200, height: 630 };
+/** Imagen al compartir: titular y bajada del home sobre fondo oscuro, 1200 × 630 (2026-12-28; nombre nuevo para que las redes no usen la anterior). */
+const IMAGEN_OG = { url: "/og-image-2.jpg", width: 1200, height: 630 };
 
 type MetadatosPagina = {
   titulo: string;
