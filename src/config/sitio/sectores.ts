@@ -399,10 +399,11 @@ const SALUD: PaginaSector = {
     bajada:
       "Entre una consulta y otra, el paciente decide solo: si vuelve a control, si sigue las indicaciones, a quién preguntar. Te ayudamos a acompañarlo con los criterios de tu equipo, y a reunir su información para que cada consulta empiece donde terminó la anterior.",
     cta: CTA_PRINCIPAL,
-    // El menú usa solo la foto del odontólogo (SECTORES en mapa.ts); la página, el collage, como agricultura protegida.
+    // El menú usa solo la foto del odontólogo (SECTORES en mapa.ts); la página, un collage generado con IA (ADR 0008)
+    // con pantallas y capa de visión hechas por LATCON (etiquetas en inglés, sin cifras).
     imagen: {
       src: "/verticals/salud_collage.webp",
-      alt: "Odontólogo conversando con una paciente en el consultorio, médica atendiendo a un paciente en su escritorio y reloj inteligente que mide el pulso",
+      alt: "Odontólogo que le explica a una paciente su plan de cuidado y la próxima cita en un monitor, médica que revisa la historia unificada del paciente y, en casa, un reloj inteligente sincronizado y un celular con el aviso de control pendiente",
     },
   },
   dolor: {

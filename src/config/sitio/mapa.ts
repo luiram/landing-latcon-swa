@@ -96,15 +96,17 @@ export const SECTORES: readonly EnlaceNav[] = [
     ruta: RUTAS.agroindustria,
     icono: "agro",
     descripcion: "Captura en campo, trazabilidad y automatización de riego",
-    /** Distinta de la de drones (2026-12-13): la del dron queda solo para drones y el home. */
-    imagen: "/verticals/agroindustria_cosecha_cacao.webp",
+    /** Distinta de la de drones y del hero: árbol de cacao con la cosecha en canasta, sin personas
+     *  (generada con IA, ADR 0008; 2026-12-28). */
+    imagen: "/verticals/agroindustria_cacao_canasta.webp",
   },
   {
     etiqueta: "Avicultura",
     ruta: RUTAS.avicultura,
     icono: "avicultura",
     descripcion: "Galpones automatizados para engorde y postura",
-    imagen: "/verticals/avicultura_pollitos.webp",
+    /** El galpón de engorde del hero, sin la capa (generado con IA, ADR 0008; 2026-12-28). */
+    imagen: "/verticals/avicultura_galpon_engorde.webp",
   },
   {
     etiqueta: "Agricultura protegida",
