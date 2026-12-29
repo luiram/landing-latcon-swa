@@ -86,7 +86,7 @@ La API publicada hoy no lee estas columnas, así que la agenda sigue funcionando
    - [x] El home nuevo carga, y también con `www` (redirección 301). `/sectores/salud` carga y está en el menú.
    - [x] `/sitemap.xml` lista las 15 páginas publicadas; `/robots.txt` responde.
    - [x] `/no-existe` responde 404 con la página propia, no con el home.
-   - [x] La imagen OG (`/og-image.jpg`) responde 200. Falta verla al compartir un enlace en WhatsApp o LinkedIn.
+   - [x] La imagen OG responde 200 y los lectores de WhatsApp, Facebook, LinkedIn y X la ven (2026-12-28). Desde el 2026-12-28 es `/og-image-2.jpg`: titular y bajada del home sobre fondo oscuro, con el logo; `/og-image.jpg` queda sin uso.
    - [x] Cabeceras `X-Content-Type-Options` y `Referrer-Policy` presentes.
    - [x] `/agenda`: los horarios cargan; la API responde con `Access-Control-Allow-Origin: https://latconservices.com`.
    - [x] Reservas de prueba con la casilla de comunicaciones y la URL con UTM: `data_consent_at_utc`, `marketing_consent_at_utc`, `utm_source = prueba`, `utm_campaign = lanzamiento` y `landing_path` con valor. El origen se conserva durante toda la visita, así que una segunda reserva en la misma pestaña repite la UTM.
